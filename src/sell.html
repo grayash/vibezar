@@ -1,6 +1,6 @@
 <main id="main" class="narrow section">
   <h1>판매 등록</h1>
-  <p class="muted">파일 내용은 이 브라우저 안에서만 분석하고, 서버로 보내지 않아요.</p>
+  <p class="muted">올리면 분류·검사·가격 추천은 자동이에요. 파일은 서버로 보내지 않아요.</p>
   <ol class="steps" id="steps">
     <li aria-current="step">파일 올리기</li>
     <li>자동 분석</li>
@@ -12,7 +12,7 @@
     <h2 id="s1" class="visually-hidden">파일 올리기</h2>
     <div class="drop" id="drop">
       <p><strong>파일이나 폴더를 여기에 끌어다 놓으세요</strong></p>
-      <p class="muted small">코드·이미지·데이터 모두 가능 · 파일당 20MB, 최대 300개</p>
+      <p class="muted small">파일당 20MB · 최대 300개</p>
       <div class="row">
         <label class="btn primary" for="files">파일 선택</label>
         <label class="btn ghost" for="folder">폴더 선택</label>
@@ -39,21 +39,21 @@
 
     <div class="field">
       <label for="title">상품 이름</label>
-      <span class="hint" id="title-hint">구매자가 한눈에 알 수 있게 (5~40자)</span>
+      <span class="hint" id="title-hint">5~40자</span>
       <input type="text" id="title" name="title" required minlength="5" maxlength="40" aria-describedby="title-hint" data-error="title-err">
       <p class="error-msg" id="title-err">⚠️ 상품 이름을 5자 이상 적어 주세요.</p>
     </div>
 
     <div class="field">
       <label for="summary">한 줄 소개</label>
-      <span class="hint" id="summary-hint">무엇을 해결해 주는지 (10~80자)</span>
+      <span class="hint" id="summary-hint">무엇에 쓰는지 한 줄로 (10~80자)</span>
       <input type="text" id="summary" name="summary" required minlength="10" maxlength="80" aria-describedby="summary-hint" data-error="summary-err">
       <p class="error-msg" id="summary-err">⚠️ 한 줄 소개를 10자 이상 적어 주세요.</p>
     </div>
 
     <div class="field">
       <label for="category">분야</label>
-      <span class="hint" id="category-hint">자동 분류 결과예요. 다르면 바꿔 주세요.</span>
+      <span class="hint" id="category-hint">자동으로 골랐어요. 다르면 바꿔 주세요.</span>
       <select id="category" name="category" required aria-describedby="category-hint"></select>
     </div>
 
@@ -70,7 +70,7 @@
 
     <fieldset id="image-source" hidden>
       <legend>이미지 출처</legend>
-      <p class="muted small">이미지가 포함되어 있어요. 저작권 확인을 위해 출처를 골라 주세요.</p>
+      <p class="muted small">이미지가 있어 출처를 골라 주세요.</p>
       <div class="radio-list" id="sources"></div>
       <div class="field" id="ai-tool-field" hidden>
         <label for="ai-tool">사용한 AI 도구</label>
@@ -88,7 +88,7 @@
     </div>
 
     <div class="field">
-      <label class="check"><input type="checkbox" id="agree" name="agree" required> 직접 만들었거나 판매 권리가 있는 결과물이며, 다른 사람의 저작물·개인정보·비밀키가 들어 있지 않아요.</label>
+      <label class="check"><input type="checkbox" id="agree" name="agree" required> 직접 만들었거나 팔 권리가 있고, 남의 저작물·개인정보·비밀키가 없어요.</label>
     </div>
 
     <div class="row end field">

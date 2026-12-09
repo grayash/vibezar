@@ -17,7 +17,7 @@ CSP = ("default-src 'self'; script-src 'self'; style-src 'self' https://cdn.jsde
        "object-src 'none'; base-uri 'self'; form-action 'self'")
 
 SCRIPTS = {'index': 'page-home', 'browse': 'page-browse', 'item': 'page-item', 'sell': 'page-sell',
-           'my': 'page-my', 'privacy': 'page-static', '404': 'page-static'}
+           'my': 'page-my', 'cart': 'page-cart', 'privacy': 'page-static', '404': 'page-static'}
 
 
 def jsonld(obj):
@@ -98,6 +98,7 @@ def header(name):
   <div class="header-inner">
     <a class="logo" href="index.html" aria-label="{site['name']} 홈"><img src="img/favicon.svg" width="30" height="30" alt=""><span>{site['name']}</span></a>
     <nav aria-label="주요 메뉴"><ul>{links}</ul></nav>
+    <a class="cart-link" href="cart.html" aria-label="장바구니"{cur if name == "cart" else ""}><svg class="ico" aria-hidden="true"><use href="img/icons.svg#cart"/></svg><span id="cart-count" hidden>0</span></a>
     <a class="btn primary small header-cta" href="sell.html">판매 등록</a>
   </div>
 </header>'''
@@ -105,7 +106,7 @@ def header(name):
 
 def footer():
     cat_links = ''.join(f'<li><a href="browse.html?cat={c["id"]}">{esc(c["name"])}</a></li>' for c in cats)
-    svc = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in site['nav'][1:]) + '<li><a href="privacy.html">개인정보 처리 안내</a></li>'
+    svc = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in site['nav'][1:]) + '<li><a href="cart.html">장바구니</a></li><li><a href="privacy.html">개인정보 처리 안내</a></li>'
     return f'''<footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
@@ -135,9 +136,10 @@ def fill(body):
     cards = ''.join(
         f'<li><a href="browse.html?cat={c["id"]}"><span class="ico-box">{icon(c["id"])}</span><b>{esc(c["name"])}</b><small>{esc(c["desc"])}</small></a></li>'
         for c in cats)
+    tabs = ''.join(f'<button type="button" role="tab" id="tab-{c["id"]}" data-cat="{c["id"]}" aria-selected="false" aria-controls="rec-panel" tabindex="-1">{icon(c["id"])}{esc(c["name"])}</button>' for c in cats)
     faq = ''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in site['faq'])
     return (body.replace('{{CAT_CHIPS}}', chips).replace('{{CAT_CHIPS_DATA}}', chips_data)
-            .replace('{{CAT_CARDS}}', cards).replace('{{FAQ}}', faq))
+            .replace('{{CAT_CARDS}}', cards).replace('{{CAT_TABS}}', tabs).replace('{{FAQ}}', faq))
 
 
 for name, meta in site['pages'].items():
@@ -148,7 +150,7 @@ for name, meta in site['pages'].items():
 urls = ['', 'browse.html', 'sell.html', 'privacy.html'] + [f'browse.html?cat={c["id"]}' for c in cats]
 sm = ''.join(f'  <url><loc>{html.escape(f"{D}/{u}")}</loc><changefreq>{"daily" if "browse" in u or u == "" else "monthly"}</changefreq></url>\n' for u in urls)
 (ROOT / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n')
-(ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /my.html\n\nSitemap: {D}/sitemap.xml\n')
+(ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /my.html\nDisallow: /cart.html\n\nSitemap: {D}/sitemap.xml\n')
 (ROOT / 'manifest.webmanifest').write_text(json.dumps({
     'name': f"{site['name']} — {site['tagline']}", 'short_name': site['name'], 'lang': 'ko', 'start_url': 'index.html',
     'display': 'standalone', 'background_color': site['themeColor'], 'theme_color': site['themeColor'],

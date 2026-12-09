@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0c0a08">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>장바구니 — Vibezar</title>
+<meta name="claude:search" content="Vibezar 장바구니 화면입니다. 담아 둔 결과물 목록과 합계를 보고 한 번에 구매 요청합니다.">
+<meta name="description" content="담아 둔 AI 개발 결과물을 확인하고 한 번에 구매 요청하세요.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://vibezar.com/cart.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vibezar">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://vibezar.com/cart.html">
+<meta property="og:title" content="장바구니 — Vibezar">
+<meta property="og:description" content="담아 둔 AI 개발 결과물을 확인하고 한 번에 구매 요청하세요.">
+<meta property="og:image" content="https://vibezar.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vibezar — AI로 만든 개발 결과물을 사고파는 바이브 코딩 마켓">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="장바구니 — Vibezar">
+<meta name="twitter:description" content="담아 둔 AI 개발 결과물을 확인하고 한 번에 구매 요청하세요.">
+<meta name="twitter:image" content="https://vibezar.com/img/og.png">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="module" src="js/page-cart.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="index.html" aria-label="Vibezar 홈"><img src="img/favicon.svg" width="30" height="30" alt=""><span>Vibezar</span></a>
+    <nav aria-label="주요 메뉴"><ul><li><a href="index.html">홈</a></li><li><a href="browse.html">둘러보기</a></li><li><a href="sell.html">판매하기</a></li><li><a href="my.html">내 보관함</a></li></ul></nav>
+    <a class="cart-link" href="cart.html" aria-label="장바구니" aria-current="page"><svg class="ico" aria-hidden="true"><use href="img/icons.svg#cart"/></svg><span id="cart-count" hidden>0</span></a>
+    <a class="btn primary small header-cta" href="sell.html">판매 등록</a>
+  </div>
+</header>
+<main id="main" class="narrow section">
+  <h1>장바구니</h1>
+  <p class="muted" id="cart-note">담아 둔 결과물을 한 번에 구매 요청할 수 있어요.</p>
+  <ul class="cart-list" id="cart-list"></ul>
+  <section class="panel cart-sum" id="cart-sum" hidden aria-labelledby="sum-title">
+    <h2 id="sum-title" class="visually-hidden">합계</h2>
+    <dl class="money">
+      <dt>상품 수</dt><dd id="sum-count"></dd>
+      <dt>합계</dt><dd id="sum-total"></dd>
+    </dl>
+    <button type="button" class="btn primary block field" id="checkout">모두 구매 요청하기</button>
+    <p class="muted small field">체험판이라 실제 결제는 일어나지 않아요. 요청은 내 보관함에 담겨요.</p>
+  </section>
+</main>
+<dialog id="checkout-dialog" closedby="any" aria-labelledby="co-title">
+  <form method="dialog" class="stack">
+    <h2 id="co-title">모두 구매 요청할까요?</h2>
+    <p id="co-text"></p>
+    <div class="row end">
+      <button class="btn ghost" value="cancel">취소</button>
+      <button class="btn primary" value="ok">구매 요청하기</button>
+    </div>
+  </form>
+</dialog>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="logo" href="index.html"><img src="img/favicon.svg" width="30" height="30" alt=""><span>Vibezar</span></a>
+      <p>AI로 만든 개발 결과물을 사고파는 바이브 코딩 마켓. 올리면 자동 분류·비밀키 검사·가격 추천까지.</p>
+      <div class="footer-actions">
+        <button type="button" class="btn ghost small" id="share-btn">공유하기</button>
+        <button type="button" class="btn ghost small" id="feedback-btn">의견 보내기</button>
+      </div>
+    </div>
+    <nav aria-labelledby="f-cat"><h2 id="f-cat">분야</h2><ul><li><a href="browse.html?cat=web-app">웹앱·템플릿</a></li><li><a href="browse.html?cat=ai-agent">AI 에이전트·프롬프트</a></li><li><a href="browse.html?cat=game">게임</a></li><li><a href="browse.html?cat=ui">UI 컴포넌트</a></li><li><a href="browse.html?cat=automation">자동화 스크립트</a></li><li><a href="browse.html?cat=image-asset">이미지 에셋</a></li><li><a href="browse.html?cat=effect">이펙트·애니메이션</a></li><li><a href="browse.html?cat=dataset">데이터셋</a></li></ul></nav>
+    <nav aria-labelledby="f-svc"><h2 id="f-svc">서비스</h2><ul><li><a href="browse.html">둘러보기</a></li><li><a href="sell.html">판매하기</a></li><li><a href="my.html">내 보관함</a></li><li><a href="cart.html">장바구니</a></li><li><a href="privacy.html">개인정보 처리 안내</a></li></ul></nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 Vibezar · 체험판(MVP)</span>
+    <a href="privacy.html">개인정보 처리 안내</a>
+  </div>
+</footer>
+</body>
+</html>

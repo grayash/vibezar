@@ -7,17 +7,26 @@
       "title": "1인 창업자용 랜딩 페이지 키트",
       "summary": "문구만 바꾸면 바로 배포되는 반응형 랜딩 페이지 3종",
       "category": "web-app",
-      "tags": ["HTML", "CSS", "다크모드", "반응형"],
+      "tags": [
+        "HTML",
+        "CSS",
+        "다크모드",
+        "반응형"
+      ],
       "price": 19000,
       "license": "commercial",
       "seller": "예시 판매자 A",
       "createdAt": "2026-12-01",
-      "stats": { "files": 14, "lines": 1820 },
+      "stats": {
+        "files": 14,
+        "lines": 1820
+      },
       "preview": {
         "type": "code",
         "lang": "html",
         "text": "<section class=\"hero\">\n  <h1>하루 10분, 가계부 끝</h1>\n  <p>영수증 사진만 올리면 자동으로 정리돼요.</p>\n  <a class=\"cta\" href=\"#start\">무료로 시작하기</a>\n</section>"
-      }
+      },
+      "likes": 48
     },
     {
       "id": "ex-claude-skill-pack",
@@ -25,17 +34,25 @@
       "title": "업무 보고서 자동 정리 스킬 묶음",
       "summary": "회의록·주간 보고를 정해진 양식으로 바꿔 주는 프롬프트와 스킬 5개",
       "category": "ai-agent",
-      "tags": ["SKILL.md", "프롬프트", "업무 자동화"],
+      "tags": [
+        "SKILL.md",
+        "프롬프트",
+        "업무 자동화"
+      ],
       "price": 9000,
       "license": "personal",
       "seller": "예시 판매자 B",
       "createdAt": "2026-12-03",
-      "stats": { "files": 5, "lines": 420 },
+      "stats": {
+        "files": 5,
+        "lines": 420
+      },
       "preview": {
         "type": "code",
         "lang": "markdown",
         "text": "---\nname: weekly-report\ndescription: 메모를 주간 보고 양식으로 정리\n---\n\n1. 완료한 일 / 진행 중 / 다음 주 계획으로 나눈다\n2. 숫자는 표로 정리한다"
-      }
+      },
+      "likes": 39
     },
     {
       "id": "ex-pixel-rpg-kit",
@@ -43,17 +60,25 @@
       "title": "도트 RPG 전투 시스템",
       "summary": "턴제 전투·상태이상·레벨업 로직이 들어간 캔버스 웹게임 뼈대",
       "category": "game",
-      "tags": ["JavaScript", "Canvas", "턴제"],
+      "tags": [
+        "JavaScript",
+        "Canvas",
+        "턴제"
+      ],
       "price": 29000,
       "license": "commercial",
       "seller": "예시 판매자 C",
       "createdAt": "2026-11-28",
-      "stats": { "files": 22, "lines": 3400 },
+      "stats": {
+        "files": 22,
+        "lines": 3400
+      },
       "preview": {
         "type": "code",
         "lang": "javascript",
         "text": "function attack(user, target) {\n  const dmg = Math.max(1, user.atk - target.def);\n  target.hp -= dmg;\n  if (target.hp <= 0) return { result: 'win', exp: target.exp };\n  return { result: 'next', dmg };\n}"
-      }
+      },
+      "likes": 52
     },
     {
       "id": "ex-sheet-bot",
@@ -61,17 +86,25 @@
       "title": "구글 시트 입금 확인 알림 봇",
       "summary": "시트에 새 입금 행이 생기면 담당자에게 메일로 알려 주는 Apps Script",
       "category": "automation",
-      "tags": ["Apps Script", "구글 시트", "메일"],
+      "tags": [
+        "Apps Script",
+        "구글 시트",
+        "메일"
+      ],
       "price": 12000,
       "license": "commercial",
       "seller": "예시 판매자 D",
       "createdAt": "2026-12-05",
-      "stats": { "files": 2, "lines": 160 },
+      "stats": {
+        "files": 2,
+        "lines": 160
+      },
       "preview": {
         "type": "code",
         "lang": "javascript",
         "text": "function onEdit(e) {\n  const row = e.range.getRow();\n  const sheet = e.source.getActiveSheet();\n  if (sheet.getName() !== '입금') return;\n  MailApp.sendEmail(ADMIN, '새 입금 확인', `${row}행을 확인해 주세요`);\n}"
-      }
+      },
+      "likes": 44
     },
     {
       "id": "ex-glass-buttons",
@@ -79,13 +112,29 @@
       "title": "유리 질감 버튼·카드 컴포넌트",
       "summary": "라이트·다크 모두 대응하는 버튼 12종과 카드 6종",
       "category": "ui",
-      "tags": ["CSS", "컴포넌트", "다크모드"],
+      "tags": [
+        "CSS",
+        "컴포넌트",
+        "다크모드"
+      ],
       "price": 7000,
       "license": "commercial",
       "seller": "예시 판매자 A",
       "createdAt": "2026-11-30",
-      "stats": { "files": 3, "lines": 380 },
-      "preview": { "type": "swatch", "colors": ["#e0e7ff", "#a5b4fc", "#6366f1", "#312e81"] }
+      "stats": {
+        "files": 3,
+        "lines": 380
+      },
+      "preview": {
+        "type": "swatch",
+        "colors": [
+          "#e0e7ff",
+          "#a5b4fc",
+          "#6366f1",
+          "#312e81"
+        ]
+      },
+      "likes": 23
     },
     {
       "id": "ex-pixel-icons",
@@ -93,13 +142,32 @@
       "title": "32px 도트 아이콘 120종",
       "summary": "게임·앱 메뉴에 바로 쓰는 도트 아이콘, PNG·SVG 포함",
       "category": "image-asset",
-      "tags": ["도트", "아이콘", "PNG", "직접 제작"],
+      "tags": [
+        "도트",
+        "아이콘",
+        "PNG",
+        "직접 제작"
+      ],
       "price": 15000,
       "license": "commercial",
       "seller": "예시 판매자 E",
       "createdAt": "2026-12-02",
-      "stats": { "files": 240, "lines": 0 },
-      "preview": { "type": "swatch", "colors": ["#fde68a", "#f59e0b", "#84cc16", "#0ea5e9", "#7c3aed", "#1f2937"] }
+      "stats": {
+        "files": 240,
+        "lines": 0
+      },
+      "preview": {
+        "type": "swatch",
+        "colors": [
+          "#fde68a",
+          "#f59e0b",
+          "#84cc16",
+          "#0ea5e9",
+          "#7c3aed",
+          "#1f2937"
+        ]
+      },
+      "likes": 37
     },
     {
       "id": "ex-particle-fx",
@@ -107,17 +175,25 @@
       "title": "축하 파티클 이펙트 모음",
       "summary": "결제 완료·레벨업 순간에 쓰는 가벼운 캔버스 파티클 8종",
       "category": "effect",
-      "tags": ["Canvas", "애니메이션", "가벼움"],
+      "tags": [
+        "Canvas",
+        "애니메이션",
+        "가벼움"
+      ],
       "price": 6000,
       "license": "commercial",
       "seller": "예시 판매자 C",
       "createdAt": "2026-12-06",
-      "stats": { "files": 9, "lines": 610 },
+      "stats": {
+        "files": 9,
+        "lines": 610
+      },
       "preview": {
         "type": "code",
         "lang": "css",
         "text": "@keyframes pop {\n  0%   { transform: scale(0); opacity: 0; }\n  60%  { transform: scale(1.2); opacity: 1; }\n  100% { transform: scale(1); }\n}"
-      }
+      },
+      "likes": 30
     },
     {
       "id": "ex-kr-food-dataset",
@@ -125,17 +201,456 @@
       "title": "한국 음식 영양 정보 데이터셋",
       "summary": "음식 1,200종의 열량·탄단지를 정리한 CSV (공공데이터 가공)",
       "category": "dataset",
-      "tags": ["CSV", "공공데이터", "영양"],
+      "tags": [
+        "CSV",
+        "공공데이터",
+        "영양"
+      ],
       "price": 11000,
       "license": "commercial",
       "seller": "예시 판매자 F",
       "createdAt": "2026-11-26",
-      "stats": { "files": 1, "lines": 1201 },
+      "stats": {
+        "files": 1,
+        "lines": 1201
+      },
       "preview": {
         "type": "code",
         "lang": "csv",
         "text": "name,kcal,carb,protein,fat\n김치찌개,210,12,14,11\n비빔밥,560,85,18,15\n떡볶이,480,98,9,6"
-      }
+      },
+      "likes": 16
+    },
+    {
+      "id": "ex-saas-dashboard",
+      "sample": true,
+      "title": "구독 서비스 매출 대시보드",
+      "summary": "월 매출·이탈률·신규 가입을 한 화면에 보여 주는 대시보드",
+      "category": "web-app",
+      "tags": [
+        "Chart",
+        "반응형",
+        "Supabase"
+      ],
+      "price": 29000,
+      "license": "commercial",
+      "seller": "예시 판매자 G",
+      "createdAt": "2026-12-08",
+      "stats": {
+        "files": 22,
+        "lines": 2650
+      },
+      "preview": {
+        "type": "code",
+        "lang": "jsx",
+        "text": "export function Revenue({ rows }) {\n  const mrr = rows.reduce((s, r) => s + r.amount, 0);\n  return <Stat label=\"월 매출\" value={mrr} />;\n}"
+      },
+      "likes": 41
+    },
+    {
+      "id": "ex-portfolio-one",
+      "sample": true,
+      "title": "개발자 원페이지 포트폴리오",
+      "summary": "프로젝트 카드·연락 폼이 들어간 한 장짜리 포트폴리오",
+      "category": "web-app",
+      "tags": [
+        "HTML",
+        "포트폴리오",
+        "다크모드"
+      ],
+      "price": 12000,
+      "license": "commercial",
+      "seller": "예시 판매자 H",
+      "createdAt": "2026-12-05",
+      "stats": {
+        "files": 6,
+        "lines": 640
+      },
+      "preview": {
+        "type": "code",
+        "lang": "html",
+        "text": "<main class=\"portfolio\">\n  <h1>안녕하세요, 프론트엔드 개발자입니다</h1>\n  <ul class=\"projects\"></ul>\n</main>"
+      },
+      "likes": 18
+    },
+    {
+      "id": "ex-cs-agent",
+      "sample": true,
+      "title": "고객 문의 1차 응대 에이전트",
+      "summary": "자주 묻는 질문을 찾아 답하고 어려운 건 담당자에게 넘기는 에이전트",
+      "category": "ai-agent",
+      "tags": [
+        "MCP",
+        "에이전트",
+        "고객지원"
+      ],
+      "price": 25000,
+      "license": "commercial",
+      "seller": "예시 판매자 I",
+      "createdAt": "2026-12-07",
+      "stats": {
+        "files": 9,
+        "lines": 980
+      },
+      "preview": {
+        "type": "code",
+        "lang": "markdown",
+        "text": "---\nname: cs-first-reply\ndescription: 문의를 분류하고 FAQ로 답한 뒤 사람에게 넘길지 판단\n---\n1. 문의 유형 분류\n2. FAQ 검색"
+      },
+      "likes": 33
+    },
+    {
+      "id": "ex-meeting-prompt",
+      "sample": true,
+      "title": "회의록 요약 프롬프트 12종",
+      "summary": "녹취록을 결정 사항·할 일·담당자로 정리하는 프롬프트 묶음",
+      "category": "ai-agent",
+      "tags": [
+        "프롬프트",
+        "회의록",
+        "업무"
+      ],
+      "price": 5000,
+      "license": "commercial",
+      "seller": "예시 판매자 B",
+      "createdAt": "2026-12-02",
+      "stats": {
+        "files": 12,
+        "lines": 420
+      },
+      "preview": {
+        "type": "code",
+        "lang": "markdown",
+        "text": "# 회의록 정리\n아래 녹취록에서\n- 결정된 것\n- 할 일(담당자, 기한)\n만 표로 정리해 줘."
+      },
+      "likes": 27
+    },
+    {
+      "id": "ex-tower-defense",
+      "sample": true,
+      "title": "타워 디펜스 웨이브 시스템",
+      "summary": "적 웨이브·타워 업그레이드·골드 경제가 들어간 웹게임 뼈대",
+      "category": "game",
+      "tags": [
+        "Phaser",
+        "타워디펜스",
+        "밸런스"
+      ],
+      "price": 35000,
+      "license": "commercial",
+      "seller": "예시 판매자 J",
+      "createdAt": "2026-12-06",
+      "stats": {
+        "files": 31,
+        "lines": 4100
+      },
+      "preview": {
+        "type": "code",
+        "lang": "javascript",
+        "text": "function spawnWave(n) {\n  const count = 5 + n * 2;\n  for (let i = 0; i < count; i++)\n    enemies.push(makeEnemy(n));\n}"
+      },
+      "likes": 22
+    },
+    {
+      "id": "ex-roblox-obby",
+      "sample": true,
+      "title": "로블록스 장애물 코스 체크포인트",
+      "summary": "저장·리스폰·타이머가 들어간 오비 체크포인트 스크립트",
+      "category": "game",
+      "tags": [
+        "Luau",
+        "로블록스",
+        "오비"
+      ],
+      "price": 9000,
+      "license": "commercial",
+      "seller": "예시 판매자 K",
+      "createdAt": "2026-12-03",
+      "stats": {
+        "files": 4,
+        "lines": 310
+      },
+      "preview": {
+        "type": "code",
+        "lang": "lua",
+        "text": "checkpoint.Touched:Connect(function(hit)\n  local plr = Players:GetPlayerFromCharacter(hit.Parent)\n  if plr then save(plr, stage) end\nend)"
+      },
+      "likes": 15
+    },
+    {
+      "id": "ex-form-kit",
+      "sample": true,
+      "title": "검증 메시지가 친절한 폼 세트",
+      "summary": "회원가입·문의·결제 정보 폼과 오류 안내 문구",
+      "category": "ui",
+      "tags": [
+        "폼",
+        "접근성",
+        "검증"
+      ],
+      "price": 8000,
+      "license": "commercial",
+      "seller": "예시 판매자 L",
+      "createdAt": "2026-12-07",
+      "stats": {
+        "files": 8,
+        "lines": 760
+      },
+      "preview": {
+        "type": "code",
+        "lang": "css",
+        "text": "input:user-invalid {\n  border-color: var(--danger);\n}\ninput:user-invalid ~ .error { display: block; }"
+      },
+      "likes": 19
+    },
+    {
+      "id": "ex-pastel-ds",
+      "sample": true,
+      "title": "파스텔 디자인 시스템 토큰",
+      "summary": "색·글자 크기·여백·그림자 토큰과 버튼·배지 예시",
+      "category": "ui",
+      "tags": [
+        "디자인시스템",
+        "토큰",
+        "파스텔"
+      ],
+      "price": 15000,
+      "license": "commercial",
+      "seller": "예시 판매자 E",
+      "createdAt": "2026-12-04",
+      "stats": {
+        "files": 11,
+        "lines": 520
+      },
+      "preview": {
+        "type": "swatch",
+        "colors": [
+          "#fde2e4",
+          "#fad2e1",
+          "#e2ece9",
+          "#bee1e6",
+          "#cddafd"
+        ]
+      },
+      "likes": 24
+    },
+    {
+      "id": "ex-mail-digest",
+      "sample": true,
+      "title": "메일함 하루 요약 보고 스크립트",
+      "summary": "아침마다 받은 메일을 중요도별로 묶어 메신저로 보내 줘요",
+      "category": "automation",
+      "tags": [
+        "Apps Script",
+        "메일",
+        "요약"
+      ],
+      "price": 10000,
+      "license": "commercial",
+      "seller": "예시 판매자 D",
+      "createdAt": "2026-12-08",
+      "stats": {
+        "files": 3,
+        "lines": 280
+      },
+      "preview": {
+        "type": "code",
+        "lang": "javascript",
+        "text": "function morningDigest() {\n  const threads = GmailApp.search(\"newer_than:1d\");\n  const top = threads.filter(isImportant);\n  notify(format(top));\n}"
+      },
+      "likes": 36
+    },
+    {
+      "id": "ex-price-crawler",
+      "sample": true,
+      "title": "쇼핑몰 가격 변동 알림",
+      "summary": "관심 상품 가격이 내려가면 알려 주는 파이썬 크롤러",
+      "category": "automation",
+      "tags": [
+        "Python",
+        "크롤링",
+        "알림"
+      ],
+      "price": 14000,
+      "license": "commercial",
+      "seller": "예시 판매자 M",
+      "createdAt": "2026-12-01",
+      "stats": {
+        "files": 5,
+        "lines": 390
+      },
+      "preview": {
+        "type": "code",
+        "lang": "python",
+        "text": "def check(url, target):\n    price = parse_price(fetch(url))\n    if price <= target:\n        send_alert(url, price)"
+      },
+      "likes": 21
+    },
+    {
+      "id": "ex-sky-bg",
+      "sample": true,
+      "title": "도트 하늘 배경 24장",
+      "summary": "낮·노을·밤 하늘을 담은 640×360 도트 배경 묶음",
+      "category": "image-asset",
+      "tags": [
+        "도트",
+        "배경",
+        "PNG"
+      ],
+      "price": 12000,
+      "license": "commercial",
+      "seller": "예시 판매자 C",
+      "createdAt": "2026-12-06",
+      "stats": {
+        "files": 24,
+        "lines": 0
+      },
+      "preview": {
+        "type": "swatch",
+        "colors": [
+          "#87ceeb",
+          "#f6a96b",
+          "#e86a5c",
+          "#5b4b8a",
+          "#1b1f3b"
+        ]
+      },
+      "likes": 29
+    },
+    {
+      "id": "ex-line-icons",
+      "sample": true,
+      "title": "업무용 선 아이콘 200종",
+      "summary": "24px 격자로 맞춘 SVG 선 아이콘, 굵기 조절 가능",
+      "category": "image-asset",
+      "tags": [
+        "SVG",
+        "아이콘",
+        "업무"
+      ],
+      "price": 18000,
+      "license": "commercial",
+      "seller": "예시 판매자 N",
+      "createdAt": "2026-12-03",
+      "stats": {
+        "files": 200,
+        "lines": 0
+      },
+      "preview": {
+        "type": "swatch",
+        "colors": [
+          "#111827",
+          "#374151",
+          "#9ca3af",
+          "#e5e7eb",
+          "#ffffff"
+        ]
+      },
+      "likes": 17
+    },
+    {
+      "id": "ex-text-glitch",
+      "sample": true,
+      "title": "제목 글리치 텍스트 효과",
+      "summary": "마우스를 올리면 글자가 흔들리는 CSS 글리치 효과 6종",
+      "category": "effect",
+      "tags": [
+        "CSS",
+        "텍스트",
+        "호버"
+      ],
+      "price": 4000,
+      "license": "commercial",
+      "seller": "예시 판매자 C",
+      "createdAt": "2026-12-07",
+      "stats": {
+        "files": 6,
+        "lines": 240
+      },
+      "preview": {
+        "type": "code",
+        "lang": "css",
+        "text": ".glitch::before {\n  content: attr(data-text);\n  animation: shift .3s steps(2) infinite;\n  clip-path: inset(0 0 60% 0);\n}"
+      },
+      "likes": 31
+    },
+    {
+      "id": "ex-snow-canvas",
+      "sample": true,
+      "title": "눈 내리는 캔버스 배경",
+      "summary": "가볍게 돌아가는 눈송이 파티클 배경, 밀도 조절 가능",
+      "category": "effect",
+      "tags": [
+        "Canvas",
+        "파티클",
+        "겨울"
+      ],
+      "price": 5000,
+      "license": "commercial",
+      "seller": "예시 판매자 O",
+      "createdAt": "2026-12-08",
+      "stats": {
+        "files": 2,
+        "lines": 160
+      },
+      "preview": {
+        "type": "code",
+        "lang": "javascript",
+        "text": "function tick() {\n  for (const f of flakes) {\n    f.y += f.speed; f.x += Math.sin(f.y / 30);\n  }\n  requestAnimationFrame(tick);\n}"
+      },
+      "likes": 26
+    },
+    {
+      "id": "ex-kr-holiday",
+      "sample": true,
+      "title": "대한민국 공휴일 데이터 2020~2030",
+      "summary": "대체공휴일까지 포함한 공휴일 JSON·CSV",
+      "category": "dataset",
+      "tags": [
+        "JSON",
+        "공휴일",
+        "달력"
+      ],
+      "price": 6000,
+      "license": "commercial",
+      "seller": "예시 판매자 F",
+      "createdAt": "2026-12-05",
+      "stats": {
+        "files": 2,
+        "lines": 0
+      },
+      "preview": {
+        "type": "code",
+        "lang": "json",
+        "text": "[\n  { \"date\": \"2027-01-01\", \"name\": \"신정\" },\n  { \"date\": \"2027-02-06\", \"name\": \"설날\" }\n]"
+      },
+      "likes": 20
+    },
+    {
+      "id": "ex-chat-intents",
+      "sample": true,
+      "title": "상담 챗봇 의도 분류 학습 데이터",
+      "summary": "배송·환불·회원 등 18개 의도로 나눈 한국어 문장 5,000개",
+      "category": "dataset",
+      "tags": [
+        "CSV",
+        "챗봇",
+        "학습데이터"
+      ],
+      "price": 22000,
+      "license": "commercial",
+      "seller": "예시 판매자 I",
+      "createdAt": "2026-12-02",
+      "stats": {
+        "files": 1,
+        "lines": 0
+      },
+      "preview": {
+        "type": "code",
+        "lang": "csv",
+        "text": "text,intent\n배송 언제 와요?,shipping\n환불하고 싶어요,refund\n비밀번호를 잊었어요,account"
+      },
+      "likes": 14
     }
   ]
 }

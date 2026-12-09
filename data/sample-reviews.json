@@ -1,0 +1,101 @@
+{
+  "note": "모든 후기는 화면 확인용 예시입니다.",
+  "reviews": [
+    {
+      "itemId": "ex-landing-kit",
+      "rating": 5,
+      "author": "예시 구매자 1",
+      "text": "문구만 바꿔서 그날 바로 배포했어요. 모바일에서도 깔끔해요.",
+      "at": "2026-12-01",
+      "sample": true
+    },
+    {
+      "itemId": "ex-landing-kit",
+      "rating": 4,
+      "author": "예시 구매자 2",
+      "text": "구성은 좋은데 섹션이 하나 더 있었으면 해요.",
+      "at": "2026-12-02",
+      "sample": true
+    },
+    {
+      "itemId": "ex-claude-skill-pack",
+      "rating": 5,
+      "author": "예시 구매자 3",
+      "text": "주간 보고 쓰는 시간이 절반으로 줄었어요.",
+      "at": "2026-12-03",
+      "sample": true
+    },
+    {
+      "itemId": "ex-pixel-rpg-kit",
+      "rating": 5,
+      "author": "예시 구매자 4",
+      "text": "전투 로직이 깔끔하게 나뉘어 있어서 확장하기 쉬웠어요.",
+      "at": "2026-12-04",
+      "sample": true
+    },
+    {
+      "itemId": "ex-pixel-rpg-kit",
+      "rating": 4,
+      "author": "예시 구매자 5",
+      "text": "상태이상 종류가 더 많으면 좋겠지만 뼈대로 충분해요.",
+      "at": "2026-12-05",
+      "sample": true
+    },
+    {
+      "itemId": "ex-sheet-bot",
+      "rating": 5,
+      "author": "예시 구매자 6",
+      "text": "입금 확인 문자 돌리던 일이 없어졌어요.",
+      "at": "2026-12-06",
+      "sample": true
+    },
+    {
+      "itemId": "ex-pixel-icons",
+      "rating": 4,
+      "author": "예시 구매자 7",
+      "text": "크기가 딱 맞아서 바로 썼어요.",
+      "at": "2026-12-07",
+      "sample": true
+    },
+    {
+      "itemId": "ex-particle-fx",
+      "rating": 5,
+      "author": "예시 구매자 8",
+      "text": "가벼워서 좋아요.",
+      "at": "2026-12-08",
+      "sample": true
+    },
+    {
+      "itemId": "ex-saas-dashboard",
+      "rating": 4,
+      "author": "예시 구매자 9",
+      "text": "차트 구성이 실무에 바로 쓸 만해요.",
+      "at": "2026-12-01",
+      "sample": true
+    },
+    {
+      "itemId": "ex-cs-agent",
+      "rating": 5,
+      "author": "예시 구매자 10",
+      "text": "FAQ 연결만 바꾸니 바로 돌아가요.",
+      "at": "2026-12-02",
+      "sample": true
+    },
+    {
+      "itemId": "ex-mail-digest",
+      "rating": 5,
+      "author": "예시 구매자 11",
+      "text": "아침마다 요약 받는 게 이렇게 편할 줄 몰랐어요.",
+      "at": "2026-12-03",
+      "sample": true
+    },
+    {
+      "itemId": "ex-snow-canvas",
+      "rating": 4,
+      "author": "예시 구매자 12",
+      "text": "시즌 이벤트 페이지에 잘 썼어요.",
+      "at": "2026-12-04",
+      "sample": true
+    }
+  ]
+}

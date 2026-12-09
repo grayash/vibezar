@@ -2,7 +2,7 @@
 // 현재 MVP는 체험 모드만 구현. Supabase 연결 시 같은 함수 이름으로 교체한다(supabase/schema.sql 참고).
 import { CONFIG } from './config.js';
 
-const KEY = { items: 'vm.items', purchases: 'vm.purchases', feedback: 'vm.feedback', me: 'vm.me' };
+const KEY = { items: 'vm.items', purchases: 'vm.purchases', feedback: 'vm.feedback', me: 'vm.me', cart: 'vm.cart', likes: 'vm.likes', reviews: 'vm.reviews' };
 
 const read = (k, fallback) => {
   try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch { return fallback; }
@@ -11,7 +11,7 @@ const write = (k, v) => {
   try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; }
 };
 
-let catCache, sampleCache;
+let catCache, sampleCache, reviewCache;
 const base = new URL('../data/', import.meta.url);
 
 export async function getCatalog() {
@@ -101,5 +101,83 @@ export function sendFeedback(text) {
 export function resetAll() {
   Object.values(KEY).forEach((k) => { try { localStorage.removeItem(k); } catch {} });
 }
+
+// ── 장바구니 ── 상품 id 목록만 저장하고, 보여 줄 때 최신 상품 정보로 다시 찾는다
+export const cartIds = () => read(KEY.cart, []);
+export function inCart(id) { return cartIds().includes(id); }
+export function addToCart(id) {
+  const ids = cartIds();
+  if (ids.includes(id)) return false;
+  write(KEY.cart, [id, ...ids]);
+  notify();
+  return true;
+}
+export function removeFromCart(id) { write(KEY.cart, cartIds().filter((x) => x !== id)); notify(); }
+export async function cartItems() {
+  const all = await listItems();
+  return cartIds().map((id) => all.find((it) => it.id === id)).filter(Boolean);
+}
+export async function checkoutCart() {
+  const items = await cartItems();
+  let n = 0;
+  for (const it of items) if (requestPurchase(it)) n++;
+  write(KEY.cart, []);
+  notify();
+  return n;
+}
+
+// ── 좋아요 ──
+const likedIds = () => read(KEY.likes, []);
+export function isLiked(id) { return likedIds().includes(id); }
+export function toggleLike(id) {
+  const ids = likedIds();
+  const on = !ids.includes(id);
+  write(KEY.likes, on ? [id, ...ids] : ids.filter((x) => x !== id));
+  return on;
+}
+export function likeCount(item) { return (item.likes || 0) + (isLiked(item.id) ? 1 : 0); }
+export async function likedItems() {
+  const all = await listItems();
+  return likedIds().map((id) => all.find((it) => it.id === id)).filter(Boolean);
+}
+
+// ── 평가·후기 ── 예시 후기(data/sample-reviews.json) + 이 브라우저에서 쓴 후기
+async function sampleReviews() {
+  if (!reviewCache) {
+    try { reviewCache = (await (await fetch(new URL('sample-reviews.json', base))).json()).reviews; }
+    catch { reviewCache = []; }
+  }
+  return reviewCache;
+}
+export async function reviewsFor(id) {
+  const mine = read(KEY.reviews, []).filter((r) => r.itemId === id);
+  const samples = (await sampleReviews()).filter((r) => r.itemId === id);
+  return [...mine, ...samples];
+}
+export async function ratingSummary(id) {
+  const list = await reviewsFor(id);
+  const avg = list.length ? list.reduce((s, r) => s + r.rating, 0) / list.length : 0;
+  return { count: list.length, avg: Math.round(avg * 10) / 10 };
+}
+export async function allRatings() {
+  const map = {};
+  for (const r of [...read(KEY.reviews, []), ...(await sampleReviews())]) {
+    const m = (map[r.itemId] ||= { sum: 0, count: 0 });
+    m.sum += r.rating; m.count++;
+  }
+  for (const k in map) map[k] = { count: map[k].count, avg: Math.round((map[k].sum / map[k].count) * 10) / 10 };
+  return map;
+}
+export const canReview = (id) => purchases().some((p) => p.itemId === id);
+export const myReview = (id) => read(KEY.reviews, []).find((r) => r.itemId === id && r.authorId === me().id) || null;
+export function saveReview(id, rating, text) {
+  const list = read(KEY.reviews, []).filter((r) => !(r.itemId === id && r.authorId === me().id));
+  list.unshift({ itemId: id, rating: Math.min(5, Math.max(1, rating | 0)), text: text.trim().slice(0, 500),
+    author: me().nickname || '구매자', authorId: me().id, at: new Date().toLocaleDateString('sv-SE') });
+  write(KEY.reviews, list);
+}
+
+// 장바구니 개수 같은 공통 표시를 갱신하라는 신호
+function notify() { window.dispatchEvent(new CustomEvent('vz:cart')); }
 
 export const fee = (price) => Math.round(price * CONFIG.platformFeeRate);

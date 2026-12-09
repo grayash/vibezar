@@ -1,0 +1,24 @@
+<main id="main" class="narrow section">
+  <h1>장바구니</h1>
+  <p class="muted" id="cart-note">담아 둔 결과물을 한 번에 구매 요청할 수 있어요.</p>
+  <ul class="cart-list" id="cart-list"></ul>
+  <section class="panel cart-sum" id="cart-sum" hidden aria-labelledby="sum-title">
+    <h2 id="sum-title" class="visually-hidden">합계</h2>
+    <dl class="money">
+      <dt>상품 수</dt><dd id="sum-count"></dd>
+      <dt>합계</dt><dd id="sum-total"></dd>
+    </dl>
+    <button type="button" class="btn primary block field" id="checkout">모두 구매 요청하기</button>
+    <p class="muted small field">체험판이라 실제 결제는 일어나지 않아요. 요청은 내 보관함에 담겨요.</p>
+  </section>
+</main>
+<dialog id="checkout-dialog" closedby="any" aria-labelledby="co-title">
+  <form method="dialog" class="stack">
+    <h2 id="co-title">모두 구매 요청할까요?</h2>
+    <p id="co-text"></p>
+    <div class="row end">
+      <button class="btn ghost" value="cancel">취소</button>
+      <button class="btn primary" value="ok">구매 요청하기</button>
+    </div>
+  </form>
+</dialog>

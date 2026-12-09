@@ -28,16 +28,22 @@
     </div>
   </section>
 
-  <section class="section wrap" aria-labelledby="new-title">
+  <section class="section wrap" aria-labelledby="new-title" id="rec">
     <div class="section-head">
-      <h2 id="new-title">새로 올라온 결과물</h2>
+      <h2 id="new-title">새로 올라온 분야별 추천</h2>
       <a href="browse.html">전체 보기</a>
     </div>
-    <nav class="chips" aria-label="분야 바로가기">
-      <a href="browse.html" aria-current="true"><svg class="ico" aria-hidden="true"><use href="img/icons.svg#all"/></svg>전체</a>
-      {{CAT_CHIPS}}
-    </nav>
-    <ul class="grid" id="latest" aria-live="polite"></ul>
+    <div class="rec-bar">
+      <div class="chips" role="tablist" aria-label="추천 분야" id="rec-tabs">
+        {{CAT_TABS}}
+      </div>
+      <button type="button" class="rec-toggle" id="rec-toggle" aria-pressed="false" aria-label="자동 전환 멈춤"><svg class="ico" aria-hidden="true"><use href="img/icons.svg#pause"/></svg></button>
+    </div>
+    <div class="rec-progress" id="rec-progress" aria-hidden="true"><span></span></div>
+    <div id="rec-panel" role="tabpanel" aria-live="off">
+      <ul class="grid" id="latest"></ul>
+      <p class="rec-more"><a id="rec-more" href="browse.html">이 분야 더 보기<svg class="ico" aria-hidden="true"><use href="img/icons.svg#arrow"/></svg></a></p>
+    </div>
   </section>
 
   <section class="section wrap" aria-labelledby="cat-title">
@@ -51,11 +57,11 @@
   </section>
 
   <section class="section wrap" aria-labelledby="how-title">
-    <div class="section-head"><h2 id="how-title">판매는 세 단계면 끝나요</h2></div>
+    <div class="section-head"><h2 id="how-title">판매는 세 단계</h2></div>
     <ol class="steps-how">
-      <li><h3>파일이나 폴더 올리기</h3><p>코드·이미지·데이터를 끌어다 놓으면 돼요. 분석은 내 브라우저 안에서만 해요.</p></li>
-      <li><h3>자동 분석 확인</h3><p>분야를 나누고, API 키·토큰·.env 같은 비밀값이 섞여 있으면 등록 전에 막아 줘요.</p></li>
-      <li><h3>추천 가격으로 등록</h3><p>분야 기본 가격, 작업량, 비슷한 상품을 보고 첫 판매가를 제안해요.</p></li>
+      <li><h3>올리기</h3><p>파일이나 폴더를 끌어다 놓아요.</p></li>
+      <li><h3>자동 확인</h3><p>분야 분류와 비밀키 검사를 해 줘요.</p></li>
+      <li><h3>가격 정하고 등록</h3><p>추천 가격 중에 고르면 끝이에요.</p></li>
     </ol>
   </section>
 

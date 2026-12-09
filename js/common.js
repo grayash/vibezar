@@ -1,6 +1,6 @@
 // 공통 요소: 머리말·꼬리말, 공유 버튼, 의견 보내기, 카드·미리보기 그리기
 import { CONFIG, isDemo } from './config.js';
-import { sendFeedback } from './store.js';
+import { sendFeedback, cartIds, isLiked, toggleLike, likeCount } from './store.js';
 import { won } from './analyze.js';
 
 // 안전한 요소 생성 — 사용자 입력은 항상 textContent로만 넣는다(innerHTML 사용 안 함)
@@ -26,6 +26,11 @@ export function mountLayout() {
     const slot = document.getElementById('demo-slot');
     if (slot) slot.append(banner); else document.querySelector('.site-header')?.after(banner);
   }
+  const badge = document.getElementById('cart-count');
+  const paintCart = () => { const n = cartIds().length; if (badge) { badge.textContent = n; badge.hidden = !n; } };
+  paintCart();
+  window.addEventListener('vz:cart', paintCart);
+  window.addEventListener('storage', paintCart);
   document.getElementById('share-btn')?.addEventListener('click', share);
   document.getElementById('feedback-btn')?.addEventListener('click', openFeedback);
   document.body.append(feedbackDialog(), h('div', { id: 'toast', role: 'status', 'aria-live': 'polite' }));
@@ -140,6 +145,7 @@ export function preview(item, { large = false } = {}) {
     return h('div', { class: 'preview swatch', 'aria-label': '색 구성 미리보기', role: 'img' },
       (p.colors || []).filter((c) => /^#[0-9a-f]{3,8}$/i.test(c)).map((c) => { const s = h('span'); s.style.background = c; return s; }));
   }
+  if (p.type === 'code' && !large) return cover(item);
   if (p.type === 'code') {
     const lines = (p.text || '').split('\n');
     return h('div', { class: 'preview code' },
@@ -149,7 +155,49 @@ export function preview(item, { large = false } = {}) {
   return h('div', { class: 'preview empty' }, '미리보기 없음');
 }
 
-export function card(item, catalog) {
+// 상품마다 고유한 표지: id에서 색을 뽑고, 분야 아이콘과 코드 첫 줄을 얹는다
+export function hueOf(id) {
+  let x = 0;
+  for (const ch of String(id)) x = (x * 31 + ch.codePointAt(0)) >>> 0;
+  return x % 360;
+}
+function cover(item) {
+  const hue = hueOf(item.id);
+  const el = h('div', { class: 'preview cover' },
+    h('span', { class: 'cover-lang' }, item.preview?.lang || 'code'),
+    h('span', { class: 'cover-icon', 'aria-hidden': 'true' }, icon(item.category)),
+    h('pre', { 'aria-hidden': 'true' }, (item.preview?.text || '').split('\n').slice(0, 4).join('\n')));
+  el.style.setProperty('--h', hue);
+  return el;
+}
+
+export function stars(avg) {
+  const wrap = h('span', { class: 'stars', role: 'img', 'aria-label': `5점 만점에 ${avg}점` });
+  for (let i = 1; i <= 5; i++) {
+    const s = icon('star');
+    if (avg >= i - 0.25) s.classList.add('on'); else if (avg >= i - 0.75) s.classList.add('half');
+    wrap.append(s);
+  }
+  return wrap;
+}
+
+export function likeButton(item, { withCount = true, cls = '' } = {}) {
+  const label = () => (isLiked(item.id) ? '좋아요 취소' : '좋아요');
+  const count = h('span', { class: 'like-count' }, withCount ? String(likeCount(item)) : '');
+  const btn = h('button', { type: 'button', class: `like-btn ${cls}`.trim(), 'aria-pressed': String(isLiked(item.id)), 'aria-label': `${label()} · ${item.title}` },
+    icon('heart'), count);
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const on = toggleLike(item.id);
+    btn.setAttribute('aria-pressed', String(on));
+    btn.setAttribute('aria-label', `${label()} · ${item.title}`);
+    if (withCount) count.textContent = String(likeCount(item));
+    toast(on ? '좋아요한 결과물에 담았어요' : '좋아요를 취소했어요');
+  });
+  return btn;
+}
+
+export function card(item, catalog, ratings = {}) {
   const seller = item.seller || '판매자';
   return h('li', { class: 'card' },
     h('a', { href: `item.html?id=${encodeURIComponent(item.id)}`, class: 'card-link' },
@@ -158,11 +206,13 @@ export function card(item, catalog) {
         h('p', { class: 'card-cat' }, icon(item.category), catName(catalog, item.category), item.sample ? h('span', { class: 'badge sample' }, '예시') : null),
         h('h3', {}, item.title),
         h('p', { class: 'card-sum' }, item.summary),
+        ratings[item.id] ? h('p', { class: 'card-rating' }, stars(ratings[item.id].avg), h('b', {}, ratings[item.id].avg.toFixed(1)), h('span', {}, `후기 ${ratings[item.id].count}`)) : h('p', { class: 'card-rating muted' }, '아직 후기가 없어요'),
         h('div', { class: 'card-foot' },
           h('span', { class: 'seller' }, h('span', { class: 'avatar', 'aria-hidden': 'true' }, [...seller.replace(/^예시\s*/, '')].slice(-1)[0] || 'V'), h('span', {}, seller)),
           h('span', { class: 'card-price' }, won(item.price)))
       )
-    )
+    ),
+    likeButton(item, { cls: 'on-card' })
   );
 }
 

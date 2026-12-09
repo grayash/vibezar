@@ -1,8 +1,9 @@
 import { mountLayout, card, h, setMeta } from './common.js';
-import { getCatalog, listItems } from './store.js';
+import { getCatalog, listItems, allRatings } from './store.js';
 
 mountLayout();
 const catalog = await getCatalog();
+const ratings = await allRatings();
 const form = document.getElementById('filters');
 const params = new URLSearchParams(location.search);
 const state = { cat: params.get('cat') || '', q: params.get('q') || '', sort: params.get('sort') || 'new' };
@@ -46,7 +47,7 @@ async function render(push) {
   const items = await listItems({ category: state.cat, q: state.q, sort: state.sort });
   document.getElementById('count').textContent = `${items.length}개 상품`;
   const list = document.getElementById('list');
-  list.replaceChildren(...(items.length ? items.map((it) => card(it, catalog))
+  list.replaceChildren(...(items.length ? items.map((it) => card(it, catalog, ratings))
     : [h('li', { class: 'empty-state' }, '조건에 맞는 상품이 없어요. 검색어를 바꿔 보세요.')]));
 }
 render(false);

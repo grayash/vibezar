@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /my.html
+Disallow: /cart.html
 
 Sitemap: https://vibezar.com/sitemap.xml
