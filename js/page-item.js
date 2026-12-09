@@ -1,6 +1,6 @@
 import { mountLayout, h, preview, catName, toast, lightDismissFallback, share, setMeta, icon, stars, likeButton, syncValidity } from './common.js';
 import { CONFIG } from './config.js';
-import { getCatalog, getItem, requestPurchase, purchases, addToCart, inCart, reviewsFor, ratingSummary, canReview, myReview, saveReview } from './store.js';
+import { getCatalog, getItem, requestPurchase, purchases, addToCart, inCart, reviewsFor, canReview, myReview, saveReview } from './store.js';
 import { won } from './analyze.js';
 
 mountLayout();
@@ -48,7 +48,8 @@ if (!item) {
         h('p', { class: 'muted' }, item.summary),
         (() => { const p = preview(item, { large: true }); p.classList.add('large'); return p; })(),
         item.previewNote ? h('p', { class: 'muted small' }, item.previewNote) : null,
-        h('ul', { class: 'tags', 'aria-label': '태그' }, (item.tags || []).map((t) => h('li', {}, t)))
+        h('ul', { class: 'tags', 'aria-label': '태그' }, (item.tags || []).map((t) => h('li', {}, t))),
+        detailsBlock(item)
       ),
       h('aside', { class: 'panel buy-box', 'aria-label': '구매' },
         h('p', { class: 'price' }, won(item.price)),
@@ -85,8 +86,23 @@ if (!item) {
     toast('구매 요청을 내 보관함에 담았어요. 이제 후기를 남길 수 있어요');
   });
 
+  function detailsBlock(it) {
+    const d = it.details || {};
+    if (!d.forWho && !d.includes?.length && !d.steps?.length) return null;
+    return h('div', { class: 'item-details' },
+      d.forWho ? h('section', { class: 'info-card' }, h('h2', {}, '이런 분께 좋아요'), h('p', {}, d.forWho)) : null,
+      d.includes?.length ? h('section', { class: 'info-card' }, h('h2', {}, `들어 있는 파일 ${d.includes.length}가지`),
+        h('ul', { class: 'file-list' }, d.includes.map((f) => h('li', {}, h('code', {}, f.path), h('span', {}, f.desc))))) : null,
+      d.steps?.length ? h('section', { class: 'info-card' }, h('h2', {}, `사용 방법 ${d.steps.length}단계`),
+        h('ol', { class: 'how-list' }, d.steps.map((s) => h('li', {}, s)))) : null,
+      d.needs?.length ? h('section', { class: 'info-card' }, h('h2', {}, '준비물'),
+        h('ul', { class: 'tags' }, d.needs.map((n) => h('li', {}, n)))) : null,
+      it.sample ? h('p', { class: 'muted small' }, '이 상품은 화면을 이해하기 위한 예시예요. 실제로 판매·다운로드되지 않아요.') : null);
+  }
+
   async function renderReviews() {
-    const [list, sum] = await Promise.all([reviewsFor(item.id), ratingSummary(item.id)]);
+    const list = await reviewsFor(item.id);
+    const sum = { count: list.length, avg: list.length ? Math.round((list.reduce((s, r) => s + r.rating, 0) / list.length) * 10) / 10 : 0 };
     ratingLine.replaceChildren(...(sum.count
       ? [stars(sum.avg), h('b', {}, sum.avg.toFixed(1)), h('a', { href: '#rv-title' }, `후기 ${sum.count}개`)]
       : [h('span', {}, '아직 후기가 없어요')]));
@@ -149,13 +165,15 @@ if (!item) {
         h('p', { class: 'error-msg', id: 'rv-err' }, '⚠️ 5자 이상 적어 주세요.')),
       h('div', { class: 'row end field' }, h('button', { type: 'submit', class: 'btn primary' }, prev ? '고친 후기 저장' : '후기 등록')));
     const check = syncValidity(form);
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!rating) { toast('별점을 골라 주세요'); pick.querySelector('input').focus(); return; }
       if (!check()) return;
-      saveReview(item.id, rating, text.value);
-      toast('후기를 남겼어요. 고마워요!');
-      renderReviews();
+      try {
+        await saveReview(item.id, rating, text.value);
+        toast('후기를 남겼어요. 고마워요!');
+        renderReviews();
+      } catch (err) { toast(err.message); }
     });
     return form;
   }

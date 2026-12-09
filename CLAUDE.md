@@ -13,7 +13,8 @@ AI 바이브 코딩으로 만든 결과물(웹앱·AI 에이전트·게임·UI·
 - tools/build.py — 공통 head(SEO·og·CSP·JSON-LD)·머리말·꼬리말을 붙여 루트 HTML, sitemap.xml, robots.txt, manifest 생성
 - data/site.json — 사이트 이름, 페이지별 제목·설명, 메뉴, FAQ (문구는 여기서만 수정)
 - data/categories.json — 분야·라이선스·이미지 출처, data/sample-items.json — 예시 상품 24개(분야당 3개, 기본 좋아요 수 likes), data/sample-reviews.json — 예시 후기(모두 '예시' 표시)
-- js/ — config.js(사이트 설정·Supabase), common.js(공통 동작·카드·setMeta), store.js(저장소), page-*.js
+- js/ — config.js(사이트 설정·Supabase 공개 키), common.js(공통 동작·카드·setMeta), store.js(저장소: shared/readonly/demo 3모드), page-*.js, vendor/supabase.js(supabase-js 2.120.0 UMD, CSP 때문에 직접 포함)
+- supabase/ — README.md(설정 메모), seed.sql(예시 데이터)
 - css/style.css — 디자인 토큰과 전체 스타일 (Tripo 스튜디오 참고: 어두운 무대 + 노란 강조, 알약형 메뉴)
 - img/ — favicon.svg, icons.svg(선 아이콘 스프라이트), icon-192/512, apple-touch-icon, og.png
 
@@ -27,3 +28,6 @@ AI 바이브 코딩으로 만든 결과물(웹앱·AI 에이전트·게임·UI·
 - Tripo 스타일 디자인 적용(다크 히어로+검색 카드, 칩, 둥근 갤러리 카드), 라이트/다크 모두 지원
 - 남은 일: 도메인 구매·호스팅(정적 호스팅 + 404.html 지정), Google Search Console 등록·sitemap 제출, Supabase 연결, 결제(Stripe Connect)
 - 2026-12-09 추가: 장바구니(cart.html), 좋아요(카드·상세, 내 보관함 목록), 별점·후기(구매 요청한 사람만 작성, 상세에 평균·목록), 상품별 개별 표지(상품 id로 색 결정 + 분야 아이콘), 홈 분야별 추천 자동 전환(7초, 멈춤 버튼·마우스/키보드 진입 시 멈춤·움직임 줄이기 설정 시 정지), 판매 안내 문구 간소화
+- 2026-12-09 Supabase 연결: 프로젝트 vibezar(서울) 생성, 테이블 7개(profiles·items·likes·cart_items·purchases·reviews·feedback) 모두 RLS, 예시 상품 24·후기 12 시드. 익명 로그인이 꺼져 있어 현재 '읽기 전용' 모드(상품·후기·좋아요 수는 서버, 쓰기는 브라우저). 서버에 닿지 않으면(Claude 미리보기 등) 자동 체험 모드.
+- 예시 상품에 상세 정보(이런 분께·들어 있는 파일·사용 방법·준비물) 추가, 상세 페이지에 카드로 표시
+- 남은 일: 익명 로그인 켜기(사용자 승인 필요), 공개 임시 주소 배포(GitHub 저장소 생성이 자동 승인에서 막힘 → 사용자 승인 필요)

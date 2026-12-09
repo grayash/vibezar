@@ -165,7 +165,7 @@ form.addEventListener('submit', async (e) => {
     try { preview = { type: 'image', src: await thumbnail(report.images[0]) }; } catch { /* 미리보기 생략 */ }
   }
   try {
-    const item = createItem({
+    const item = await createItem({
       title: form.title.value.trim(),
       summary: form.summary.value.trim(),
       category: form.category.value,

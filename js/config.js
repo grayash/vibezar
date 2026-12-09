@@ -6,8 +6,9 @@ export const CONFIG = {
   // 의견 받기: 비워 두면 사이트 안의 의견 보내기 창을 쓴다
   feedbackUrl: '',
   // Supabase 연결 정보 — 비어 있으면 '체험 모드'(이 기기 브라우저에만 저장)
-  supabaseUrl: '',
-  supabaseKey: '',
+  // 공개용(publishable) 키 — 브라우저에 노출돼도 되는 키이며, 데이터 보호는 DB의 행 단위 보안 규칙(RLS)이 맡는다
+  supabaseUrl: 'https://qdwuilyhdmsqzuozsuyd.supabase.co',
+  supabaseKey: 'sb_publishable_CnZQYYQ-a45Hjx-Zevcf2g_9yBcpA0y',
   platformFeeRate: 0.15,
   currency: 'KRW',
   maxFileSizeMB: 20,

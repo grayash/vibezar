@@ -32,9 +32,9 @@ render();
 const dlg = document.getElementById('reset-dialog');
 lightDismissFallback(dlg);
 document.getElementById('reset-btn').addEventListener('click', () => dlg.showModal());
-dlg.addEventListener('close', () => {
+dlg.addEventListener('close', async () => {
   if (dlg.returnValue !== 'ok') return;
-  resetAll();
+  await resetAll();
   form.nick.value = '';
   render();
   toast('모두 지웠어요');

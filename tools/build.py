@@ -85,6 +85,7 @@ def head(name, meta):
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="css/style.css">
 {page_ld(name, meta)}
+<script src="js/vendor/supabase.js" defer></script>
 <script type="module" src="js/{SCRIPTS[name]}.js"></script>
 </head>'''
 

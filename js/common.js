@@ -1,6 +1,6 @@
 // 공통 요소: 머리말·꼬리말, 공유 버튼, 의견 보내기, 카드·미리보기 그리기
-import { CONFIG, isDemo } from './config.js';
-import { sendFeedback, cartIds, isLiked, toggleLike, likeCount } from './store.js';
+import { CONFIG } from './config.js';
+import { sendFeedback, cartIds, isLiked, toggleLike, likeCount, mode } from './store.js';
 import { won } from './analyze.js';
 
 // 안전한 요소 생성 — 사용자 입력은 항상 textContent로만 넣는다(innerHTML 사용 안 함)
@@ -19,10 +19,13 @@ export function h(tag, props = {}, ...children) {
 
 // 머리말·꼬리말은 HTML에 정적으로 들어 있다(검색엔진이 링크를 읽을 수 있게). 여기서는 동작만 붙인다.
 export function mountLayout() {
-  if (isDemo()) {
-    const banner = h('p', { class: 'demo-banner' },
-      h('strong', {}, '체험 모드'), ' · 등록·구매 기록은 이 브라우저에만 저장되고 결제는 아직 진행되지 않아요. ',
-      h('a', { href: 'privacy.html' }, '자세히'));
+  {
+    const msg = {
+      shared: ['베타', ' · 좋아요·후기·등록은 익명 계정으로 서버에 저장돼 모두에게 보여요. 결제는 아직 진행되지 않아요. '],
+      readonly: ['베타', ' · 상품·후기는 서버에서 불러오고, 좋아요·장바구니·후기 쓰기는 지금은 이 브라우저에만 저장돼요. 결제는 아직 진행되지 않아요. '],
+      demo: ['체험 모드', ' · 등록·구매 기록은 이 브라우저에만 저장되고 결제는 아직 진행되지 않아요. ']
+    }[mode()];
+    const banner = h('p', { class: 'demo-banner' }, h('strong', {}, msg[0]), msg[1], h('a', { href: 'privacy.html' }, '개인정보 처리 안내'));
     const slot = document.getElementById('demo-slot');
     if (slot) slot.append(banner); else document.querySelector('.site-header')?.after(banner);
   }
@@ -30,6 +33,7 @@ export function mountLayout() {
   const paintCart = () => { const n = cartIds().length; if (badge) { badge.textContent = n; badge.hidden = !n; } };
   paintCart();
   window.addEventListener('vz:cart', paintCart);
+  window.addEventListener('vz:error', (e) => toast(e.detail));
   window.addEventListener('storage', paintCart);
   document.getElementById('share-btn')?.addEventListener('click', share);
   document.getElementById('feedback-btn')?.addEventListener('click', openFeedback);
