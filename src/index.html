@@ -1,0 +1,68 @@
+<main id="main">
+  <section class="hero-band" aria-labelledby="hero-title">
+    <div class="wrap hero">
+      <h1 id="hero-title">AI로 만든 결과물을 사고파는<br>바이브 코딩 마켓, Vibezar</h1>
+      <p class="lead">웹앱·AI 에이전트·게임·UI·이미지 에셋을 미리보고 바로 거래하세요. 올리기만 하면 자동 분류, 비밀키 검사, 가격 추천까지 끝나요.</p>
+
+      <form class="search-card" role="search" action="browse.html" method="get">
+        <label for="hero-q" class="visually-hidden">찾는 결과물</label>
+        <input type="search" id="hero-q" name="q" placeholder="예: 랜딩 페이지, 스킬, 도트 아이콘" enterkeyhint="search" autocomplete="off">
+        <div class="search-foot">
+          <ul class="quick" aria-label="많이 찾는 검색어">
+            <li><a href="browse.html?q=%EB%9E%9C%EB%94%A9">랜딩 페이지</a></li>
+            <li><a href="browse.html?cat=ai-agent">클로드 스킬</a></li>
+            <li><a href="browse.html?q=%EB%8F%84%ED%8A%B8">도트 에셋</a></li>
+            <li><a href="browse.html?cat=automation">시트 자동화</a></li>
+          </ul>
+          <button class="btn primary" type="submit"><svg class="ico" aria-hidden="true"><use href="img/icons.svg#search"/></svg>검색</button>
+        </div>
+      </form>
+
+      <a class="hero-sub" href="sell.html"><svg class="ico" aria-hidden="true"><use href="img/icons.svg#upload"/></svg>파일 올려서 판매 시작하기<svg class="ico" aria-hidden="true"><use href="img/icons.svg#arrow"/></svg></a>
+      <ul class="trust">
+        <li><svg class="ico" aria-hidden="true"><use href="img/icons.svg#shield"/></svg>등록 전 비밀키 자동 검사</li>
+        <li><svg class="ico" aria-hidden="true"><use href="img/icons.svg#tag"/></svg>첫 판매가 추천</li>
+        <li><svg class="ico" aria-hidden="true"><use href="img/icons.svg#all"/></svg>8개 분야 자동 분류</li>
+      </ul>
+      <div id="demo-slot"></div>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="new-title">
+    <div class="section-head">
+      <h2 id="new-title">새로 올라온 결과물</h2>
+      <a href="browse.html">전체 보기</a>
+    </div>
+    <nav class="chips" aria-label="분야 바로가기">
+      <a href="browse.html" aria-current="true"><svg class="ico" aria-hidden="true"><use href="img/icons.svg#all"/></svg>전체</a>
+      {{CAT_CHIPS}}
+    </nav>
+    <ul class="grid" id="latest" aria-live="polite"></ul>
+  </section>
+
+  <section class="section wrap" aria-labelledby="cat-title">
+    <div class="section-head">
+      <h2 id="cat-title">분야별로 찾기</h2>
+      <p>바이브 코딩 트렌드에 맞춰 나눈 8개 분야</p>
+    </div>
+    <ul class="cats">
+      {{CAT_CARDS}}
+    </ul>
+  </section>
+
+  <section class="section wrap" aria-labelledby="how-title">
+    <div class="section-head"><h2 id="how-title">판매는 세 단계면 끝나요</h2></div>
+    <ol class="steps-how">
+      <li><h3>파일이나 폴더 올리기</h3><p>코드·이미지·데이터를 끌어다 놓으면 돼요. 분석은 내 브라우저 안에서만 해요.</p></li>
+      <li><h3>자동 분석 확인</h3><p>분야를 나누고, API 키·토큰·.env 같은 비밀값이 섞여 있으면 등록 전에 막아 줘요.</p></li>
+      <li><h3>추천 가격으로 등록</h3><p>분야 기본 가격, 작업량, 비슷한 상품을 보고 첫 판매가를 제안해요.</p></li>
+    </ol>
+  </section>
+
+  <section class="section wrap" aria-labelledby="faq-title">
+    <div class="section-head"><h2 id="faq-title">자주 묻는 질문</h2></div>
+    <div class="faq">
+      {{FAQ}}
+    </div>
+  </section>
+</main>

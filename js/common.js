@@ -17,44 +17,56 @@ export function h(tag, props = {}, ...children) {
   return el;
 }
 
-const NAV = [
-  ['index.html', '홈'],
-  ['browse.html', '둘러보기'],
-  ['sell.html', '판매하기'],
-  ['my.html', '내 보관함']
-];
-
+// 머리말·꼬리말은 HTML에 정적으로 들어 있다(검색엔진이 링크를 읽을 수 있게). 여기서는 동작만 붙인다.
 export function mountLayout() {
-  const here = location.pathname.split('/').pop() || 'index.html';
-  const header = h('header', { class: 'site-header' },
-    h('div', { class: 'wrap header-inner' },
-      h('a', { class: 'logo', href: 'index.html' }, h('span', { class: 'logo-mark', 'aria-hidden': 'true' }, '◆'), CONFIG.siteName),
-      h('nav', { 'aria-label': '주요 메뉴' },
-        h('ul', {}, NAV.map(([href, label]) =>
-          h('li', {}, h('a', { href, 'aria-current': href === here ? 'page' : null }, label))))
-      )
-    )
-  );
-  document.body.prepend(header);
-
   if (isDemo()) {
-    header.after(h('p', { class: 'demo-banner' },
+    const banner = h('p', { class: 'demo-banner' },
       h('strong', {}, '체험 모드'), ' · 등록·구매 기록은 이 브라우저에만 저장되고 결제는 아직 진행되지 않아요. ',
-      h('a', { href: 'privacy.html' }, '자세히')));
+      h('a', { href: 'privacy.html' }, '자세히'));
+    const slot = document.getElementById('demo-slot');
+    if (slot) slot.append(banner); else document.querySelector('.site-header')?.after(banner);
   }
-
-  const footer = h('footer', { class: 'site-footer' },
-    h('div', { class: 'wrap footer-inner' },
-      h('p', {}, `${CONFIG.siteName} — ${CONFIG.tagline}`),
-      h('div', { class: 'footer-actions' },
-        h('button', { type: 'button', class: 'btn ghost small', onclick: share }, '공유하기'),
-        h('button', { type: 'button', class: 'btn ghost small', onclick: openFeedback }, '의견 보내기'),
-        h('a', { href: 'privacy.html' }, '개인정보 처리 안내')
-      )
-    )
-  );
-  document.body.append(footer);
+  document.getElementById('share-btn')?.addEventListener('click', share);
+  document.getElementById('feedback-btn')?.addEventListener('click', openFeedback);
   document.body.append(feedbackDialog(), h('div', { id: 'toast', role: 'status', 'aria-live': 'polite' }));
+}
+
+// 선 아이콘(img/icons.svg 스프라이트)
+const SVG = 'http://www.w3.org/2000/svg';
+export function icon(id) {
+  const svg = document.createElementNS(SVG, 'svg');
+  svg.setAttribute('class', 'ico');
+  svg.setAttribute('aria-hidden', 'true');
+  const use = document.createElementNS(SVG, 'use');
+  use.setAttribute('href', `img/icons.svg#${id}`);
+  svg.append(use);
+  return svg;
+}
+
+// 동적 페이지(상세·분야)의 제목·설명·canonical·구조화 데이터를 바꾼다
+export function setMeta({ title, description, path, jsonld }) {
+  if (title) {
+    document.title = title;
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', title);
+  }
+  if (description) {
+    for (const sel of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]'])
+      document.querySelector(sel)?.setAttribute('content', description);
+  }
+  if (path != null) {
+    const url = `${CONFIG.domain}/${path}`;
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', url);
+  }
+  if (jsonld) {
+    document.getElementById('ld-dynamic')?.remove();
+    const s = document.createElement('script');
+    s.type = 'application/ld+json';
+    s.id = 'ld-dynamic';
+    s.textContent = JSON.stringify(jsonld);
+    document.head.append(s);
+  }
 }
 
 export function toast(msg) {
@@ -138,14 +150,17 @@ export function preview(item, { large = false } = {}) {
 }
 
 export function card(item, catalog) {
+  const seller = item.seller || '판매자';
   return h('li', { class: 'card' },
     h('a', { href: `item.html?id=${encodeURIComponent(item.id)}`, class: 'card-link' },
       preview(item),
       h('div', { class: 'card-body' },
-        h('p', { class: 'card-cat' }, catName(catalog, item.category), item.sample ? h('span', { class: 'badge sample' }, '예시') : null),
+        h('p', { class: 'card-cat' }, icon(item.category), catName(catalog, item.category), item.sample ? h('span', { class: 'badge sample' }, '예시') : null),
         h('h3', {}, item.title),
         h('p', { class: 'card-sum' }, item.summary),
-        h('p', { class: 'card-price' }, won(item.price))
+        h('div', { class: 'card-foot' },
+          h('span', { class: 'seller' }, h('span', { class: 'avatar', 'aria-hidden': 'true' }, [...seller.replace(/^예시\s*/, '')].slice(-1)[0] || 'V'), h('span', {}, seller)),
+          h('span', { class: 'card-price' }, won(item.price)))
       )
     )
   );

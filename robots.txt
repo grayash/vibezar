@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /my.html
+
+Sitemap: https://vibezar.com/sitemap.xml

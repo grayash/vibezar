@@ -1,4 +1,4 @@
-import { mountLayout, card, h } from './common.js';
+import { mountLayout, card, h, setMeta } from './common.js';
 import { getCatalog, listItems } from './store.js';
 
 mountLayout();
@@ -9,8 +9,8 @@ const state = { cat: params.get('cat') || '', q: params.get('q') || '', sort: pa
 form.q.value = state.q; form.sort.value = state.sort; form.cat.value = state.cat;
 
 const chips = document.getElementById('chips');
-const chipLink = (id, label) => h('a', { href: '#', 'data-cat': id, 'aria-current': state.cat === id ? 'true' : null }, label);
-chips.append(chipLink('', '전체'), ...catalog.categories.map((c) => chipLink(c.id, `${c.icon} ${c.name}`)));
+// 칩은 HTML에 정적 링크로 들어 있다(검색엔진용). 현재 분야만 표시하고 클릭은 페이지 안에서 처리한다.
+chips.querySelectorAll('a[data-cat]').forEach((a) => (a.dataset.cat === state.cat ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
 chips.addEventListener('click', (e) => {
   const a = e.target.closest('a[data-cat]');
   if (!a) return;
@@ -35,8 +35,14 @@ async function render(push) {
     history.replaceState(null, '', 'browse.html' + (p.size ? '?' + p : ''));
   }
   const cat = catalog.categories.find((c) => c.id === state.cat);
-  document.getElementById('title').textContent = cat ? cat.name : '둘러보기';
-  document.title = `${cat ? cat.name : '둘러보기'} — 바이브마켓`;
+  const heading = cat ? `${cat.name} 결과물` : 'AI 개발 결과물 둘러보기';
+  document.getElementById('title').textContent = heading;
+  document.getElementById('page-desc').textContent = cat ? cat.desc : '웹앱, AI 에이전트, 게임, UI, 이미지 에셋까지 분야와 검색어로 찾아보세요.';
+  setMeta({
+    title: cat ? `${cat.name} — AI 바이브 코딩 결과물 | Vibezar` : 'AI 개발 결과물 둘러보기 — 웹앱·스킬·게임·에셋 | Vibezar',
+    description: cat ? `${cat.desc}. Vibezar에서 AI로 만든 ${cat.name} 결과물을 미리보고 구매하세요.` : null,
+    path: cat ? `browse.html?cat=${cat.id}` : 'browse.html'
+  });
   const items = await listItems({ category: state.cat, q: state.q, sort: state.sort });
   document.getElementById('count').textContent = `${items.length}개 상품`;
   const list = document.getElementById('list');

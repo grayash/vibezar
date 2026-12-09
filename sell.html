@@ -4,25 +4,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0c0a08">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>판매 등록 — 바이브마켓</title>
-<meta name="description" content="파일을 올리면 자동 분류·비밀키 검사·가격 추천을 해 드려요.">
+<title>AI 결과물 판매 등록 — 자동 분류·가격 추천 | Vibezar</title>
+<meta name="claude:search" content="Vibezar 판매 등록 화면입니다. 파일 올리기, 자동 분석, 상품 정보 세 단계로 AI 개발 결과물을 상품으로 등록합니다.">
+<meta name="description" content="파일이나 폴더를 올리면 분야 자동 분류, 비밀키 노출 검사, 첫 판매가 추천까지 한 번에. 분석은 내 브라우저 안에서만 해요.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://vibezar.com/sell.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="바이브마켓">
-<meta property="og:title" content="판매 등록 — 바이브마켓">
-<meta property="og:description" content="파일을 올리면 자동 분류·비밀키 검사·가격 추천을 해 드려요.">
-<meta property="og:image" content="img/og.png">
+<meta property="og:site_name" content="Vibezar">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://vibezar.com/sell.html">
+<meta property="og:title" content="AI 결과물 판매 등록 — 자동 분류·가격 추천 | Vibezar">
+<meta property="og:description" content="파일이나 폴더를 올리면 분야 자동 분류, 비밀키 노출 검사, 첫 판매가 추천까지 한 번에. 분석은 내 브라우저 안에서만 해요.">
+<meta property="og:image" content="https://vibezar.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vibezar — AI로 만든 개발 결과물을 사고파는 바이브 코딩 마켓">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI 결과물 판매 등록 — 자동 분류·가격 추천 | Vibezar">
+<meta name="twitter:description" content="파일이나 폴더를 올리면 분야 자동 분류, 비밀키 노출 검사, 첫 판매가 추천까지 한 번에. 분석은 내 브라우저 안에서만 해요.">
+<meta name="twitter:image" content="https://vibezar.com/img/og.png">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="css/style.css">
+
 <script type="module" src="js/page-sell.js"></script>
 </head>
 <body>
-<main class="narrow section">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="index.html" aria-label="Vibezar 홈"><img src="img/favicon.svg" width="30" height="30" alt=""><span>Vibezar</span></a>
+    <nav aria-label="주요 메뉴"><ul><li><a href="index.html">홈</a></li><li><a href="browse.html">둘러보기</a></li><li><a href="sell.html" aria-current="page">판매하기</a></li><li><a href="my.html">내 보관함</a></li></ul></nav>
+    <a class="btn primary small header-cta" href="sell.html">판매 등록</a>
+  </div>
+</header>
+<main id="main" class="narrow section">
   <h1>판매 등록</h1>
   <p class="muted">파일 내용은 이 브라우저 안에서만 분석하고, 서버로 보내지 않아요.</p>
   <ol class="steps" id="steps">
@@ -121,5 +144,23 @@
     </div>
   </form>
 </main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="logo" href="index.html"><img src="img/favicon.svg" width="30" height="30" alt=""><span>Vibezar</span></a>
+      <p>AI로 만든 개발 결과물을 사고파는 바이브 코딩 마켓. 올리면 자동 분류·비밀키 검사·가격 추천까지.</p>
+      <div class="footer-actions">
+        <button type="button" class="btn ghost small" id="share-btn">공유하기</button>
+        <button type="button" class="btn ghost small" id="feedback-btn">의견 보내기</button>
+      </div>
+    </div>
+    <nav aria-labelledby="f-cat"><h2 id="f-cat">분야</h2><ul><li><a href="browse.html?cat=web-app">웹앱·템플릿</a></li><li><a href="browse.html?cat=ai-agent">AI 에이전트·프롬프트</a></li><li><a href="browse.html?cat=game">게임</a></li><li><a href="browse.html?cat=ui">UI 컴포넌트</a></li><li><a href="browse.html?cat=automation">자동화 스크립트</a></li><li><a href="browse.html?cat=image-asset">이미지 에셋</a></li><li><a href="browse.html?cat=effect">이펙트·애니메이션</a></li><li><a href="browse.html?cat=dataset">데이터셋</a></li></ul></nav>
+    <nav aria-labelledby="f-svc"><h2 id="f-svc">서비스</h2><ul><li><a href="browse.html">둘러보기</a></li><li><a href="sell.html">판매하기</a></li><li><a href="my.html">내 보관함</a></li><li><a href="privacy.html">개인정보 처리 안내</a></li></ul></nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 Vibezar · 체험판(MVP)</span>
+    <a href="privacy.html">개인정보 처리 안내</a>
+  </div>
+</footer>
 </body>
 </html>

@@ -1,4 +1,5 @@
-import { mountLayout, h, preview, catName, toast, lightDismissFallback, share } from './common.js';
+import { mountLayout, h, preview, catName, toast, lightDismissFallback, share, setMeta, icon } from './common.js';
+import { CONFIG } from './config.js';
 import { getCatalog, getItem, requestPurchase, purchases } from './store.js';
 import { won } from './analyze.js';
 
@@ -12,8 +13,27 @@ if (!item) {
   main.replaceChildren(h('div', { class: 'empty-state' },
     h('h1', {}, '상품을 찾을 수 없어요'), h('p', { class: 'field' }, h('a', { href: 'browse.html' }, '둘러보기로 돌아가기'))));
 } else {
-  document.title = `${item.title} — 바이브마켓`;
-  document.querySelector('meta[property="og:title"]').setAttribute('content', item.title);
+  const cname = catName(catalog, item.category);
+  const path = `item.html?id=${encodeURIComponent(item.id)}`;
+  setMeta({
+    title: `${item.title} — ${cname} | Vibezar`,
+    description: `${item.summary} · ${cname} · ${won(item.price)}`,
+    path,
+    // 예시 상품은 실제 판매 상품이 아니므로 구조화 데이터를 넣지 않는다
+    jsonld: item.sample ? null : {
+      '@context': 'https://schema.org',
+      '@graph': [
+        { '@type': 'Product', name: item.title, description: item.summary, category: cname,
+          keywords: (item.tags || []).join(', '), url: `${CONFIG.domain}/${path}`,
+          brand: { '@type': 'Brand', name: item.seller || CONFIG.siteName },
+          offers: { '@type': 'Offer', price: item.price, priceCurrency: CONFIG.currency, availability: 'https://schema.org/InStock', url: `${CONFIG.domain}/${path}` } },
+        { '@type': 'BreadcrumbList', itemListElement: [
+          { '@type': 'ListItem', position: 1, name: '둘러보기', item: `${CONFIG.domain}/browse.html` },
+          { '@type': 'ListItem', position: 2, name: cname, item: `${CONFIG.domain}/browse.html?cat=${item.category}` },
+          { '@type': 'ListItem', position: 3, name: item.title }] }
+      ]
+    }
+  });
   const lic = catalog.licenses.find((l) => l.id === item.license);
   const already = () => purchases().some((p) => p.itemId === item.id);
   const buyBtn = h('button', { type: 'button', class: 'btn primary block' }, already() ? '구매 요청 완료' : '구매하기');
@@ -21,8 +41,9 @@ if (!item) {
 
   main.replaceChildren(h('div', { class: 'detail' },
     h('div', { class: 'stack' },
-      h('p', { class: 'breadcrumb' }, h('a', { href: 'browse.html' }, '둘러보기'), ' › ',
-        h('a', { href: `browse.html?cat=${item.category}` }, catName(catalog, item.category))),
+      h('nav', { class: 'breadcrumb', 'aria-label': '현재 위치' }, h('ol', {},
+        h('li', {}, h('a', { href: 'browse.html' }, '둘러보기')),
+        h('li', {}, h('a', { href: `browse.html?cat=${item.category}` }, cname)))),
       h('h1', {}, item.title, item.sample ? h('span', { class: 'badge sample' }, ' 예시') : null),
       h('p', { class: 'muted' }, item.summary),
       (() => { const p = preview(item, { large: true }); p.classList.add('large'); return p; })(),

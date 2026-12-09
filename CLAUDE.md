@@ -1,0 +1,28 @@
+# Vibezar (구 바이브마켓) — 프로젝트 설명서
+
+## 목적
+AI 바이브 코딩으로 만든 결과물(웹앱·AI 에이전트·게임·UI·자동화·이미지 에셋·이펙트·데이터셋)을 사고파는 마켓 MVP.
+핵심 기능 3개: ① 판매 등록(자동 분류·비밀키 검사·가격 추천) ② 둘러보기·미리보기 ③ 구매 요청(결제는 다음 단계).
+
+## 배포 주소
+- 예정 도메인: https://vibezar.com (canonical·og·sitemap 모두 이 주소 기준, data/site.json의 domain)
+- 현재 미리보기: Claude 아티팩트 「Vibezar — AI 바이브 코딩 마켓」(slug 7e69d9ad-5317-40db-9c7c-60a906667a20)
+
+## 파일 구조
+- src/*.html — 페이지 본문만. 직접 루트 HTML을 고치지 말고 여기 고친 뒤 `python3 tools/build.py`
+- tools/build.py — 공통 head(SEO·og·CSP·JSON-LD)·머리말·꼬리말을 붙여 루트 HTML, sitemap.xml, robots.txt, manifest 생성
+- data/site.json — 사이트 이름, 페이지별 제목·설명, 메뉴, FAQ (문구는 여기서만 수정)
+- data/categories.json — 분야·라이선스·이미지 출처, data/sample-items.json — 예시 상품(모두 '예시' 표시)
+- js/ — config.js(사이트 설정·Supabase), common.js(공통 동작·카드·setMeta), store.js(저장소), page-*.js
+- css/style.css — 디자인 토큰과 전체 스타일 (Tripo 스튜디오 참고: 어두운 무대 + 노란 강조, 알약형 메뉴)
+- img/ — favicon.svg, icons.svg(선 아이콘 스프라이트), icon-192/512, apple-touch-icon, og.png
+
+## 건드리면 안 되는 것
+- localStorage 키(vm.*) — 바꾸면 기존 체험 기록이 사라짐
+- CSP: 인라인 스크립트·인라인 style 속성 금지(JSON-LD 데이터 블록만 예외)
+- 예시 상품은 구조화 데이터(Product)를 넣지 않음, sitemap에도 넣지 않음
+
+## 현재 상태 (2026-12-09)
+- 이름을 Vibezar로 변경, 도메인 vibezar.com 기준 SEO 구성(제목·설명·canonical·og·twitter·JSON-LD WebSite/Organization/FAQPage/CollectionPage/Product·BreadcrumbList, sitemap, robots, manifest, 404)
+- Tripo 스타일 디자인 적용(다크 히어로+검색 카드, 칩, 둥근 갤러리 카드), 라이트/다크 모두 지원
+- 남은 일: 도메인 구매·호스팅(정적 호스팅 + 404.html 지정), Google Search Console 등록·sitemap 제출, Supabase 연결, 결제(Stripe Connect)

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://vibezar.com/</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://vibezar.com/browse.html</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://vibezar.com/sell.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://vibezar.com/privacy.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://vibezar.com/browse.html?cat=web-app</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://vibezar.com/browse.html?cat=ai-agent</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://vibezar.com/browse.html?cat=game</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://vibezar.com/browse.html?cat=ui</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://vibezar.com/browse.html?cat=automation</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://vibezar.com/browse.html?cat=image-asset</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://vibezar.com/browse.html?cat=effect</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://vibezar.com/browse.html?cat=dataset</loc><changefreq>daily</changefreq></url>
+</urlset>

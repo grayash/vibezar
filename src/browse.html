@@ -1,0 +1,27 @@
+<main id="main" class="wrap">
+  <header class="page-head">
+    <h1 id="title">AI 개발 결과물 둘러보기</h1>
+    <p id="page-desc">웹앱, AI 에이전트, 게임, UI, 이미지 에셋까지 분야와 검색어로 찾아보세요.</p>
+  </header>
+  <form class="filters" id="filters" role="search" action="browse.html">
+    <div>
+      <label for="q" class="visually-hidden">검색어</label>
+      <input type="search" id="q" name="q" placeholder="예: 랜딩 페이지, 스킬, 도트" enterkeyhint="search">
+    </div>
+    <div>
+      <label for="sort" class="visually-hidden">정렬</label>
+      <select id="sort" name="sort">
+        <option value="new">최신순</option>
+        <option value="low">낮은 가격순</option>
+        <option value="high">높은 가격순</option>
+      </select>
+    </div>
+    <input type="hidden" name="cat" id="cat">
+  </form>
+  <nav class="chips" id="chips" aria-label="분야">
+    <a href="browse.html" data-cat=""><svg class="ico" aria-hidden="true"><use href="img/icons.svg#all"/></svg>전체</a>
+    {{CAT_CHIPS_DATA}}
+  </nav>
+  <p class="muted small" id="count" role="status"></p>
+  <ul class="grid" id="list"></ul>
+</main>
