@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>둘러보기 — 바이브마켓</title>
+<meta name="description" content="분야·검색어로 AI 개발 결과물을 찾아보세요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="바이브마켓">
+<meta property="og:title" content="둘러보기 — 바이브마켓">
+<meta property="og:description" content="분야·검색어로 AI 개발 결과물을 찾아보세요.">
+<meta property="og:image" content="img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/page-browse.js"></script>
+</head>
+<body>
+<main class="wrap section">
+  <h1 id="title">둘러보기</h1>
+  <form class="filters" id="filters" role="search" action="browse.html">
+    <div>
+      <label for="q" class="visually-hidden">검색어</label>
+      <input type="search" id="q" name="q" placeholder="예: 랜딩 페이지, 스킬, 도트" enterkeyhint="search">
+    </div>
+    <div>
+      <label for="sort" class="visually-hidden">정렬</label>
+      <select id="sort" name="sort">
+        <option value="new">최신순</option>
+        <option value="low">낮은 가격순</option>
+        <option value="high">높은 가격순</option>
+      </select>
+    </div>
+    <input type="hidden" name="cat" id="cat">
+  </form>
+  <nav class="chips" id="chips" aria-label="분야"></nav>
+  <p class="muted small" id="count" role="status"></p>
+  <ul class="grid" id="list"></ul>
+</main>
+</body>
+</html>

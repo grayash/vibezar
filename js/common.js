@@ -1,0 +1,180 @@
+// 공통 요소: 머리말·꼬리말, 공유 버튼, 의견 보내기, 카드·미리보기 그리기
+import { CONFIG, isDemo } from './config.js';
+import { sendFeedback } from './store.js';
+import { won } from './analyze.js';
+
+// 안전한 요소 생성 — 사용자 입력은 항상 textContent로만 넣는다(innerHTML 사용 안 함)
+export function h(tag, props = {}, ...children) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k === 'text') el.textContent = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of children.flat()) if (c != null && c !== false) el.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return el;
+}
+
+const NAV = [
+  ['index.html', '홈'],
+  ['browse.html', '둘러보기'],
+  ['sell.html', '판매하기'],
+  ['my.html', '내 보관함']
+];
+
+export function mountLayout() {
+  const here = location.pathname.split('/').pop() || 'index.html';
+  const header = h('header', { class: 'site-header' },
+    h('div', { class: 'wrap header-inner' },
+      h('a', { class: 'logo', href: 'index.html' }, h('span', { class: 'logo-mark', 'aria-hidden': 'true' }, '◆'), CONFIG.siteName),
+      h('nav', { 'aria-label': '주요 메뉴' },
+        h('ul', {}, NAV.map(([href, label]) =>
+          h('li', {}, h('a', { href, 'aria-current': href === here ? 'page' : null }, label))))
+      )
+    )
+  );
+  document.body.prepend(header);
+
+  if (isDemo()) {
+    header.after(h('p', { class: 'demo-banner' },
+      h('strong', {}, '체험 모드'), ' · 등록·구매 기록은 이 브라우저에만 저장되고 결제는 아직 진행되지 않아요. ',
+      h('a', { href: 'privacy.html' }, '자세히')));
+  }
+
+  const footer = h('footer', { class: 'site-footer' },
+    h('div', { class: 'wrap footer-inner' },
+      h('p', {}, `${CONFIG.siteName} — ${CONFIG.tagline}`),
+      h('div', { class: 'footer-actions' },
+        h('button', { type: 'button', class: 'btn ghost small', onclick: share }, '공유하기'),
+        h('button', { type: 'button', class: 'btn ghost small', onclick: openFeedback }, '의견 보내기'),
+        h('a', { href: 'privacy.html' }, '개인정보 처리 안내')
+      )
+    )
+  );
+  document.body.append(footer);
+  document.body.append(feedbackDialog(), h('div', { id: 'toast', role: 'status', 'aria-live': 'polite' }));
+}
+
+export function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+export async function share() {
+  const data = { title: document.title, text: CONFIG.tagline, url: location.href };
+  try {
+    if (navigator.share) { await navigator.share(data); return; }
+  } catch (e) {
+    if (e.name === 'AbortError') return;
+  }
+  try { await navigator.clipboard.writeText(location.href); toast('주소를 복사했어요'); }
+  catch { toast('주소창의 주소를 복사해 공유해 주세요'); }
+}
+
+// 의견 보내기 — 네이티브 <dialog> + 바깥 클릭으로 닫기
+function feedbackDialog() {
+  const dlg = h('dialog', { id: 'feedback', closedby: 'any', 'aria-labelledby': 'fb-title' });
+  const form = h('form', { method: 'dialog', class: 'stack' },
+    h('h2', { id: 'fb-title' }, '의견 보내기'),
+    h('p', { class: 'muted' }, '불편한 점이나 있으면 좋을 기능을 알려 주세요. 이름·연락처는 적지 않아도 돼요.'),
+    h('label', { for: 'fb-text' }, '의견'),
+    h('textarea', { id: 'fb-text', name: 'text', rows: '5', required: true, maxlength: '1000' }),
+    h('div', { class: 'row end' },
+      h('button', { type: 'button', class: 'btn ghost', onclick: () => dlg.close() }, '닫기'),
+      h('button', { type: 'submit', class: 'btn primary', value: 'send' }, '보내기'))
+  );
+  form.addEventListener('submit', (e) => {
+    if (e.submitter?.value !== 'send') return;
+    sendFeedback(form.text.value);
+    form.reset();
+    toast('의견 고마워요!');
+  });
+  dlg.append(form);
+  lightDismissFallback(dlg);
+  return dlg;
+}
+
+export function openFeedback() {
+  if (CONFIG.feedbackUrl) { window.open(CONFIG.feedbackUrl, '_blank', 'noopener'); return; }
+  document.getElementById('feedback').showModal();
+}
+
+// Safari 등 closedby 미지원 브라우저용 바깥 클릭 닫기
+export function lightDismissFallback(dialog) {
+  if ('closedBy' in HTMLDialogElement.prototype) return;
+  dialog.addEventListener('click', (e) => {
+    if (e.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    const inside = r.top <= e.clientY && e.clientY <= r.bottom && r.left <= e.clientX && e.clientX <= r.right;
+    if (!inside) dialog.close();
+  });
+}
+
+export function catName(catalog, id) {
+  return catalog.categories.find((c) => c.id === id)?.name || '기타';
+}
+
+export function preview(item, { large = false } = {}) {
+  const p = item.preview || {};
+  if (p.type === 'image' && p.src?.startsWith('data:image/')) {
+    return h('div', { class: 'preview image' }, h('img', { src: p.src, alt: `${item.title} 미리보기`, loading: 'lazy', width: '480', height: '300' }));
+  }
+  if (p.type === 'swatch') {
+    return h('div', { class: 'preview swatch', 'aria-label': '색 구성 미리보기', role: 'img' },
+      (p.colors || []).filter((c) => /^#[0-9a-f]{3,8}$/i.test(c)).map((c) => { const s = h('span'); s.style.background = c; return s; }));
+  }
+  if (p.type === 'code') {
+    const lines = (p.text || '').split('\n');
+    return h('div', { class: 'preview code' },
+      h('span', { class: 'lang' }, p.lang || 'code'),
+      h('pre', { tabindex: large ? '0' : null }, h('code', {}, (large ? lines : lines.slice(0, 6)).join('\n'))));
+  }
+  return h('div', { class: 'preview empty' }, '미리보기 없음');
+}
+
+export function card(item, catalog) {
+  return h('li', { class: 'card' },
+    h('a', { href: `item.html?id=${encodeURIComponent(item.id)}`, class: 'card-link' },
+      preview(item),
+      h('div', { class: 'card-body' },
+        h('p', { class: 'card-cat' }, catName(catalog, item.category), item.sample ? h('span', { class: 'badge sample' }, '예시') : null),
+        h('h3', {}, item.title),
+        h('p', { class: 'card-sum' }, item.summary),
+        h('p', { class: 'card-price' }, won(item.price))
+      )
+    )
+  );
+}
+
+// :user-invalid 상태와 aria-invalid·aria-describedby를 맞춘다(Modern Web Guidance)
+export function syncValidity(form) {
+  const link = (el, shown) => {
+    const id = el.dataset.error;
+    if (!id) return;
+    const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter((x) => x && x !== id);
+    if (shown) ids.push(id);
+    if (ids.length) el.setAttribute('aria-describedby', ids.join(' ')); else el.removeAttribute('aria-describedby');
+  };
+  const update = (el) => {
+    let bad = false;
+    try { bad = el.matches(':user-invalid'); } catch { bad = el.dataset.touched === '1' && !el.checkValidity(); }
+    el.setAttribute('aria-invalid', bad ? 'true' : 'false');
+    link(el, bad);
+  };
+  const fields = form.querySelectorAll('input, select, textarea');
+  fields.forEach((el) => {
+    el.setAttribute('aria-invalid', 'false');
+    ['blur', 'input', 'change'].forEach((ev) => el.addEventListener(ev, () => { el.dataset.touched = '1'; update(el); }));
+  });
+  return () => {
+    fields.forEach((el) => { el.dataset.touched = '1'; update(el); });
+    const first = [...fields].find((el) => !el.checkValidity());
+    if (first) first.focus();
+    return !first;
+  };
+}

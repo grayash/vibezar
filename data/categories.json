@@ -1,0 +1,86 @@
+{
+  "categories": [
+    {
+      "id": "web-app",
+      "name": "웹앱·템플릿",
+      "desc": "바로 띄울 수 있는 웹 서비스, 랜딩 페이지, 대시보드",
+      "icon": "🌐",
+      "price": [9000, 49000],
+      "extensions": ["html", "jsx", "tsx", "vue", "svelte", "astro"],
+      "keywords": ["index.html", "router", "fetch(", "next.config", "vite.config", "landing", "dashboard", "firebase", "supabase"]
+    },
+    {
+      "id": "ai-agent",
+      "name": "AI 에이전트·프롬프트",
+      "desc": "프롬프트 묶음, 스킬, MCP 서버, 에이전트 워크플로",
+      "icon": "🤖",
+      "price": [5000, 39000],
+      "extensions": ["prompt", "mdc"],
+      "keywords": ["skill.md", "claude.md", "agents.md", "mcp", "system prompt", "prompt", "anthropic", "openai", "langchain", "agent", "llm"]
+    },
+    {
+      "id": "game",
+      "name": "게임",
+      "desc": "웹게임, 로블록스·유니티 스크립트, 게임 시스템",
+      "icon": "🎮",
+      "price": [9000, 59000],
+      "extensions": ["lua", "luau", "gd", "unity", "cs"],
+      "keywords": ["phaser", "requestanimationframe", "sprite", "player", "score", "level", "roblox", "game", "hp", "inventory"]
+    },
+    {
+      "id": "ui",
+      "name": "UI 컴포넌트",
+      "desc": "버튼·카드·폼 같은 재사용 화면 조각과 디자인 시스템",
+      "icon": "🧩",
+      "price": [3000, 29000],
+      "extensions": ["css", "scss"],
+      "keywords": ["component", "button", "card", "modal", "dialog", "tailwind", "design token", "theme", "props"]
+    },
+    {
+      "id": "automation",
+      "name": "자동화 스크립트",
+      "desc": "업무 자동화, 크롤링, 시트·메일 연동 스크립트",
+      "icon": "⚙️",
+      "price": [5000, 39000],
+      "extensions": ["py", "gs", "sh", "ps1", "bat"],
+      "keywords": ["selenium", "playwright", "puppeteer", "cron", "schedule", "gspread", "spreadsheetapp", "smtp", "requests", "openpyxl", "automation"]
+    },
+    {
+      "id": "image-asset",
+      "name": "이미지 에셋",
+      "desc": "아이콘, 일러스트, 도트, 배경 이미지 묶음",
+      "icon": "🖼️",
+      "price": [3000, 29000],
+      "extensions": ["png", "jpg", "jpeg", "webp", "svg", "gif", "psd", "aseprite"],
+      "keywords": ["icon", "sprite sheet", "pixel", "illustration"]
+    },
+    {
+      "id": "effect",
+      "name": "이펙트·애니메이션",
+      "desc": "CSS·캔버스 애니메이션, 셰이더, 파티클 효과",
+      "icon": "✨",
+      "price": [3000, 25000],
+      "extensions": ["glsl", "frag", "vert", "lottie"],
+      "keywords": ["@keyframes", "animation", "shader", "particle", "three", "canvas", "gsap", "transition", "webgl"]
+    },
+    {
+      "id": "dataset",
+      "name": "데이터셋",
+      "desc": "정리된 CSV·JSON 데이터, 학습·테스트용 자료",
+      "icon": "📊",
+      "price": [5000, 49000],
+      "extensions": ["csv", "tsv", "jsonl", "parquet", "xlsx"],
+      "keywords": ["dataset", "rows", "columns", "label"]
+    }
+  ],
+  "licenses": [
+    { "id": "personal", "name": "개인용", "desc": "구매자 본인 프로젝트에만 사용" },
+    { "id": "commercial", "name": "상업용", "desc": "판매·광고 등 수익 프로젝트에도 사용 가능" },
+    { "id": "extended", "name": "확장(재판매 포함)", "desc": "구매자가 수정해서 다시 판매 가능" }
+  ],
+  "imageSources": [
+    { "id": "self", "name": "직접 그리거나 촬영했어요" },
+    { "id": "ai", "name": "AI 도구로 생성했어요" },
+    { "id": "licensed", "name": "상업 이용이 허용된 라이선스가 있어요" }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "note": "모든 항목은 화면 확인용 예시 데이터입니다. 실제 판매 상품이 아닙니다.",
+  "items": [
+    {
+      "id": "ex-landing-kit",
+      "sample": true,
+      "title": "1인 창업자용 랜딩 페이지 키트",
+      "summary": "문구만 바꾸면 바로 배포되는 반응형 랜딩 페이지 3종",
+      "category": "web-app",
+      "tags": ["HTML", "CSS", "다크모드", "반응형"],
+      "price": 19000,
+      "license": "commercial",
+      "seller": "예시 판매자 A",
+      "createdAt": "2026-12-01",
+      "stats": { "files": 14, "lines": 1820 },
+      "preview": {
+        "type": "code",
+        "lang": "html",
+        "text": "<section class=\"hero\">\n  <h1>하루 10분, 가계부 끝</h1>\n  <p>영수증 사진만 올리면 자동으로 정리돼요.</p>\n  <a class=\"cta\" href=\"#start\">무료로 시작하기</a>\n</section>"
+      }
+    },
+    {
+      "id": "ex-claude-skill-pack",
+      "sample": true,
+      "title": "업무 보고서 자동 정리 스킬 묶음",
+      "summary": "회의록·주간 보고를 정해진 양식으로 바꿔 주는 프롬프트와 스킬 5개",
+      "category": "ai-agent",
+      "tags": ["SKILL.md", "프롬프트", "업무 자동화"],
+      "price": 9000,
+      "license": "personal",
+      "seller": "예시 판매자 B",
+      "createdAt": "2026-12-03",
+      "stats": { "files": 5, "lines": 420 },
+      "preview": {
+        "type": "code",
+        "lang": "markdown",
+        "text": "---\nname: weekly-report\ndescription: 메모를 주간 보고 양식으로 정리\n---\n\n1. 완료한 일 / 진행 중 / 다음 주 계획으로 나눈다\n2. 숫자는 표로 정리한다"
+      }
+    },
+    {
+      "id": "ex-pixel-rpg-kit",
+      "sample": true,
+      "title": "도트 RPG 전투 시스템",
+      "summary": "턴제 전투·상태이상·레벨업 로직이 들어간 캔버스 웹게임 뼈대",
+      "category": "game",
+      "tags": ["JavaScript", "Canvas", "턴제"],
+      "price": 29000,
+      "license": "commercial",
+      "seller": "예시 판매자 C",
+      "createdAt": "2026-11-28",
+      "stats": { "files": 22, "lines": 3400 },
+      "preview": {
+        "type": "code",
+        "lang": "javascript",
+        "text": "function attack(user, target) {\n  const dmg = Math.max(1, user.atk - target.def);\n  target.hp -= dmg;\n  if (target.hp <= 0) return { result: 'win', exp: target.exp };\n  return { result: 'next', dmg };\n}"
+      }
+    },
+    {
+      "id": "ex-sheet-bot",
+      "sample": true,
+      "title": "구글 시트 입금 확인 알림 봇",
+      "summary": "시트에 새 입금 행이 생기면 담당자에게 메일로 알려 주는 Apps Script",
+      "category": "automation",
+      "tags": ["Apps Script", "구글 시트", "메일"],
+      "price": 12000,
+      "license": "commercial",
+      "seller": "예시 판매자 D",
+      "createdAt": "2026-12-05",
+      "stats": { "files": 2, "lines": 160 },
+      "preview": {
+        "type": "code",
+        "lang": "javascript",
+        "text": "function onEdit(e) {\n  const row = e.range.getRow();\n  const sheet = e.source.getActiveSheet();\n  if (sheet.getName() !== '입금') return;\n  MailApp.sendEmail(ADMIN, '새 입금 확인', `${row}행을 확인해 주세요`);\n}"
+      }
+    },
+    {
+      "id": "ex-glass-buttons",
+      "sample": true,
+      "title": "유리 질감 버튼·카드 컴포넌트",
+      "summary": "라이트·다크 모두 대응하는 버튼 12종과 카드 6종",
+      "category": "ui",
+      "tags": ["CSS", "컴포넌트", "다크모드"],
+      "price": 7000,
+      "license": "commercial",
+      "seller": "예시 판매자 A",
+      "createdAt": "2026-11-30",
+      "stats": { "files": 3, "lines": 380 },
+      "preview": { "type": "swatch", "colors": ["#e0e7ff", "#a5b4fc", "#6366f1", "#312e81"] }
+    },
+    {
+      "id": "ex-pixel-icons",
+      "sample": true,
+      "title": "32px 도트 아이콘 120종",
+      "summary": "게임·앱 메뉴에 바로 쓰는 도트 아이콘, PNG·SVG 포함",
+      "category": "image-asset",
+      "tags": ["도트", "아이콘", "PNG", "직접 제작"],
+      "price": 15000,
+      "license": "commercial",
+      "seller": "예시 판매자 E",
+      "createdAt": "2026-12-02",
+      "stats": { "files": 240, "lines": 0 },
+      "preview": { "type": "swatch", "colors": ["#fde68a", "#f59e0b", "#84cc16", "#0ea5e9", "#7c3aed", "#1f2937"] }
+    },
+    {
+      "id": "ex-particle-fx",
+      "sample": true,
+      "title": "축하 파티클 이펙트 모음",
+      "summary": "결제 완료·레벨업 순간에 쓰는 가벼운 캔버스 파티클 8종",
+      "category": "effect",
+      "tags": ["Canvas", "애니메이션", "가벼움"],
+      "price": 6000,
+      "license": "commercial",
+      "seller": "예시 판매자 C",
+      "createdAt": "2026-12-06",
+      "stats": { "files": 9, "lines": 610 },
+      "preview": {
+        "type": "code",
+        "lang": "css",
+        "text": "@keyframes pop {\n  0%   { transform: scale(0); opacity: 0; }\n  60%  { transform: scale(1.2); opacity: 1; }\n  100% { transform: scale(1); }\n}"
+      }
+    },
+    {
+      "id": "ex-kr-food-dataset",
+      "sample": true,
+      "title": "한국 음식 영양 정보 데이터셋",
+      "summary": "음식 1,200종의 열량·탄단지를 정리한 CSV (공공데이터 가공)",
+      "category": "dataset",
+      "tags": ["CSV", "공공데이터", "영양"],
+      "price": 11000,
+      "license": "commercial",
+      "seller": "예시 판매자 F",
+      "createdAt": "2026-11-26",
+      "stats": { "files": 1, "lines": 1201 },
+      "preview": {
+        "type": "code",
+        "lang": "csv",
+        "text": "name,kcal,carb,protein,fat\n김치찌개,210,12,14,11\n비빔밥,560,85,18,15\n떡볶이,480,98,9,6"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+// 사이트 공통 설정 — 문구·주소는 여기서만 바꾼다
+export const CONFIG = {
+  siteName: '바이브마켓',
+  tagline: 'AI로 만든 개발 결과물을 사고파는 곳',
+  // 의견 받기: 비워 두면 사이트 안의 의견 보내기 창을 쓴다
+  feedbackUrl: '',
+  // Supabase 연결 정보 — 비어 있으면 '체험 모드'(이 기기 브라우저에만 저장)
+  supabaseUrl: '',
+  supabaseKey: '',
+  platformFeeRate: 0.15,
+  currency: 'KRW',
+  maxFileSizeMB: 20,
+  maxFiles: 300
+};
+
+export const isDemo = () => !CONFIG.supabaseUrl || !CONFIG.supabaseKey;

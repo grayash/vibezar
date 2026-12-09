@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>판매 등록 — 바이브마켓</title>
+<meta name="description" content="파일을 올리면 자동 분류·비밀키 검사·가격 추천을 해 드려요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="바이브마켓">
+<meta property="og:title" content="판매 등록 — 바이브마켓">
+<meta property="og:description" content="파일을 올리면 자동 분류·비밀키 검사·가격 추천을 해 드려요.">
+<meta property="og:image" content="img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/page-sell.js"></script>
+</head>
+<body>
+<main class="narrow section">
+  <h1>판매 등록</h1>
+  <p class="muted">파일 내용은 이 브라우저 안에서만 분석하고, 서버로 보내지 않아요.</p>
+  <ol class="steps" id="steps">
+    <li aria-current="step">파일 올리기</li>
+    <li>자동 분석</li>
+    <li>상품 정보</li>
+  </ol>
+
+  <!-- 1단계 -->
+  <section id="step1" class="panel" aria-labelledby="s1">
+    <h2 id="s1" class="visually-hidden">파일 올리기</h2>
+    <div class="drop" id="drop">
+      <p><strong>파일이나 폴더를 여기에 끌어다 놓으세요</strong></p>
+      <p class="muted small">코드·이미지·데이터 모두 가능 · 파일당 20MB, 최대 300개</p>
+      <div class="row">
+        <label class="btn primary" for="files">파일 선택</label>
+        <label class="btn ghost" for="folder">폴더 선택</label>
+      </div>
+      <input type="file" id="files" multiple class="visually-hidden">
+      <input type="file" id="folder" webkitdirectory multiple class="visually-hidden">
+    </div>
+    <p class="muted small" id="file-status" role="status"></p>
+  </section>
+
+  <!-- 2단계 -->
+  <section id="step2" class="panel" hidden aria-labelledby="s2">
+    <h2 id="s2">자동 분석 결과</h2>
+    <ul class="result-list" id="results"></ul>
+    <div class="row end">
+      <button type="button" class="btn ghost" id="back1">파일 다시 고르기</button>
+      <button type="button" class="btn primary" id="next2">다음</button>
+    </div>
+  </section>
+
+  <!-- 3단계 -->
+  <form id="step3" class="panel" hidden novalidate aria-labelledby="s3">
+    <h2 id="s3">상품 정보</h2>
+
+    <div class="field">
+      <label for="title">상품 이름</label>
+      <span class="hint" id="title-hint">구매자가 한눈에 알 수 있게 (5~40자)</span>
+      <input type="text" id="title" name="title" required minlength="5" maxlength="40" aria-describedby="title-hint" data-error="title-err">
+      <p class="error-msg" id="title-err">⚠️ 상품 이름을 5자 이상 적어 주세요.</p>
+    </div>
+
+    <div class="field">
+      <label for="summary">한 줄 소개</label>
+      <span class="hint" id="summary-hint">무엇을 해결해 주는지 (10~80자)</span>
+      <input type="text" id="summary" name="summary" required minlength="10" maxlength="80" aria-describedby="summary-hint" data-error="summary-err">
+      <p class="error-msg" id="summary-err">⚠️ 한 줄 소개를 10자 이상 적어 주세요.</p>
+    </div>
+
+    <div class="field">
+      <label for="category">분야</label>
+      <span class="hint" id="category-hint">자동 분류 결과예요. 다르면 바꿔 주세요.</span>
+      <select id="category" name="category" required aria-describedby="category-hint"></select>
+    </div>
+
+    <div class="field">
+      <label for="tags">태그</label>
+      <span class="hint" id="tags-hint">쉼표로 구분, 최대 6개</span>
+      <input type="text" id="tags" name="tags" maxlength="80" aria-describedby="tags-hint">
+    </div>
+
+    <fieldset>
+      <legend>사용 범위(라이선스)</legend>
+      <div class="radio-list" id="licenses"></div>
+    </fieldset>
+
+    <fieldset id="image-source" hidden>
+      <legend>이미지 출처</legend>
+      <p class="muted small">이미지가 포함되어 있어요. 저작권 확인을 위해 출처를 골라 주세요.</p>
+      <div class="radio-list" id="sources"></div>
+      <div class="field" id="ai-tool-field" hidden>
+        <label for="ai-tool">사용한 AI 도구</label>
+        <input type="text" id="ai-tool" name="aiTool" maxlength="40" placeholder="예: Midjourney, MOSS-Image">
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <label for="price">판매 가격(원)</label>
+      <span class="hint" id="price-basis"></span>
+      <div class="price-pick" id="price-pick" role="group" aria-label="추천 가격"></div>
+      <input type="number" id="price" name="price" required min="1000" max="1000000" step="100" inputmode="numeric" class="field" data-error="price-err">
+      <p class="error-msg" id="price-err">⚠️ 1,000원~1,000,000원 사이로 적어 주세요.</p>
+      <dl class="money" id="money"></dl>
+    </div>
+
+    <div class="field">
+      <label class="check"><input type="checkbox" id="agree" name="agree" required> 직접 만들었거나 판매 권리가 있는 결과물이며, 다른 사람의 저작물·개인정보·비밀키가 들어 있지 않아요.</label>
+    </div>
+
+    <div class="row end field">
+      <button type="button" class="btn ghost" id="back2">이전</button>
+      <button type="submit" class="btn primary">등록하기</button>
+    </div>
+  </form>
+</main>
+</body>
+</html>
