@@ -31,3 +31,8 @@ AI 바이브 코딩으로 만든 결과물(웹앱·AI 에이전트·게임·UI·
 - 2026-12-09 Supabase 연결: 프로젝트 vibezar(서울) 생성, 테이블 7개(profiles·items·likes·cart_items·purchases·reviews·feedback) 모두 RLS, 예시 상품 24·후기 12 시드. 익명 로그인이 꺼져 있어 현재 '읽기 전용' 모드(상품·후기·좋아요 수는 서버, 쓰기는 브라우저). 서버에 닿지 않으면(Claude 미리보기 등) 자동 체험 모드.
 - 예시 상품에 상세 정보(이런 분께·들어 있는 파일·사용 방법·준비물) 추가, 상세 페이지에 카드로 표시
 - 남은 일: 익명 로그인 켜기(사용자 승인 필요), 공개 임시 주소 배포(GitHub 저장소 생성이 자동 승인에서 막힘 → 사용자 승인 필요)
+
+## 임시 공개 주소 (2026-12-09)
+- https://grayash.github.io/vibezar/ (GitHub Pages, 저장소 grayash/vibezar, main 브랜치 루트)
+- 서버 연결 확인됨(readonly 모드: 서버 목록 읽기, 좋아요·장바구니·후기는 브라우저 저장). 익명 로그인은 꺼 둠.
+- 수정 후 `python3 tools/build.py` → 커밋 → `git push`로 반영.
