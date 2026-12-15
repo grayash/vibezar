@@ -2,17 +2,19 @@ import { mountLayout, h, toast, syncValidity } from './common.js';
 import { getCatalog, listItems, createItem } from './store.js';
 import { analyzeFiles, recommendPrice, won, thumbnail } from './analyze.js';
 import { CONFIG } from './config.js';
+import { loadPromptData, buildPrompt, parseAnswer, todayISO } from './sell-ai.js';
 
 mountLayout();
-const catalog = await getCatalog();
+const [catalog, promptData] = await Promise.all([getCatalog(), loadPromptData()]);
 const $ = (id) => document.getElementById(id);
 let report = null;
 let files = [];
+let ai = null; // 추천 프롬프트로 받아온 정보
 
 // ── 단계 이동(브라우저 뒤로 가기와 연결) ──
-const sections = [$('step1'), $('step2'), $('step3')];
+const sections = [$('step1'), $('step2'), $('step3'), $('step4')];
 function goto(n, push = true) {
-  if (n > 1 && !report) n = 1;
+  if (n > 2 && !report) n = 2;
   sections.forEach((s, i) => (s.hidden = i !== n - 1));
   [...$('steps').children].forEach((li, i) => (i === n - 1 ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current')));
   if (push) history.pushState({ step: n }, '', `sell.html#step${n}`);
@@ -20,8 +22,44 @@ function goto(n, push = true) {
 }
 history.replaceState({ step: 1 }, '', 'sell.html');
 window.addEventListener('popstate', (e) => goto(e.state?.step || 1, false));
+$('back0').addEventListener('click', () => goto(1));
 $('back1').addEventListener('click', () => history.back());
 $('back2').addEventListener('click', () => history.back());
+
+// ── 1단계: 추천 프롬프트 ──
+const promptText = buildPrompt(promptData, catalog);
+$('prompt-intro').textContent = promptData.intro;
+$('prompt-text').textContent = promptText;
+$('copy-prompt').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(promptText); toast('프롬프트를 복사했어요. AI 도구에 붙여 넣으세요'); }
+  catch { document.querySelector('.prompt-view').open = true; toast('복사가 막혀 있어요. 펼친 내용을 직접 복사해 주세요'); }
+});
+let parseTimer;
+$('ai-answer').addEventListener('input', () => { clearTimeout(parseTimer); parseTimer = setTimeout(readAnswer, 250); });
+function readAnswer() {
+  const raw = $('ai-answer').value.trim();
+  const status = $('ai-status'), list = $('ai-got');
+  ai = null;
+  $('next1').disabled = true;
+  list.replaceChildren();
+  if (!raw) { status.textContent = ''; return; }
+  try {
+    const r = parseAnswer(raw, catalog);
+    ai = r.data;
+    const ok = r.got.filter((g) => g.ok).length;
+    status.textContent = `${r.got.length}개 중 ${ok}개 항목을 받아 왔어요.` + (r.warnings.length ? ' ' + r.warnings.join(' ') : '');
+    status.classList.toggle('warn', r.warnings.length > 0);
+    list.replaceChildren(...r.got.map((g) => h('li', { class: g.ok ? 'ok' : 'miss' },
+      h('span', { 'aria-hidden': 'true' }, g.ok ? '✓' : '–'), h('span', {}, g.label),
+      h('span', { class: 'visually-hidden' }, g.ok ? ' 받음' : ' 없음'))));
+    $('next1').disabled = false;
+  } catch (err) {
+    status.textContent = err.message;
+    status.classList.add('warn');
+  }
+}
+$('next1').addEventListener('click', () => goto(2));
+$('skip1').addEventListener('click', () => { ai = null; goto(2); });
 
 // ── 1단계: 파일 받기 ──
 const drop = $('drop');
@@ -68,10 +106,10 @@ async function handle(list) {
   report = await analyzeFiles(list, catalog);
   status.textContent = '';
   showReport();
-  goto(2);
+  goto(3);
 }
 
-// ── 2단계: 분석 결과 ──
+// ── 3단계: 자동 검사 결과 ──
 function showReport() {
   const r = report;
   const cat = catalog.categories.find((c) => c.id === r.category);
@@ -95,6 +133,15 @@ function showReport() {
   } else {
     rows.push(row('🛡️', '비밀키 검사 통과', 'API 키·토큰·비밀번호·.env 파일이 발견되지 않았어요.'));
   }
+  if (r.risky.length) {
+    const li = row('⚠️', `주의할 동작 ${r.risky.length}곳`, '판매는 할 수 있지만, 상세 페이지에 구매자용 안내로 표시돼요.',
+      r.risky.slice(0, 6).map((x) => `${x.path} ${x.line}번째 줄 — ${x.label}`).join('\n'));
+    li.classList.add('warn');
+    rows.push(li);
+  } else {
+    rows.push(row('✅', '위험 코드 검사 통과', '명령 실행·파일 삭제·eval 같은 동작이 발견되지 않았어요.'));
+  }
+  if (ai?.security.externalCalls.length) rows.push(row('🌐', '외부 연결 (AI 정리)', ai.security.externalCalls.join(', ')));
   $('results').replaceChildren(...rows);
   $('next2').disabled = !!blocked;
   $('next2').textContent = blocked ? '비밀값을 지운 뒤 진행할 수 있어요' : '다음';
@@ -106,10 +153,11 @@ function row(icon, title, text, sub) {
     h('div', {}, h('strong', {}, title), h('p', {}, text), sub ? h('p', { class: 'muted small', style: null }, ...sub.split('\n').flatMap((l, i) => i ? [h('br'), l] : [l])) : null));
 }
 
-$('next2').addEventListener('click', () => { fillForm(); goto(3); });
+$('next2').addEventListener('click', () => { fillForm(); goto(4); });
 
-// ── 3단계: 상품 정보·가격 ──
-const form = $('step3');
+// ── 4단계: 상품 정보·가격 ──
+const form = $('step4');
+form.verifiedAt.max = todayISO();
 const validateAll = syncValidity(form);
 
 $('category').append(...catalog.categories.map((c) => h('option', { value: c.id }, `${c.icon} ${c.name}`)));
@@ -121,8 +169,19 @@ $('sources').append(...catalog.imageSources.map((s) =>
 $('sources').addEventListener('change', () => { $('ai-tool-field').hidden = form.imageSource.value !== 'ai'; });
 
 function fillForm() {
-  form.category.value = report.category || catalog.categories[0].id;
-  if (!form.tags.value) form.tags.value = report.tags.join(', ');
+  form.category.value = ai?.category || report.category || catalog.categories[0].id;
+  const tags = [...new Set([...(ai?.tags || []), ...report.tags])].slice(0, 6);
+  if (!form.tags.value) form.tags.value = tags.join(', ');
+  if (ai) {
+    const set = (el, v) => { if (v && !el.value) el.value = v; };
+    set(form.title, ai.title); set(form.summary, ai.summary); set(form.madeWith, ai.madeWith);
+    set(form.forWho, ai.forWho); set(form.steps, ai.steps.join('\n')); set(form.needs, ai.needs.join(', '));
+    if (ai.verifiedAt) form.verifiedAt.value = ai.verifiedAt;
+    const extra = [ai.includes.length && `파일 설명 ${ai.includes.length}개`, (ai.spec.goal || ai.spec.rebuild) && '설계서'].filter(Boolean);
+    $('extra-note').textContent = extra.length ? `AI가 정리한 ${extra.join('·')}도 함께 등록돼요.` : '';
+    $('more-state').textContent = '— AI가 채웠어요';
+  }
+  if (!form.verifiedAt.value) form.verifiedAt.value = todayISO();
   const hasImages = report.images.length > 0;
   $('image-source').hidden = !hasImages;
   form.querySelectorAll('[name=imageSource]').forEach((r) => (r.required = hasImages));
@@ -158,6 +217,7 @@ form.category.addEventListener('change', updatePrice);
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
+  if (form.verifiedAt.value > todayISO()) form.verifiedAt.setCustomValidity('미래 날짜'); else form.verifiedAt.setCustomValidity('');
   if (!validateAll()) { toast('빠진 항목을 확인해 주세요'); return; }
   const src = catalog.imageSources.find((s) => s.id === form.imageSource?.value);
   let preview = report.previewCode ? { type: 'code', ...report.previewCode } : { type: 'none' };
@@ -175,7 +235,23 @@ form.addEventListener('submit', async (e) => {
       imageSource: src ? (src.id === 'ai' && form.aiTool.value.trim() ? `AI 생성 (${form.aiTool.value.trim()})` : src.name) : null,
       stats: { files: report.fileCount, lines: report.lines },
       preview,
-      previewNote: '미리보기는 원본 일부이며, 비밀값처럼 보이는 부분은 자동으로 가렸어요.'
+      previewNote: '미리보기는 원본 일부이며, 비밀값처럼 보이는 부분은 자동으로 가렸어요.',
+      details: {
+        madeWith: form.madeWith.value.trim(),
+        verifiedAt: form.verifiedAt.value,
+        forWho: form.forWho.value.trim(),
+        steps: form.steps.value.split('\n').map((t) => t.trim()).filter(Boolean).slice(0, 8),
+        needs: form.needs.value.split(',').map((t) => t.trim()).filter(Boolean).slice(0, 8),
+        includes: ai?.includes || [],
+        spec: ai && (ai.spec.goal || ai.spec.rebuild) ? ai.spec : null,
+        checks: {
+          secrets: 'pass',
+          risky: report.risky.map((x) => x.label).filter((v, i, a) => a.indexOf(v) === i),
+          externalCalls: ai?.security.externalCalls || [],
+          notes: ai?.security.notes || '',
+          at: todayISO()
+        }
+      }
     });
     files = []; report = null;
     location.href = `item.html?id=${encodeURIComponent(item.id)}`;

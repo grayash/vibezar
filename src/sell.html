@@ -1,15 +1,48 @@
 <main id="main" class="narrow section">
   <h1>판매 등록</h1>
-  <p class="muted">올리면 분류·검사·가격 추천은 자동이에요. 파일은 서버로 보내지 않아요.</p>
+  <p class="muted">추천 프롬프트로 정보를 받아 오면 입력이 거의 끝나요. 파일은 서버로 보내지 않아요.</p>
   <ol class="steps" id="steps">
-    <li aria-current="step">파일 올리기</li>
-    <li>자동 분석</li>
-    <li>상품 정보</li>
+    <li aria-current="step">AI 정보</li>
+    <li>파일</li>
+    <li>검사</li>
+    <li>입력</li>
   </ol>
 
-  <!-- 1단계 -->
-  <section id="step1" class="panel" aria-labelledby="s1">
-    <h2 id="s1" class="visually-hidden">파일 올리기</h2>
+  <!-- 1단계: 추천 프롬프트 -->
+  <section id="step1" class="panel" aria-labelledby="s0">
+    <h2 id="s0">AI에게 상품 정보 받아 오기</h2>
+    <p class="muted" id="prompt-intro"></p>
+    <ol class="ai-flow">
+      <li>
+        <div class="row between">
+          <strong>추천 프롬프트 복사</strong>
+          <button type="button" class="btn primary" id="copy-prompt">프롬프트 복사</button>
+        </div>
+        <details class="prompt-view">
+          <summary>프롬프트 내용 보기</summary>
+          <pre id="prompt-text" tabindex="0"></pre>
+        </details>
+      </li>
+      <li>
+        <strong>만든 AI 도구에 붙여 넣고 실행</strong>
+        <p class="muted small">프로젝트 폴더가 열린 상태여야 파일을 읽고 정리할 수 있어요.</p>
+      </li>
+      <li>
+        <label for="ai-answer"><strong>AI 답변 붙여 넣기</strong></label>
+        <textarea id="ai-answer" rows="7" placeholder="AI가 준 답변을 통째로 붙여 넣으세요" spellcheck="false"></textarea>
+        <p class="muted small" id="ai-status" role="status"></p>
+        <ul class="got-list" id="ai-got" aria-label="받아온 항목"></ul>
+      </li>
+    </ol>
+    <div class="row end">
+      <button type="button" class="btn ghost" id="skip1">건너뛰기</button>
+      <button type="button" class="btn primary" id="next1" disabled>이 정보로 계속</button>
+    </div>
+  </section>
+
+  <!-- 2단계: 파일 -->
+  <section id="step2" class="panel" hidden aria-labelledby="s1">
+    <h2 id="s1">파일 올리기</h2>
     <div class="drop" id="drop">
       <p><strong>파일이나 폴더를 여기에 끌어다 놓으세요</strong></p>
       <p class="muted small">파일당 20MB · 최대 300개</p>
@@ -21,11 +54,14 @@
       <input type="file" id="folder" webkitdirectory multiple class="visually-hidden">
     </div>
     <p class="muted small" id="file-status" role="status"></p>
+    <div class="row end">
+      <button type="button" class="btn ghost" id="back0">이전</button>
+    </div>
   </section>
 
-  <!-- 2단계 -->
-  <section id="step2" class="panel" hidden aria-labelledby="s2">
-    <h2 id="s2">자동 분석 결과</h2>
+  <!-- 3단계: 자동 검사 -->
+  <section id="step3" class="panel" hidden aria-labelledby="s2">
+    <h2 id="s2">자동 검사 결과</h2>
     <ul class="result-list" id="results"></ul>
     <div class="row end">
       <button type="button" class="btn ghost" id="back1">파일 다시 고르기</button>
@@ -33,8 +69,8 @@
     </div>
   </section>
 
-  <!-- 3단계 -->
-  <form id="step3" class="panel" hidden novalidate aria-labelledby="s3">
+  <!-- 4단계: 상품 정보 -->
+  <form id="step4" class="panel" hidden novalidate aria-labelledby="s3">
     <h2 id="s3">상품 정보</h2>
 
     <div class="field">
@@ -62,6 +98,40 @@
       <span class="hint" id="tags-hint">쉼표로 구분, 최대 6개</span>
       <input type="text" id="tags" name="tags" maxlength="80" aria-describedby="tags-hint">
     </div>
+
+    <div class="field-pair">
+      <div class="field">
+        <label for="made-with">만든 도구</label>
+        <span class="hint" id="made-with-hint">AI 도구·모델 (예: Claude Code)</span>
+        <input type="text" id="made-with" name="madeWith" required maxlength="60" aria-describedby="made-with-hint" data-error="made-with-err">
+        <p class="error-msg" id="made-with-err">⚠️ 만든 도구를 적어 주세요.</p>
+      </div>
+      <div class="field">
+        <label for="verified-at">작동 확인 날짜</label>
+        <span class="hint" id="verified-hint">마지막으로 돌려 본 날</span>
+        <input type="date" id="verified-at" name="verifiedAt" required aria-describedby="verified-hint" data-error="verified-err">
+        <p class="error-msg" id="verified-err">⚠️ 오늘 이전 날짜로 골라 주세요.</p>
+      </div>
+    </div>
+
+    <details class="more-info" id="more-info">
+      <summary>상세 정보 <span class="muted small" id="more-state">— 비워도 돼요</span></summary>
+      <div class="field">
+        <label for="for-who">이런 분께 좋아요</label>
+        <input type="text" id="for-who" name="forWho" maxlength="160">
+      </div>
+      <div class="field">
+        <label for="how-steps">사용 방법</label>
+        <span class="hint" id="how-hint">한 줄에 한 단계</span>
+        <textarea id="how-steps" name="steps" rows="4" maxlength="1200" aria-describedby="how-hint"></textarea>
+      </div>
+      <div class="field">
+        <label for="needs">준비물</label>
+        <span class="hint" id="needs-hint">쉼표로 구분</span>
+        <input type="text" id="needs" name="needs" maxlength="200" aria-describedby="needs-hint">
+      </div>
+      <p class="muted small" id="extra-note"></p>
+    </details>
 
     <fieldset>
       <legend>사용 범위(라이선스)</legend>

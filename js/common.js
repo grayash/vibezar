@@ -2,6 +2,7 @@
 import { CONFIG } from './config.js';
 import { sendFeedback, cartIds, isLiked, toggleLike, likeCount, mode } from './store.js';
 import { won } from './analyze.js';
+import { daysSince } from './sell-ai.js';
 
 // 안전한 요소 생성 — 사용자 입력은 항상 textContent로만 넣는다(innerHTML 사용 안 함)
 export function h(tag, props = {}, ...children) {
@@ -201,6 +202,14 @@ export function likeButton(item, { withCount = true, cls = '' } = {}) {
   return btn;
 }
 
+function checkLine(item) {
+  const d = item.details || {}, days = daysSince(d.verifiedAt);
+  if (days === null) return null;
+  const stale = days > CONFIG.staleDays;
+  return h('p', { class: 'card-check' + (stale ? ' stale' : '') },
+    stale ? `작동 확인 ${days}일 전 · 오래됨` : `✓ 작동 확인 ${days ? days + '일 전' : '오늘'}`, d.madeWith ? ` · ${d.madeWith}` : '');
+}
+
 export function card(item, catalog, ratings = {}) {
   const seller = item.seller || '판매자';
   return h('li', { class: 'card' },
@@ -210,6 +219,7 @@ export function card(item, catalog, ratings = {}) {
         h('p', { class: 'card-cat' }, icon(item.category), catName(catalog, item.category), item.sample ? h('span', { class: 'badge sample' }, '예시') : null),
         h('h3', {}, item.title),
         h('p', { class: 'card-sum' }, item.summary),
+        checkLine(item),
         ratings[item.id] ? h('p', { class: 'card-rating' }, stars(ratings[item.id].avg), h('b', {}, ratings[item.id].avg.toFixed(1)), h('span', {}, `후기 ${ratings[item.id].count}`)) : h('p', { class: 'card-rating muted' }, '아직 후기가 없어요'),
         h('div', { class: 'card-foot' },
           h('span', { class: 'seller' }, h('span', { class: 'avatar', 'aria-hidden': 'true' }, [...seller.replace(/^예시\s*/, '')].slice(-1)[0] || 'V'), h('span', {}, seller)),

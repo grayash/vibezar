@@ -1,5 +1,5 @@
 // 업로드 파일 자동 분석 — 모든 처리는 브라우저 안에서만 한다(파일이 서버로 가지 않음).
-// ① 카테고리 자동 분류 ② 기술 태그 추출 ③ 비밀키 노출 검사 ④ 가격 추천
+// ① 카테고리 자동 분류 ② 기술 태그 추출 ③ 비밀키 노출 검사 ④ 위험 코드 검사 ⑤ 가격 추천
 
 const TEXT_EXT = new Set(['html','htm','css','scss','js','mjs','cjs','ts','tsx','jsx','vue','svelte','astro','json','jsonl','md','mdc','txt','py','gs','sh','ps1','bat','lua','luau','gd','cs','glsl','frag','vert','csv','tsv','yml','yaml','toml','env','prompt','xml','svg','sql','ini']);
 const IMAGE_EXT = new Set(['png','jpg','jpeg','webp','gif','svg','avif']);
@@ -28,6 +28,15 @@ const SECRETS = [
   ['비밀번호 직접 입력', /(?:password|passwd|pwd)\s*[:=]\s*['"][^'"\s]{4,}['"]/i]
 ];
 
+// 막지는 않지만 구매자에게 알려야 하는 동작
+const RISKY = [
+  ['문자열을 코드로 실행(eval)', /\beval\s*\(|new Function\s*\(/],
+  ['시스템 명령 실행', /child_process|\bexecSync\s*\(|subprocess\.(?:run|call|Popen)|os\.system\s*\(/],
+  ['파일·폴더 삭제', /rm\s+-rf\s|fs\.(?:rm|rmdir|unlink)(?:Sync)?\s*\(|shutil\.rmtree/],
+  ['인터넷에서 받은 스크립트 바로 실행', /(?:curl|wget)[^\n|]*\|\s*(?:ba)?sh|iwr[^\n|]*\|\s*iex/i],
+  ['쿠키 읽기', /document\.cookie/]
+];
+
 const ext = (name) => (name.split('.').pop() || '').toLowerCase();
 
 async function readText(file) {
@@ -39,7 +48,7 @@ export async function analyzeFiles(fileList, catalog) {
   const files = [...fileList];
   const report = {
     fileCount: files.length, totalBytes: 0, lines: 0,
-    textFiles: [], images: [], secrets: [], envFiles: [],
+    textFiles: [], images: [], secrets: [], envFiles: [], risky: [],
     tags: [], scores: {}, category: null, confidence: 0, previewCode: null
   };
   let corpus = '';
@@ -59,6 +68,10 @@ export async function analyzeFiles(fileList, catalog) {
       for (const [label, re] of SECRETS) {
         const m = text.match(re);
         if (m) report.secrets.push({ path, label, line: text.slice(0, m.index).split('\n').length });
+      }
+      for (const [label, re] of RISKY) {
+        const m = text.match(re);
+        if (m) report.risky.push({ path, label, line: text.slice(0, m.index).split('\n').length });
       }
     } else {
       corpus += '\n' + path;

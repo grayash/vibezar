@@ -2,12 +2,14 @@ import { mountLayout, h, preview, catName, toast, lightDismissFallback, share, s
 import { CONFIG } from './config.js';
 import { getCatalog, getItem, requestPurchase, purchases, addToCart, inCart, reviewsFor, canReview, myReview, saveReview } from './store.js';
 import { won } from './analyze.js';
+import { daysSince } from './sell-ai.js';
 
 mountLayout();
 const catalog = await getCatalog();
 const id = new URLSearchParams(location.search).get('id');
 const item = id ? await getItem(id) : null;
 const main = document.getElementById('main');
+const staleDays = CONFIG.staleDays;
 
 if (!item) {
   main.replaceChildren(h('div', { class: 'empty-state' },
@@ -64,7 +66,7 @@ if (!item) {
           cartBtn,
           buyBtn,
           h('div', { class: 'row' }, likeButton(item), h('button', { type: 'button', class: 'btn ghost', onclick: share }, '공유하기'))),
-        h('p', { class: 'muted small field' }, '모든 상품은 등록 때 비밀키 노출 검사를 거쳐요.'))
+        trustBlock(item))
     ),
     reviewSection
   );
@@ -88,7 +90,7 @@ if (!item) {
 
   function detailsBlock(it) {
     const d = it.details || {};
-    if (!d.forWho && !d.includes?.length && !d.steps?.length) return null;
+    if (!d.forWho && !d.includes?.length && !d.steps?.length && !d.spec) return null;
     return h('div', { class: 'item-details' },
       d.forWho ? h('section', { class: 'info-card' }, h('h2', {}, '이런 분께 좋아요'), h('p', {}, d.forWho)) : null,
       d.includes?.length ? h('section', { class: 'info-card' }, h('h2', {}, `들어 있는 파일 ${d.includes.length}가지`),
@@ -97,7 +99,31 @@ if (!item) {
         h('ol', { class: 'how-list' }, d.steps.map((s) => h('li', {}, s)))) : null,
       d.needs?.length ? h('section', { class: 'info-card' }, h('h2', {}, '준비물'),
         h('ul', { class: 'tags' }, d.needs.map((n) => h('li', {}, n)))) : null,
+      d.spec ? h('section', { class: 'info-card' }, h('h2', {}, '설계서'),
+        d.spec.goal ? h('p', {}, d.spec.goal) : null,
+        d.spec.features?.length ? h('ul', { class: 'how-list plain' }, d.spec.features.map((f) => h('li', {}, f))) : null,
+        h('p', { class: 'muted small' }, '구조 설명과 "다른 AI 도구로 다시 만드는 지시문"은 구매하면 함께 받아요. 도구가 바뀌어도 다시 만들 수 있어요.')) : null,
       it.sample ? h('p', { class: 'muted small' }, '이 상품은 화면을 이해하기 위한 예시예요. 실제로 판매·다운로드되지 않아요.') : null);
+  }
+
+  // 신뢰 정보: 만든 도구·작동 확인 날짜·자동 검사·외부 연결
+  function trustBlock(it) {
+    const d = it.details || {}, c = d.checks || {};
+    const days = daysSince(d.verifiedAt);
+    const stale = days !== null && days > staleDays;
+    const when = days === null ? '확인 기록 없음' : days === 0 ? '오늘' : `${days}일 전`;
+    const li = (ok, label, sub) => h('li', { class: ok === true ? 'ok' : ok === false ? 'warn' : '' },
+      h('span', { 'aria-hidden': 'true' }, ok === true ? '✓' : ok === false ? '!' : '·'), h('div', {}, h('b', {}, label), sub ? h('span', {}, sub) : null));
+    return h('section', { class: 'trust', 'aria-labelledby': 'trust-title' },
+      h('h2', { id: 'trust-title' }, '신뢰 정보'),
+      h('ul', {},
+        li(d.madeWith ? null : undefined, '만든 도구', d.madeWith || '적혀 있지 않아요'),
+        li(days === null ? undefined : !stale, `작동 확인 · ${when}`,
+          stale ? `${staleDays}일이 지났어요. 최신 도구에서 다를 수 있어요.` : d.verifiedAt || null),
+        li(true, '비밀키 검사 통과', 'API 키·토큰·.env 파일 없음'),
+        c.risky?.length ? li(false, `주의할 동작 ${c.risky.length}가지`, c.risky.join(', ')) : li(true, '위험 코드 검사 통과', '명령 실행·파일 삭제·eval 없음'),
+        c.externalCalls?.length ? li(null, '외부 연결', c.externalCalls.join(', ')) : null,
+        c.notes ? li(null, '판매자 안내', c.notes) : null));
   }
 
   async function renderReviews() {

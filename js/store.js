@@ -133,7 +133,15 @@ export async function listItems({ category = '', q = '', sort = 'new' } = {}) {
       const [{ data, error }, st] = await Promise.all([
         sb.from('items').select('*').eq('status', 'live').order('created_at', { ascending: false }), stats()]);
       if (error) { console.warn('[Vibezar] 상품을 불러오지 못해 예시 파일로 대신해요', error); remoteItems = await samples(); }
-      else remoteItems = data.map((r) => ({ ...fromRow(r), likes: st[r.id]?.likes ?? r.base_likes }));
+      else {
+        // 서버의 예시 상품에 신뢰 정보가 아직 없으면 예시 파일 내용으로 채운다
+        const local = Object.fromEntries((await samples()).map((s) => [s.id, s.details || {}]));
+        remoteItems = data.map((r) => {
+          const it = { ...fromRow(r), likes: st[r.id]?.likes ?? r.base_likes };
+          if (it.sample && local[it.id]) it.details = { ...local[it.id], ...it.details, ...(it.details.verifiedAt ? {} : local[it.id]) };
+          return it;
+        });
+      }
     }
     all = [...(MODE === 'shared' ? [] : read(KEY.items, [])), ...remoteItems];
   } else {
@@ -141,15 +149,15 @@ export async function listItems({ category = '', q = '', sort = 'new' } = {}) {
   }
   const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const list = all.filter((it) => (!category || it.category === category) &&
-    words.every((w) => [it.title, it.summary, ...(it.tags || [])].join(' ').toLowerCase().includes(w)));
-  const by = { new: (a, b) => String(b.createdAt).localeCompare(String(a.createdAt)), low: (a, b) => a.price - b.price, high: (a, b) => b.price - a.price }[sort] || (() => 0);
+    words.every((w) => [it.title, it.summary, it.details?.madeWith || '', ...(it.tags || [])].join(' ').toLowerCase().includes(w)));
+  const by = { new: (a, b) => String(b.createdAt).localeCompare(String(a.createdAt)), checked: (a, b) => String(b.details?.verifiedAt || '').localeCompare(String(a.details?.verifiedAt || '')), low: (a, b) => a.price - b.price, high: (a, b) => b.price - a.price }[sort] || (() => 0);
   return list.sort(by);
 }
 export async function getItem(id) { return (await listItems()).find((it) => it.id === id) || null; }
 
 export async function createItem(data) {
   const id = 'my-' + crypto.randomUUID().replace(/-/g, '').slice(0, 10);
-  const item = { ...data, id, sample: false, sellerId: me().id, seller: me().nickname || '판매자', createdAt: today(), likes: 0, details: { previewNote: data.previewNote } };
+  const item = { ...data, id, sample: false, sellerId: me().id, seller: me().nickname || '판매자', createdAt: today(), likes: 0, details: { ...(data.details || {}), previewNote: data.previewNote } };
   if (MODE === 'shared') {
     const { error } = await sb.from('items').insert({
       id, seller_id: uid, seller_name: item.seller, title: item.title, summary: item.summary, category: item.category,

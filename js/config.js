@@ -9,6 +9,7 @@ export const CONFIG = {
   // 공개용(publishable) 키 — 브라우저에 노출돼도 되는 키이며, 데이터 보호는 DB의 행 단위 보안 규칙(RLS)이 맡는다
   supabaseUrl: 'https://qdwuilyhdmsqzuozsuyd.supabase.co',
   supabaseKey: 'sb_publishable_CnZQYYQ-a45Hjx-Zevcf2g_9yBcpA0y',
+  staleDays: 90, // 작동 확인 후 이 날짜가 지나면 '오래됨' 표시
   platformFeeRate: 0.15,
   currency: 'KRW',
   maxFileSizeMB: 20,

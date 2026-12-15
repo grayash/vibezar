@@ -1,1380 +1,1849 @@
 {
-  "note": "모든 항목은 화면 확인용 예시 데이터입니다. 실제 판매 상품이 아닙니다.",
-  "items": [
-    {
-      "id": "ex-landing-kit",
-      "sample": true,
-      "title": "1인 창업자용 랜딩 페이지 키트",
-      "summary": "문구만 바꾸면 바로 배포되는 반응형 랜딩 페이지 3종",
-      "category": "web-app",
-      "tags": [
-        "HTML",
-        "CSS",
-        "다크모드",
-        "반응형"
-      ],
-      "price": 19000,
-      "license": "commercial",
-      "seller": "예시 판매자 A",
-      "createdAt": "2026-12-01",
-      "stats": {
-        "files": 14,
-        "lines": 1820
-      },
-      "preview": {
-        "type": "code",
-        "lang": "html",
-        "text": "<section class=\"hero\">\n  <h1>하루 10분, 가계부 끝</h1>\n  <p>영수증 사진만 올리면 자동으로 정리돼요.</p>\n  <a class=\"cta\" href=\"#start\">무료로 시작하기</a>\n</section>"
-      },
-      "likes": 48,
-      "details": {
-        "forWho": "서비스를 처음 알리는 1인 창업자, 노코드에 지친 기획자",
-        "includes": [
-          {
-            "path": "index.html",
-            "desc": "기본 랜딩 페이지(첫 화면·특징·가격·문의)"
-          },
-          {
-            "path": "variants/app.html",
-            "desc": "앱 소개형 변형"
-          },
-          {
-            "path": "variants/event.html",
-            "desc": "행사·사전예약형 변형"
-          },
-          {
-            "path": "css/style.css",
-            "desc": "색·글꼴을 한곳에서 바꾸는 스타일"
-          },
-          {
-            "path": "copy.json",
-            "desc": "제목·문구만 모아 둔 파일"
-          },
-          {
-            "path": "README.md",
-            "desc": "배포 방법 안내"
-          }
-        ],
-        "steps": [
-          "copy.json에서 서비스 이름과 문구를 바꿔요",
-          "css/style.css 맨 위 색상 변수 2개를 브랜드 색으로 바꿔요",
-          "폴더째 GitHub Pages나 Netlify에 올리면 바로 열려요"
-        ],
-        "needs": [
-          "웹 브라우저",
-          "무료 호스팅 계정(GitHub Pages 등)"
-        ]
-      },
-      "description": "문구만 바꾸면 바로 배포되는 반응형 랜딩 페이지 3종. 서비스를 처음 알리는 1인 창업자, 노코드에 지친 기획자에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
+ "note": "모든 항목은 화면 확인용 예시 데이터입니다. 실제 판매 상품이 아닙니다.",
+ "items": [
+  {
+   "id": "ex-landing-kit",
+   "sample": true,
+   "title": "1인 창업자용 랜딩 페이지 키트",
+   "summary": "문구만 바꾸면 바로 배포되는 반응형 랜딩 페이지 3종",
+   "category": "web-app",
+   "tags": [
+    "HTML",
+    "CSS",
+    "다크모드",
+    "반응형"
+   ],
+   "price": 19000,
+   "license": "commercial",
+   "seller": "예시 판매자 A",
+   "createdAt": "2026-12-01",
+   "stats": {
+    "files": 14,
+    "lines": 1820
+   },
+   "preview": {
+    "type": "code",
+    "lang": "html",
+    "text": "<section class=\"hero\">\n  <h1>하루 10분, 가계부 끝</h1>\n  <p>영수증 사진만 올리면 자동으로 정리돼요.</p>\n  <a class=\"cta\" href=\"#start\">무료로 시작하기</a>\n</section>"
+   },
+   "likes": 48,
+   "details": {
+    "forWho": "서비스를 처음 알리는 1인 창업자, 노코드에 지친 기획자",
+    "includes": [
+     {
+      "path": "index.html",
+      "desc": "기본 랜딩 페이지(첫 화면·특징·가격·문의)"
+     },
+     {
+      "path": "variants/app.html",
+      "desc": "앱 소개형 변형"
+     },
+     {
+      "path": "variants/event.html",
+      "desc": "행사·사전예약형 변형"
+     },
+     {
+      "path": "css/style.css",
+      "desc": "색·글꼴을 한곳에서 바꾸는 스타일"
+     },
+     {
+      "path": "copy.json",
+      "desc": "제목·문구만 모아 둔 파일"
+     },
+     {
+      "path": "README.md",
+      "desc": "배포 방법 안내"
+     }
+    ],
+    "steps": [
+     "copy.json에서 서비스 이름과 문구를 바꿔요",
+     "css/style.css 맨 위 색상 변수 2개를 브랜드 색으로 바꿔요",
+     "폴더째 GitHub Pages나 Netlify에 올리면 바로 열려요"
+    ],
+    "needs": [
+     "웹 브라우저",
+     "무료 호스팅 계정(GitHub Pages 등)"
+    ],
+    "madeWith": "Claude Code + Claude Opus",
+    "verifiedAt": "2026-12-13",
+    "checks": {
+     "secrets": "pass",
+     "risky": [],
+     "externalCalls": [],
+     "notes": "",
+     "at": "2026-12-13"
     },
-    {
-      "id": "ex-claude-skill-pack",
-      "sample": true,
-      "title": "업무 보고서 자동 정리 스킬 묶음",
-      "summary": "회의록·주간 보고를 정해진 양식으로 바꿔 주는 프롬프트와 스킬 5개",
-      "category": "ai-agent",
-      "tags": [
-        "SKILL.md",
-        "프롬프트",
-        "업무 자동화"
-      ],
-      "price": 9000,
-      "license": "personal",
-      "seller": "예시 판매자 B",
-      "createdAt": "2026-12-03",
-      "stats": {
-        "files": 5,
-        "lines": 420
-      },
-      "preview": {
-        "type": "code",
-        "lang": "markdown",
-        "text": "---\nname: weekly-report\ndescription: 메모를 주간 보고 양식으로 정리\n---\n\n1. 완료한 일 / 진행 중 / 다음 주 계획으로 나눈다\n2. 숫자는 표로 정리한다"
-      },
-      "likes": 39,
-      "details": {
-        "forWho": "매주 업무 보고서를 쓰는 직장인, 팀 보고 양식을 맞추고 싶은 팀장",
-        "includes": [
-          {
-            "path": "weekly-report/SKILL.md",
-            "desc": "주간 보고 정리 스킬"
-          },
-          {
-            "path": "meeting-minutes/SKILL.md",
-            "desc": "회의록 정리 스킬"
-          },
-          {
-            "path": "daily-log/SKILL.md",
-            "desc": "하루 업무 기록 스킬"
-          },
-          {
-            "path": "templates/report.md",
-            "desc": "보고서 양식"
-          },
-          {
-            "path": "README.md",
-            "desc": "설치 방법"
-          }
-        ],
-        "steps": [
-          "스킬 폴더를 Claude의 스킬 설정에 추가해요",
-          "메모나 메신저 내용을 붙여 넣고 '주간 보고로 정리해 줘'라고 말해요",
-          "나온 표를 복사해 보고서에 붙여요"
-        ],
-        "needs": [
-          "Claude 계정(스킬 사용 가능 요금제)"
-        ]
-      },
-      "description": "회의록·주간 보고를 정해진 양식으로 바꿔 주는 프롬프트와 스킬 5개. 매주 업무 보고서를 쓰는 직장인, 팀 보고 양식을 맞추고 싶은 팀장에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
-    },
-    {
-      "id": "ex-pixel-rpg-kit",
-      "sample": true,
-      "title": "도트 RPG 전투 시스템",
-      "summary": "턴제 전투·상태이상·레벨업 로직이 들어간 캔버스 웹게임 뼈대",
-      "category": "game",
-      "tags": [
-        "JavaScript",
-        "Canvas",
-        "턴제"
-      ],
-      "price": 29000,
-      "license": "commercial",
-      "seller": "예시 판매자 C",
-      "createdAt": "2026-11-28",
-      "stats": {
-        "files": 22,
-        "lines": 3400
-      },
-      "preview": {
-        "type": "code",
-        "lang": "javascript",
-        "text": "function attack(user, target) {\n  const dmg = Math.max(1, user.atk - target.def);\n  target.hp -= dmg;\n  if (target.hp <= 0) return { result: 'win', exp: target.exp };\n  return { result: 'next', dmg };\n}"
-      },
-      "likes": 52,
-      "details": {
-        "forWho": "도트 RPG를 처음 만드는 인디 개발자, 게임 수업 과제를 하는 학생",
-        "includes": [
-          {
-            "path": "src/battle.js",
-            "desc": "턴제 전투 계산(공격·방어·속도)"
-          },
-          {
-            "path": "src/status.js",
-            "desc": "독·기절 등 상태이상 7종"
-          },
-          {
-            "path": "src/level.js",
-            "desc": "경험치·레벨업 곡선"
-          },
-          {
-            "path": "src/ui.js",
-            "desc": "전투 화면 UI"
-          },
-          {
-            "path": "assets/",
-            "desc": "예시 도트 캐릭터 6종"
-          },
-          {
-            "path": "index.html",
-            "desc": "바로 실행되는 데모"
-          }
-        ],
-        "steps": [
-          "index.html을 열어 데모 전투를 해 봐요",
-          "src/battle.js의 캐릭터 수치를 원하는 값으로 바꿔요",
-          "assets 폴더 이미지를 내 캐릭터로 교체해요"
-        ],
-        "needs": [
-          "웹 브라우저",
-          "코드 편집기(VS Code 등)"
-        ]
-      },
-      "description": "턴제 전투·상태이상·레벨업 로직이 들어간 캔버스 웹게임 뼈대. 도트 RPG를 처음 만드는 인디 개발자, 게임 수업 과제를 하는 학생에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
-    },
-    {
-      "id": "ex-sheet-bot",
-      "sample": true,
-      "title": "구글 시트 입금 확인 알림 봇",
-      "summary": "시트에 새 입금 행이 생기면 담당자에게 메일로 알려 주는 Apps Script",
-      "category": "automation",
-      "tags": [
-        "Apps Script",
-        "구글 시트",
-        "메일"
-      ],
-      "price": 12000,
-      "license": "commercial",
-      "seller": "예시 판매자 D",
-      "createdAt": "2026-12-05",
-      "stats": {
-        "files": 2,
-        "lines": 160
-      },
-      "preview": {
-        "type": "code",
-        "lang": "javascript",
-        "text": "function onEdit(e) {\n  const row = e.range.getRow();\n  const sheet = e.source.getActiveSheet();\n  if (sheet.getName() !== '입금') return;\n  MailApp.sendEmail(ADMIN, '새 입금 확인', `${row}행을 확인해 주세요`);\n}"
-      },
-      "likes": 44,
-      "details": {
-        "forWho": "계좌 입금을 시트로 관리하는 소상공인, 렌탈·예약 담당자",
-        "includes": [
-          {
-            "path": "Code.gs",
-            "desc": "입금 행 감지와 메일 발송 스크립트"
-          },
-          {
-            "path": "settings.gs",
-            "desc": "받는 사람·확인 열 설정"
-          },
-          {
-            "path": "sample-sheet.xlsx",
-            "desc": "열 구성이 맞춰진 예시 시트"
-          },
-          {
-            "path": "README.md",
-            "desc": "트리거 설정 방법"
-          }
-        ],
-        "steps": [
-          "예시 시트를 구글 시트로 열고 확장 프로그램 › Apps Script를 눌러요",
-          "Code.gs와 settings.gs를 붙여 넣고 받는 메일 주소를 적어요",
-          "트리거에서 '편집 시 실행'을 켜면 끝이에요"
-        ],
-        "needs": [
-          "구글 계정",
-          "구글 시트"
-        ]
-      },
-      "description": "시트에 새 입금 행이 생기면 담당자에게 메일로 알려 주는 Apps Script. 계좌 입금을 시트로 관리하는 소상공인, 렌탈·예약 담당자에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
-    },
-    {
-      "id": "ex-glass-buttons",
-      "sample": true,
-      "title": "유리 질감 버튼·카드 컴포넌트",
-      "summary": "라이트·다크 모두 대응하는 버튼 12종과 카드 6종",
-      "category": "ui",
-      "tags": [
-        "CSS",
-        "컴포넌트",
-        "다크모드"
-      ],
-      "price": 7000,
-      "license": "commercial",
-      "seller": "예시 판매자 A",
-      "createdAt": "2026-11-30",
-      "stats": {
-        "files": 3,
-        "lines": 380
-      },
-      "preview": {
-        "type": "swatch",
-        "colors": [
-          "#e0e7ff",
-          "#a5b4fc",
-          "#6366f1",
-          "#312e81"
-        ]
-      },
-      "likes": 23,
-      "details": {
-        "forWho": "세련된 버튼이 필요한 웹 디자이너, 대시보드를 꾸미는 개발자",
-        "includes": [
-          {
-            "path": "glass.css",
-            "desc": "유리 질감 버튼·카드 스타일"
-          },
-          {
-            "path": "demo.html",
-            "desc": "12종 버튼과 6종 카드 미리보기"
-          },
-          {
-            "path": "tokens.css",
-            "desc": "라이트·다크 색 변수"
-          }
-        ],
-        "steps": [
-          "glass.css를 내 페이지에 연결해요",
-          "버튼에 class=\"glass-btn\"을 붙여요",
-          "tokens.css에서 강조색을 바꿔요"
-        ],
-        "needs": [
-          "HTML·CSS를 쓰는 웹 페이지"
-        ]
-      },
-      "description": "라이트·다크 모두 대응하는 버튼 12종과 카드 6종. 세련된 버튼이 필요한 웹 디자이너, 대시보드를 꾸미는 개발자에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
-    },
-    {
-      "id": "ex-pixel-icons",
-      "sample": true,
-      "title": "32px 도트 아이콘 120종",
-      "summary": "게임·앱 메뉴에 바로 쓰는 도트 아이콘, PNG·SVG 포함",
-      "category": "image-asset",
-      "tags": [
-        "도트",
-        "아이콘",
-        "PNG",
-        "직접 제작"
-      ],
-      "price": 15000,
-      "license": "commercial",
-      "seller": "예시 판매자 E",
-      "createdAt": "2026-12-02",
-      "stats": {
-        "files": 240,
-        "lines": 0
-      },
-      "preview": {
-        "type": "swatch",
-        "colors": [
-          "#fde68a",
-          "#f59e0b",
-          "#84cc16",
-          "#0ea5e9",
-          "#7c3aed",
-          "#1f2937"
-        ]
-      },
-      "likes": 37,
-      "details": {
-        "forWho": "도트 게임·앱을 만드는 개발자, 레트로 느낌의 웹사이트 운영자",
-        "includes": [
-          {
-            "path": "png/32/",
-            "desc": "32px PNG 아이콘 120개"
-          },
-          {
-            "path": "png/64/",
-            "desc": "2배 크기 PNG 120개"
-          },
-          {
-            "path": "svg/",
-            "desc": "크기 자유 조절 SVG 120개"
-          },
-          {
-            "path": "preview.png",
-            "desc": "전체 한눈에 보기"
-          },
-          {
-            "path": "LICENSE.txt",
-            "desc": "상업 사용 범위"
-          }
-        ],
-        "steps": [
-          "preview.png에서 필요한 아이콘 이름을 찾아요",
-          "작은 화면엔 png/32, 큰 화면엔 svg를 써요",
-          "게임 엔진이나 웹 페이지에 그대로 넣어요"
-        ],
-        "needs": [
-          "이미지를 넣을 수 있는 앱·게임 엔진"
-        ]
-      },
-      "description": "게임·앱 메뉴에 바로 쓰는 도트 아이콘, PNG·SVG 포함. 도트 게임·앱을 만드는 개발자, 레트로 느낌의 웹사이트 운영자에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
-    },
-    {
-      "id": "ex-particle-fx",
-      "sample": true,
-      "title": "축하 파티클 이펙트 모음",
-      "summary": "결제 완료·레벨업 순간에 쓰는 가벼운 캔버스 파티클 8종",
-      "category": "effect",
-      "tags": [
-        "Canvas",
-        "애니메이션",
-        "가벼움"
-      ],
-      "price": 6000,
-      "license": "commercial",
-      "seller": "예시 판매자 C",
-      "createdAt": "2026-12-06",
-      "stats": {
-        "files": 9,
-        "lines": 610
-      },
-      "preview": {
-        "type": "code",
-        "lang": "css",
-        "text": "@keyframes pop {\n  0%   { transform: scale(0); opacity: 0; }\n  60%  { transform: scale(1.2); opacity: 1; }\n  100% { transform: scale(1); }\n}"
-      },
-      "likes": 30,
-      "details": {
-        "forWho": "결제 완료·레벨업 화면에 재미를 더하고 싶은 개발자",
-        "includes": [
-          {
-            "path": "confetti.js",
-            "desc": "색종이 터짐 효과"
-          },
-          {
-            "path": "stars.js",
-            "desc": "별 반짝임 효과"
-          },
-          {
-            "path": "burst.js",
-            "desc": "가운데서 퍼지는 효과 등 8종"
-          },
-          {
-            "path": "demo.html",
-            "desc": "버튼으로 바로 보는 데모"
-          }
-        ],
-        "steps": [
-          "demo.html에서 마음에 드는 효과를 골라요",
-          "해당 js 파일을 페이지에 넣어요",
-          "축하할 때 fx.confetti() 한 줄을 호출해요"
-        ],
-        "needs": [
-          "웹 브라우저(캔버스 지원)"
-        ]
-      },
-      "description": "결제 완료·레벨업 순간에 쓰는 가벼운 캔버스 파티클 8종. 결제 완료·레벨업 화면에 재미를 더하고 싶은 개발자에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
-    },
-    {
-      "id": "ex-kr-food-dataset",
-      "sample": true,
-      "title": "한국 음식 영양 정보 데이터셋",
-      "summary": "음식 1,200종의 열량·탄단지를 정리한 CSV (공공데이터 가공)",
-      "category": "dataset",
-      "tags": [
-        "CSV",
-        "공공데이터",
-        "영양"
-      ],
-      "price": 11000,
-      "license": "commercial",
-      "seller": "예시 판매자 F",
-      "createdAt": "2026-11-26",
-      "stats": {
-        "files": 1,
-        "lines": 1201
-      },
-      "preview": {
-        "type": "code",
-        "lang": "csv",
-        "text": "name,kcal,carb,protein,fat\n김치찌개,210,12,14,11\n비빔밥,560,85,18,15\n떡볶이,480,98,9,6"
-      },
-      "likes": 16,
-      "details": {
-        "forWho": "식단·칼로리 앱을 만드는 개발자, 영양 관련 연구 과제를 하는 학생",
-        "includes": [
-          {
-            "path": "foods.csv",
-            "desc": "음식 1,200종 영양 정보(열량·탄수화물·단백질·지방)"
-          },
-          {
-            "path": "foods.json",
-            "desc": "같은 내용의 JSON"
-          },
-          {
-            "path": "columns.md",
-            "desc": "열 설명과 단위"
-          },
-          {
-            "path": "SOURCE.md",
-            "desc": "공공데이터 출처와 가공 방법"
-          }
-        ],
-        "steps": [
-          "columns.md에서 열 이름과 단위를 확인해요",
-          "엑셀이나 구글 시트에서 foods.csv를 열어요",
-          "앱에는 foods.json을 불러와 써요"
-        ],
-        "needs": [
-          "엑셀·구글 시트 또는 코드 편집기"
-        ]
-      },
-      "description": "음식 1,200종의 열량·탄단지를 정리한 CSV (공공데이터 가공). 식단·칼로리 앱을 만드는 개발자, 영양 관련 연구 과제를 하는 학생에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
-    },
-    {
-      "id": "ex-saas-dashboard",
-      "sample": true,
-      "title": "구독 서비스 매출 대시보드",
-      "summary": "월 매출·이탈률·신규 가입을 한 화면에 보여 주는 대시보드",
-      "category": "web-app",
-      "tags": [
-        "Chart",
-        "반응형",
-        "Supabase"
-      ],
-      "price": 29000,
-      "license": "commercial",
-      "seller": "예시 판매자 G",
-      "createdAt": "2026-12-08",
-      "stats": {
-        "files": 22,
-        "lines": 2650
-      },
-      "preview": {
-        "type": "code",
-        "lang": "jsx",
-        "text": "export function Revenue({ rows }) {\n  const mrr = rows.reduce((s, r) => s + r.amount, 0);\n  return <Stat label=\"월 매출\" value={mrr} />;\n}"
-      },
-      "likes": 41,
-      "details": {
-        "forWho": "구독 서비스를 운영하는 스타트업, 매출 보고를 자동화하려는 운영 담당자",
-        "includes": [
-          {
-            "path": "src/Revenue.jsx",
-            "desc": "월 매출 카드"
-          },
-          {
-            "path": "src/Churn.jsx",
-            "desc": "이탈률 차트"
-          },
-          {
-            "path": "src/Signups.jsx",
-            "desc": "신규 가입 추이"
-          },
-          {
-            "path": "src/api.js",
-            "desc": "Supabase 데이터 연결"
-          },
-          {
-            "path": "sample-data.json",
-            "desc": "바로 보이는 예시 데이터"
-          }
-        ],
-        "steps": [
-          "npm install 후 npm run dev로 예시 데이터 화면을 봐요",
-          "src/api.js에 내 Supabase 주소를 넣어요",
-          "결제 테이블 열 이름만 맞추면 실제 숫자가 나와요"
-        ],
-        "needs": [
-          "Node.js",
-          "React 기본 지식",
-          "Supabase 계정(선택)"
-        ]
-      },
-      "description": "월 매출·이탈률·신규 가입을 한 화면에 보여 주는 대시보드. 구독 서비스를 운영하는 스타트업, 매출 보고를 자동화하려는 운영 담당자에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
-    },
-    {
-      "id": "ex-portfolio-one",
-      "sample": true,
-      "title": "개발자 원페이지 포트폴리오",
-      "summary": "프로젝트 카드·연락 폼이 들어간 한 장짜리 포트폴리오",
-      "category": "web-app",
-      "tags": [
-        "HTML",
-        "포트폴리오",
-        "다크모드"
-      ],
-      "price": 12000,
-      "license": "commercial",
-      "seller": "예시 판매자 H",
-      "createdAt": "2026-12-05",
-      "stats": {
-        "files": 6,
-        "lines": 640
-      },
-      "preview": {
-        "type": "code",
-        "lang": "html",
-        "text": "<main class=\"portfolio\">\n  <h1>안녕하세요, 프론트엔드 개발자입니다</h1>\n  <ul class=\"projects\"></ul>\n</main>"
-      },
-      "likes": 18,
-      "details": {
-        "forWho": "이직을 준비하는 개발자, 작업물을 한 장으로 보여 주고 싶은 프리랜서",
-        "includes": [
-          {
-            "path": "index.html",
-            "desc": "소개·프로젝트·연락 한 페이지"
-          },
-          {
-            "path": "projects.json",
-            "desc": "프로젝트 카드 내용"
-          },
-          {
-            "path": "style.css",
-            "desc": "다크모드 스타일"
-          }
-        ],
-        "steps": [
-          "projects.json에 내 프로젝트 3~6개를 적어요",
-          "index.html 상단 이름과 소개를 바꿔요",
-          "GitHub Pages에 올려 이력서에 주소를 넣어요"
-        ],
-        "needs": [
-          "웹 브라우저",
-          "GitHub 계정"
-        ]
-      },
-      "description": "프로젝트 카드·연락 폼이 들어간 한 장짜리 포트폴리오. 이직을 준비하는 개발자, 작업물을 한 장으로 보여 주고 싶은 프리랜서에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
-    },
-    {
-      "id": "ex-cs-agent",
-      "sample": true,
-      "title": "고객 문의 1차 응대 에이전트",
-      "summary": "자주 묻는 질문을 찾아 답하고 어려운 건 담당자에게 넘기는 에이전트",
-      "category": "ai-agent",
-      "tags": [
-        "MCP",
-        "에이전트",
-        "고객지원"
-      ],
-      "price": 25000,
-      "license": "commercial",
-      "seller": "예시 판매자 I",
-      "createdAt": "2026-12-07",
-      "stats": {
-        "files": 9,
-        "lines": 980
-      },
-      "preview": {
-        "type": "code",
-        "lang": "markdown",
-        "text": "---\nname: cs-first-reply\ndescription: 문의를 분류하고 FAQ로 답한 뒤 사람에게 넘길지 판단\n---\n1. 문의 유형 분류\n2. FAQ 검색"
-      },
-      "likes": 33,
-      "details": {
-        "forWho": "문의가 많은 쇼핑몰·서비스 운영자, 상담 인력을 줄이고 싶은 팀",
-        "includes": [
-          {
-            "path": "SKILL.md",
-            "desc": "문의 분류·답변 규칙"
-          },
-          {
-            "path": "faq.sample.json",
-            "desc": "예시 FAQ 30개"
-          },
-          {
-            "path": "handoff.md",
-            "desc": "사람에게 넘기는 기준"
-          },
-          {
-            "path": "README.md",
-            "desc": "MCP 연결 방법"
-          }
-        ],
-        "steps": [
-          "faq.sample.json을 내 FAQ로 바꿔요",
-          "SKILL.md를 에이전트에 연결해요",
-          "애매한 문의는 handoff.md 기준대로 담당자에게 넘어가요"
-        ],
-        "needs": [
-          "Claude 또는 MCP를 지원하는 AI 도구"
-        ]
-      },
-      "description": "자주 묻는 질문을 찾아 답하고 어려운 건 담당자에게 넘기는 에이전트. 문의가 많은 쇼핑몰·서비스 운영자, 상담 인력을 줄이고 싶은 팀에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
-    },
-    {
-      "id": "ex-meeting-prompt",
-      "sample": true,
-      "title": "회의록 요약 프롬프트 12종",
-      "summary": "녹취록을 결정 사항·할 일·담당자로 정리하는 프롬프트 묶음",
-      "category": "ai-agent",
-      "tags": [
-        "프롬프트",
-        "회의록",
-        "업무"
-      ],
-      "price": 5000,
-      "license": "commercial",
-      "seller": "예시 판매자 B",
-      "createdAt": "2026-12-02",
-      "stats": {
-        "files": 12,
-        "lines": 420
-      },
-      "preview": {
-        "type": "code",
-        "lang": "markdown",
-        "text": "# 회의록 정리\n아래 녹취록에서\n- 결정된 것\n- 할 일(담당자, 기한)\n만 표로 정리해 줘."
-      },
-      "likes": 27,
-      "details": {
-        "forWho": "회의가 많은 직장인, 녹취록 정리가 귀찮은 프리랜서",
-        "includes": [
-          {
-            "path": "prompts/",
-            "desc": "상황별 프롬프트 12개(주간회의·면접·고객미팅 등)"
-          },
-          {
-            "path": "examples/",
-            "desc": "녹취록 입력과 정리 결과 예시"
-          },
-          {
-            "path": "README.md",
-            "desc": "쓰는 순서"
-          }
-        ],
-        "steps": [
-          "상황에 맞는 프롬프트 파일을 열어 복사해요",
-          "AI 채팅에 붙이고 그 아래 녹취록을 넣어요",
-          "결정 사항·할 일 표를 회의록에 붙여요"
-        ],
-        "needs": [
-          "ChatGPT·Claude 같은 AI 채팅"
-        ]
-      },
-      "description": "녹취록을 결정 사항·할 일·담당자로 정리하는 프롬프트 묶음. 회의가 많은 직장인, 녹취록 정리가 귀찮은 프리랜서에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
-    },
-    {
-      "id": "ex-tower-defense",
-      "sample": true,
-      "title": "타워 디펜스 웨이브 시스템",
-      "summary": "적 웨이브·타워 업그레이드·골드 경제가 들어간 웹게임 뼈대",
-      "category": "game",
-      "tags": [
-        "Phaser",
-        "타워디펜스",
-        "밸런스"
-      ],
-      "price": 35000,
-      "license": "commercial",
-      "seller": "예시 판매자 J",
-      "createdAt": "2026-12-06",
-      "stats": {
-        "files": 31,
-        "lines": 4100
-      },
-      "preview": {
-        "type": "code",
-        "lang": "javascript",
-        "text": "function spawnWave(n) {\n  const count = 5 + n * 2;\n  for (let i = 0; i < count; i++)\n    enemies.push(makeEnemy(n));\n}"
-      },
-      "likes": 22,
-      "details": {
-        "forWho": "타워 디펜스 게임을 만들고 싶은 초보 게임 개발자",
-        "includes": [
-          {
-            "path": "src/wave.js",
-            "desc": "적 웨이브 생성"
-          },
-          {
-            "path": "src/tower.js",
-            "desc": "타워 3종과 업그레이드"
-          },
-          {
-            "path": "src/economy.js",
-            "desc": "골드 수입·지출 밸런스"
-          },
-          {
-            "path": "assets/",
-            "desc": "예시 맵·적·타워 그림"
-          },
-          {
-            "path": "index.html",
-            "desc": "바로 실행되는 데모"
-          }
-        ],
-        "steps": [
-          "index.html로 데모 판을 해 봐요",
-          "src/economy.js에서 시작 골드와 보상을 조절해요",
-          "assets 그림을 내 그림으로 바꿔요"
-        ],
-        "needs": [
-          "웹 브라우저",
-          "Phaser 기본 지식(없어도 데모는 실행)"
-        ]
-      },
-      "description": "적 웨이브·타워 업그레이드·골드 경제가 들어간 웹게임 뼈대. 타워 디펜스 게임을 만들고 싶은 초보 게임 개발자에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
-    },
-    {
-      "id": "ex-roblox-obby",
-      "sample": true,
-      "title": "로블록스 장애물 코스 체크포인트",
-      "summary": "저장·리스폰·타이머가 들어간 오비 체크포인트 스크립트",
-      "category": "game",
-      "tags": [
-        "Luau",
-        "로블록스",
-        "오비"
-      ],
-      "price": 9000,
-      "license": "commercial",
-      "seller": "예시 판매자 K",
-      "createdAt": "2026-12-03",
-      "stats": {
-        "files": 4,
-        "lines": 310
-      },
-      "preview": {
-        "type": "code",
-        "lang": "lua",
-        "text": "checkpoint.Touched:Connect(function(hit)\n  local plr = Players:GetPlayerFromCharacter(hit.Parent)\n  if plr then save(plr, stage) end\nend)"
-      },
-      "likes": 15,
-      "details": {
-        "forWho": "로블록스 장애물 맵을 만드는 크리에이터",
-        "includes": [
-          {
-            "path": "Checkpoint.server.luau",
-            "desc": "체크포인트 저장·리스폰"
-          },
-          {
-            "path": "Timer.client.luau",
-            "desc": "완주 시간 표시"
-          },
-          {
-            "path": "Leaderboard.server.luau",
-            "desc": "최고 기록 순위"
-          },
-          {
-            "path": "README.md",
-            "desc": "Studio에 넣는 위치"
-          }
-        ],
-        "steps": [
-          "Roblox Studio에서 ServerScriptService에 서버 스크립트를 넣어요",
-          "체크포인트 파트 이름을 Stage1, Stage2…로 지어요",
-          "테스트 실행으로 저장과 리스폰을 확인해요"
-        ],
-        "needs": [
-          "Roblox Studio"
-        ]
-      },
-      "description": "저장·리스폰·타이머가 들어간 오비 체크포인트 스크립트. 로블록스 장애물 맵을 만드는 크리에이터에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
-    },
-    {
-      "id": "ex-form-kit",
-      "sample": true,
-      "title": "검증 메시지가 친절한 폼 세트",
-      "summary": "회원가입·문의·결제 정보 폼과 오류 안내 문구",
-      "category": "ui",
-      "tags": [
-        "폼",
-        "접근성",
-        "검증"
-      ],
-      "price": 8000,
-      "license": "commercial",
-      "seller": "예시 판매자 L",
-      "createdAt": "2026-12-07",
-      "stats": {
-        "files": 8,
-        "lines": 760
-      },
-      "preview": {
-        "type": "code",
-        "lang": "css",
-        "text": "input:user-invalid {\n  border-color: var(--danger);\n}\ninput:user-invalid ~ .error { display: block; }"
-      },
-      "likes": 19,
-      "details": {
-        "forWho": "가입·문의 폼을 만드는 웹 개발자, 접근성을 챙기고 싶은 팀",
-        "includes": [
-          {
-            "path": "signup.html",
-            "desc": "회원가입 폼"
-          },
-          {
-            "path": "contact.html",
-            "desc": "문의 폼"
-          },
-          {
-            "path": "payment.html",
-            "desc": "결제 정보 폼"
-          },
-          {
-            "path": "forms.css",
-            "desc": "오류 표시 스타일"
-          },
-          {
-            "path": "messages.ko.json",
-            "desc": "친절한 오류 문구"
-          }
-        ],
-        "steps": [
-          "필요한 폼 파일을 복사해요",
-          "forms.css를 연결하면 입력 후에만 오류가 보여요",
-          "messages.ko.json에서 문구를 바꿔요"
-        ],
-        "needs": [
-          "HTML·CSS를 쓰는 웹 페이지"
-        ]
-      },
-      "description": "회원가입·문의·결제 정보 폼과 오류 안내 문구. 가입·문의 폼을 만드는 웹 개발자, 접근성을 챙기고 싶은 팀에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
-    },
-    {
-      "id": "ex-pastel-ds",
-      "sample": true,
-      "title": "파스텔 디자인 시스템 토큰",
-      "summary": "색·글자 크기·여백·그림자 토큰과 버튼·배지 예시",
-      "category": "ui",
-      "tags": [
-        "디자인시스템",
-        "토큰",
-        "파스텔"
-      ],
-      "price": 15000,
-      "license": "commercial",
-      "seller": "예시 판매자 E",
-      "createdAt": "2026-12-04",
-      "stats": {
-        "files": 11,
-        "lines": 520
-      },
-      "preview": {
-        "type": "swatch",
-        "colors": [
-          "#fde2e4",
-          "#fad2e1",
-          "#e2ece9",
-          "#bee1e6",
-          "#cddafd"
-        ]
-      },
-      "likes": 24,
-      "details": {
-        "forWho": "부드러운 분위기의 서비스를 디자인하는 디자이너·개발자",
-        "includes": [
-          {
-            "path": "tokens.json",
-            "desc": "색·글자 크기·여백·그림자 값"
-          },
-          {
-            "path": "tokens.css",
-            "desc": "CSS 변수 버전"
-          },
-          {
-            "path": "components.html",
-            "desc": "버튼·배지·카드 예시"
-          },
-          {
-            "path": "figma-guide.md",
-            "desc": "피그마에 옮기는 방법"
-          }
-        ],
-        "steps": [
-          "tokens.css를 페이지에 연결해요",
-          "var(--pink-200)처럼 변수 이름으로 색을 써요",
-          "components.html에서 예시를 복사해요"
-        ],
-        "needs": [
-          "웹 페이지 또는 피그마"
-        ]
-      },
-      "description": "색·글자 크기·여백·그림자 토큰과 버튼·배지 예시. 부드러운 분위기의 서비스를 디자인하는 디자이너·개발자에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
-    },
-    {
-      "id": "ex-mail-digest",
-      "sample": true,
-      "title": "메일함 하루 요약 보고 스크립트",
-      "summary": "아침마다 받은 메일을 중요도별로 묶어 메신저로 보내 줘요",
-      "category": "automation",
-      "tags": [
-        "Apps Script",
-        "메일",
-        "요약"
-      ],
-      "price": 10000,
-      "license": "commercial",
-      "seller": "예시 판매자 D",
-      "createdAt": "2026-12-08",
-      "stats": {
-        "files": 3,
-        "lines": 280
-      },
-      "preview": {
-        "type": "code",
-        "lang": "javascript",
-        "text": "function morningDigest() {\n  const threads = GmailApp.search(\"newer_than:1d\");\n  const top = threads.filter(isImportant);\n  notify(format(top));\n}"
-      },
-      "likes": 36,
-      "details": {
-        "forWho": "메일이 많아 아침마다 정리가 필요한 직장인",
-        "includes": [
-          {
-            "path": "Code.gs",
-            "desc": "받은 메일 요약 스크립트"
-          },
-          {
-            "path": "rules.gs",
-            "desc": "중요 메일 기준(보낸 사람·키워드)"
-          },
-          {
-            "path": "README.md",
-            "desc": "트리거와 메신저 연결 방법"
-          }
-        ],
-        "steps": [
-          "script.google.com에서 새 프로젝트를 만들고 파일을 붙여요",
-          "rules.gs에 중요한 보낸 사람을 적어요",
-          "매일 오전 8시 트리거를 켜요"
-        ],
-        "needs": [
-          "구글 계정(Gmail)"
-        ]
-      },
-      "description": "아침마다 받은 메일을 중요도별로 묶어 메신저로 보내 줘요. 메일이 많아 아침마다 정리가 필요한 직장인에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
-    },
-    {
-      "id": "ex-price-crawler",
-      "sample": true,
-      "title": "쇼핑몰 가격 변동 알림",
-      "summary": "관심 상품 가격이 내려가면 알려 주는 파이썬 크롤러",
-      "category": "automation",
-      "tags": [
-        "Python",
-        "크롤링",
-        "알림"
-      ],
-      "price": 14000,
-      "license": "commercial",
-      "seller": "예시 판매자 M",
-      "createdAt": "2026-12-01",
-      "stats": {
-        "files": 5,
-        "lines": 390
-      },
-      "preview": {
-        "type": "code",
-        "lang": "python",
-        "text": "def check(url, target):\n    price = parse_price(fetch(url))\n    if price <= target:\n        send_alert(url, price)"
-      },
-      "likes": 21,
-      "details": {
-        "forWho": "최저가를 기다리는 쇼핑족, 경쟁사 가격을 보는 판매자",
-        "includes": [
-          {
-            "path": "crawler.py",
-            "desc": "가격 읽기와 비교"
-          },
-          {
-            "path": "items.csv",
-            "desc": "감시할 상품 주소·목표 가격"
-          },
-          {
-            "path": "notify.py",
-            "desc": "메일·텔레그램 알림"
-          },
-          {
-            "path": "requirements.txt",
-            "desc": "필요한 파이썬 패키지"
-          }
-        ],
-        "steps": [
-          "pip install -r requirements.txt로 준비해요",
-          "items.csv에 상품 주소와 목표 가격을 적어요",
-          "python crawler.py를 하루 한 번 실행해요"
-        ],
-        "needs": [
-          "파이썬 3",
-          "사이트 이용약관 확인"
-        ]
-      },
-      "description": "관심 상품 가격이 내려가면 알려 주는 파이썬 크롤러. 최저가를 기다리는 쇼핑족, 경쟁사 가격을 보는 판매자에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
-    },
-    {
-      "id": "ex-sky-bg",
-      "sample": true,
-      "title": "도트 하늘 배경 24장",
-      "summary": "낮·노을·밤 하늘을 담은 640×360 도트 배경 묶음",
-      "category": "image-asset",
-      "tags": [
-        "도트",
-        "배경",
-        "PNG"
-      ],
-      "price": 12000,
-      "license": "commercial",
-      "seller": "예시 판매자 C",
-      "createdAt": "2026-12-06",
-      "stats": {
-        "files": 24,
-        "lines": 0
-      },
-      "preview": {
-        "type": "swatch",
-        "colors": [
-          "#87ceeb",
-          "#f6a96b",
-          "#e86a5c",
-          "#5b4b8a",
-          "#1b1f3b"
-        ]
-      },
-      "likes": 29,
-      "details": {
-        "forWho": "2D 게임·영상 배경이 필요한 크리에이터",
-        "includes": [
-          {
-            "path": "day/",
-            "desc": "낮 하늘 8장"
-          },
-          {
-            "path": "sunset/",
-            "desc": "노을 하늘 8장"
-          },
-          {
-            "path": "night/",
-            "desc": "밤하늘 8장"
-          },
-          {
-            "path": "preview.png",
-            "desc": "전체 미리보기"
-          }
-        ],
-        "steps": [
-          "preview.png에서 장면을 골라요",
-          "640×360 그대로 쓰거나 정수 배율로 키워요",
-          "게임 배경 레이어나 영상 편집기에 넣어요"
-        ],
-        "needs": [
-          "이미지를 넣을 수 있는 게임 엔진·편집기"
-        ]
-      },
-      "description": "낮·노을·밤 하늘을 담은 640×360 도트 배경 묶음. 2D 게임·영상 배경이 필요한 크리에이터에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
-    },
-    {
-      "id": "ex-line-icons",
-      "sample": true,
-      "title": "업무용 선 아이콘 200종",
-      "summary": "24px 격자로 맞춘 SVG 선 아이콘, 굵기 조절 가능",
-      "category": "image-asset",
-      "tags": [
-        "SVG",
-        "아이콘",
-        "업무"
-      ],
-      "price": 18000,
-      "license": "commercial",
-      "seller": "예시 판매자 N",
-      "createdAt": "2026-12-03",
-      "stats": {
-        "files": 200,
-        "lines": 0
-      },
-      "preview": {
-        "type": "swatch",
-        "colors": [
-          "#111827",
-          "#374151",
-          "#9ca3af",
-          "#e5e7eb",
-          "#ffffff"
-        ]
-      },
-      "likes": 17,
-      "details": {
-        "forWho": "업무용 앱·관리자 화면을 만드는 디자이너와 개발자",
-        "includes": [
-          {
-            "path": "svg/",
-            "desc": "SVG 아이콘 200개"
-          },
-          {
-            "path": "sprite.svg",
-            "desc": "한 파일로 묶은 스프라이트"
-          },
-          {
-            "path": "icons.json",
-            "desc": "아이콘 이름과 검색 키워드"
-          },
-          {
-            "path": "preview.html",
-            "desc": "검색해서 복사하는 미리보기"
-          }
-        ],
-        "steps": [
-          "preview.html에서 아이콘을 검색해요",
-          "sprite.svg를 넣고 <use href=\"#이름\">으로 써요",
-          "stroke-width로 굵기를 바꿔요"
-        ],
-        "needs": [
-          "웹 페이지 또는 디자인 툴"
-        ]
-      },
-      "description": "24px 격자로 맞춘 SVG 선 아이콘, 굵기 조절 가능. 업무용 앱·관리자 화면을 만드는 디자이너와 개발자에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
-    },
-    {
-      "id": "ex-text-glitch",
-      "sample": true,
-      "title": "제목 글리치 텍스트 효과",
-      "summary": "마우스를 올리면 글자가 흔들리는 CSS 글리치 효과 6종",
-      "category": "effect",
-      "tags": [
-        "CSS",
-        "텍스트",
-        "호버"
-      ],
-      "price": 4000,
-      "license": "commercial",
-      "seller": "예시 판매자 C",
-      "createdAt": "2026-12-07",
-      "stats": {
-        "files": 6,
-        "lines": 240
-      },
-      "preview": {
-        "type": "code",
-        "lang": "css",
-        "text": ".glitch::before {\n  content: attr(data-text);\n  animation: shift .3s steps(2) infinite;\n  clip-path: inset(0 0 60% 0);\n}"
-      },
-      "likes": 31,
-      "details": {
-        "forWho": "게임·이벤트 페이지 제목을 눈에 띄게 하고 싶은 개발자",
-        "includes": [
-          {
-            "path": "glitch.css",
-            "desc": "글리치 효과 6종"
-          },
-          {
-            "path": "demo.html",
-            "desc": "마우스를 올려 보는 데모"
-          }
-        ],
-        "steps": [
-          "glitch.css를 연결해요",
-          "제목에 class=\"glitch\"와 data-text=\"제목\"을 붙여요",
-          "움직임 줄이기 설정을 켠 사용자에겐 자동으로 멈춰요"
-        ],
-        "needs": [
-          "HTML·CSS를 쓰는 웹 페이지"
-        ]
-      },
-      "description": "마우스를 올리면 글자가 흔들리는 CSS 글리치 효과 6종. 게임·이벤트 페이지 제목을 눈에 띄게 하고 싶은 개발자에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
-    },
-    {
-      "id": "ex-snow-canvas",
-      "sample": true,
-      "title": "눈 내리는 캔버스 배경",
-      "summary": "가볍게 돌아가는 눈송이 파티클 배경, 밀도 조절 가능",
-      "category": "effect",
-      "tags": [
-        "Canvas",
-        "파티클",
-        "겨울"
-      ],
-      "price": 5000,
-      "license": "commercial",
-      "seller": "예시 판매자 O",
-      "createdAt": "2026-12-08",
-      "stats": {
-        "files": 2,
-        "lines": 160
-      },
-      "preview": {
-        "type": "code",
-        "lang": "javascript",
-        "text": "function tick() {\n  for (const f of flakes) {\n    f.y += f.speed; f.x += Math.sin(f.y / 30);\n  }\n  requestAnimationFrame(tick);\n}"
-      },
-      "likes": 26,
-      "details": {
-        "forWho": "겨울 이벤트 페이지를 꾸미는 운영자",
-        "includes": [
-          {
-            "path": "snow.js",
-            "desc": "눈송이 캔버스 효과"
-          },
-          {
-            "path": "demo.html",
-            "desc": "밀도 조절 데모"
-          }
-        ],
-        "steps": [
-          "snow.js를 페이지에 넣어요",
-          "snow.start({ density: 120 })로 시작해요",
-          "배터리 절약을 위해 화면이 안 보이면 자동으로 멈춰요"
-        ],
-        "needs": [
-          "웹 브라우저"
-        ]
-      },
-      "description": "가볍게 돌아가는 눈송이 파티클 배경, 밀도 조절 가능. 겨울 이벤트 페이지를 꾸미는 운영자에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
-    },
-    {
-      "id": "ex-kr-holiday",
-      "sample": true,
-      "title": "대한민국 공휴일 데이터 2020~2030",
-      "summary": "대체공휴일까지 포함한 공휴일 JSON·CSV",
-      "category": "dataset",
-      "tags": [
-        "JSON",
-        "공휴일",
-        "달력"
-      ],
-      "price": 6000,
-      "license": "commercial",
-      "seller": "예시 판매자 F",
-      "createdAt": "2026-12-05",
-      "stats": {
-        "files": 2,
-        "lines": 0
-      },
-      "preview": {
-        "type": "code",
-        "lang": "json",
-        "text": "[\n  { \"date\": \"2027-01-01\", \"name\": \"신정\" },\n  { \"date\": \"2027-02-06\", \"name\": \"설날\" }\n]"
-      },
-      "likes": 20,
-      "details": {
-        "forWho": "달력·예약·근무표 앱을 만드는 개발자",
-        "includes": [
-          {
-            "path": "holidays.json",
-            "desc": "2020~2030 공휴일(대체공휴일 포함)"
-          },
-          {
-            "path": "holidays.csv",
-            "desc": "같은 내용의 CSV"
-          },
-          {
-            "path": "README.md",
-            "desc": "갱신 기준과 출처"
-          }
-        ],
-        "steps": [
-          "holidays.json을 앱에 불러와요",
-          "날짜(YYYY-MM-DD)로 공휴일인지 확인해요",
-          "README.md의 갱신 일자를 확인해요"
-        ],
-        "needs": [
-          "코드 편집기 또는 엑셀"
-        ]
-      },
-      "description": "대체공휴일까지 포함한 공휴일 JSON·CSV. 달력·예약·근무표 앱을 만드는 개발자에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
-    },
-    {
-      "id": "ex-chat-intents",
-      "sample": true,
-      "title": "상담 챗봇 의도 분류 학습 데이터",
-      "summary": "배송·환불·회원 등 18개 의도로 나눈 한국어 문장 5,000개",
-      "category": "dataset",
-      "tags": [
-        "CSV",
-        "챗봇",
-        "학습데이터"
-      ],
-      "price": 22000,
-      "license": "commercial",
-      "seller": "예시 판매자 I",
-      "createdAt": "2026-12-02",
-      "stats": {
-        "files": 1,
-        "lines": 0
-      },
-      "preview": {
-        "type": "code",
-        "lang": "csv",
-        "text": "text,intent\n배송 언제 와요?,shipping\n환불하고 싶어요,refund\n비밀번호를 잊었어요,account"
-      },
-      "likes": 14,
-      "details": {
-        "forWho": "상담 챗봇을 학습시키는 AI 개발자",
-        "includes": [
-          {
-            "path": "intents.csv",
-            "desc": "문장 5,000개와 의도 18종"
-          },
-          {
-            "path": "labels.md",
-            "desc": "의도별 설명과 예시"
-          },
-          {
-            "path": "split/",
-            "desc": "학습·검증·테스트 나눔 파일"
-          }
-        ],
-        "steps": [
-          "labels.md에서 의도 18종을 확인해요",
-          "split 폴더의 train.csv로 학습해요",
-          "test.csv로 정확도를 확인해요"
-        ],
-        "needs": [
-          "파이썬 또는 머신러닝 도구"
-        ]
-      },
-      "description": "배송·환불·회원 등 18개 의도로 나눈 한국어 문장 5,000개. 상담 챗봇을 학습시키는 AI 개발자에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
+    "spec": {
+     "goal": "문구만 바꾸면 바로 배포되는 반응형 랜딩 페이지 3종",
+     "features": [
+      "기본 랜딩 페이지(첫 화면·특징·가격·문의)",
+      "앱 소개형 변형",
+      "행사·사전예약형 변형"
+     ],
+     "structure": "",
+     "rebuild": ""
     }
-  ]
+   },
+   "description": "문구만 바꾸면 바로 배포되는 반응형 랜딩 페이지 3종. 서비스를 처음 알리는 1인 창업자, 노코드에 지친 기획자에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
+  },
+  {
+   "id": "ex-claude-skill-pack",
+   "sample": true,
+   "title": "업무 보고서 자동 정리 스킬 묶음",
+   "summary": "회의록·주간 보고를 정해진 양식으로 바꿔 주는 프롬프트와 스킬 5개",
+   "category": "ai-agent",
+   "tags": [
+    "SKILL.md",
+    "프롬프트",
+    "업무 자동화"
+   ],
+   "price": 9000,
+   "license": "personal",
+   "seller": "예시 판매자 B",
+   "createdAt": "2026-12-03",
+   "stats": {
+    "files": 5,
+    "lines": 420
+   },
+   "preview": {
+    "type": "code",
+    "lang": "markdown",
+    "text": "---\nname: weekly-report\ndescription: 메모를 주간 보고 양식으로 정리\n---\n\n1. 완료한 일 / 진행 중 / 다음 주 계획으로 나눈다\n2. 숫자는 표로 정리한다"
+   },
+   "likes": 39,
+   "details": {
+    "forWho": "매주 업무 보고서를 쓰는 직장인, 팀 보고 양식을 맞추고 싶은 팀장",
+    "includes": [
+     {
+      "path": "weekly-report/SKILL.md",
+      "desc": "주간 보고 정리 스킬"
+     },
+     {
+      "path": "meeting-minutes/SKILL.md",
+      "desc": "회의록 정리 스킬"
+     },
+     {
+      "path": "daily-log/SKILL.md",
+      "desc": "하루 업무 기록 스킬"
+     },
+     {
+      "path": "templates/report.md",
+      "desc": "보고서 양식"
+     },
+     {
+      "path": "README.md",
+      "desc": "설치 방법"
+     }
+    ],
+    "steps": [
+     "스킬 폴더를 Claude의 스킬 설정에 추가해요",
+     "메모나 메신저 내용을 붙여 넣고 '주간 보고로 정리해 줘'라고 말해요",
+     "나온 표를 복사해 보고서에 붙여요"
+    ],
+    "needs": [
+     "Claude 계정(스킬 사용 가능 요금제)"
+    ],
+    "madeWith": "Cursor + Claude Sonnet",
+    "verifiedAt": "2026-12-11",
+    "checks": {
+     "secrets": "pass",
+     "risky": [],
+     "externalCalls": [
+      "Claude API"
+     ],
+     "notes": "",
+     "at": "2026-12-11"
+    },
+    "spec": {
+     "goal": "회의록·주간 보고를 정해진 양식으로 바꿔 주는 프롬프트와 스킬 5개",
+     "features": [
+      "주간 보고 정리 스킬",
+      "회의록 정리 스킬",
+      "하루 업무 기록 스킬"
+     ],
+     "structure": "",
+     "rebuild": ""
+    }
+   },
+   "description": "회의록·주간 보고를 정해진 양식으로 바꿔 주는 프롬프트와 스킬 5개. 매주 업무 보고서를 쓰는 직장인, 팀 보고 양식을 맞추고 싶은 팀장에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
+  },
+  {
+   "id": "ex-pixel-rpg-kit",
+   "sample": true,
+   "title": "도트 RPG 전투 시스템",
+   "summary": "턴제 전투·상태이상·레벨업 로직이 들어간 캔버스 웹게임 뼈대",
+   "category": "game",
+   "tags": [
+    "JavaScript",
+    "Canvas",
+    "턴제"
+   ],
+   "price": 29000,
+   "license": "commercial",
+   "seller": "예시 판매자 C",
+   "createdAt": "2026-11-28",
+   "stats": {
+    "files": 22,
+    "lines": 3400
+   },
+   "preview": {
+    "type": "code",
+    "lang": "javascript",
+    "text": "function attack(user, target) {\n  const dmg = Math.max(1, user.atk - target.def);\n  target.hp -= dmg;\n  if (target.hp <= 0) return { result: 'win', exp: target.exp };\n  return { result: 'next', dmg };\n}"
+   },
+   "likes": 52,
+   "details": {
+    "forWho": "도트 RPG를 처음 만드는 인디 개발자, 게임 수업 과제를 하는 학생",
+    "includes": [
+     {
+      "path": "src/battle.js",
+      "desc": "턴제 전투 계산(공격·방어·속도)"
+     },
+     {
+      "path": "src/status.js",
+      "desc": "독·기절 등 상태이상 7종"
+     },
+     {
+      "path": "src/level.js",
+      "desc": "경험치·레벨업 곡선"
+     },
+     {
+      "path": "src/ui.js",
+      "desc": "전투 화면 UI"
+     },
+     {
+      "path": "assets/",
+      "desc": "예시 도트 캐릭터 6종"
+     },
+     {
+      "path": "index.html",
+      "desc": "바로 실행되는 데모"
+     }
+    ],
+    "steps": [
+     "index.html을 열어 데모 전투를 해 봐요",
+     "src/battle.js의 캐릭터 수치를 원하는 값으로 바꿔요",
+     "assets 폴더 이미지를 내 캐릭터로 교체해요"
+    ],
+    "needs": [
+     "웹 브라우저",
+     "코드 편집기(VS Code 등)"
+    ],
+    "madeWith": "Lovable",
+    "verifiedAt": "2026-12-08",
+    "checks": {
+     "secrets": "pass",
+     "risky": [],
+     "externalCalls": [],
+     "notes": "",
+     "at": "2026-12-08"
+    },
+    "spec": {
+     "goal": "턴제 전투·상태이상·레벨업 로직이 들어간 캔버스 웹게임 뼈대",
+     "features": [
+      "턴제 전투 계산(공격·방어·속도)",
+      "독·기절 등 상태이상 7종",
+      "경험치·레벨업 곡선"
+     ],
+     "structure": "",
+     "rebuild": ""
+    }
+   },
+   "description": "턴제 전투·상태이상·레벨업 로직이 들어간 캔버스 웹게임 뼈대. 도트 RPG를 처음 만드는 인디 개발자, 게임 수업 과제를 하는 학생에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
+  },
+  {
+   "id": "ex-sheet-bot",
+   "sample": true,
+   "title": "구글 시트 입금 확인 알림 봇",
+   "summary": "시트에 새 입금 행이 생기면 담당자에게 메일로 알려 주는 Apps Script",
+   "category": "automation",
+   "tags": [
+    "Apps Script",
+    "구글 시트",
+    "메일"
+   ],
+   "price": 12000,
+   "license": "commercial",
+   "seller": "예시 판매자 D",
+   "createdAt": "2026-12-05",
+   "stats": {
+    "files": 2,
+    "lines": 160
+   },
+   "preview": {
+    "type": "code",
+    "lang": "javascript",
+    "text": "function onEdit(e) {\n  const row = e.range.getRow();\n  const sheet = e.source.getActiveSheet();\n  if (sheet.getName() !== '입금') return;\n  MailApp.sendEmail(ADMIN, '새 입금 확인', `${row}행을 확인해 주세요`);\n}"
+   },
+   "likes": 44,
+   "details": {
+    "forWho": "계좌 입금을 시트로 관리하는 소상공인, 렌탈·예약 담당자",
+    "includes": [
+     {
+      "path": "Code.gs",
+      "desc": "입금 행 감지와 메일 발송 스크립트"
+     },
+     {
+      "path": "settings.gs",
+      "desc": "받는 사람·확인 열 설정"
+     },
+     {
+      "path": "sample-sheet.xlsx",
+      "desc": "열 구성이 맞춰진 예시 시트"
+     },
+     {
+      "path": "README.md",
+      "desc": "트리거 설정 방법"
+     }
+    ],
+    "steps": [
+     "예시 시트를 구글 시트로 열고 확장 프로그램 › Apps Script를 눌러요",
+     "Code.gs와 settings.gs를 붙여 넣고 받는 메일 주소를 적어요",
+     "트리거에서 '편집 시 실행'을 켜면 끝이에요"
+    ],
+    "needs": [
+     "구글 계정",
+     "구글 시트"
+    ],
+    "madeWith": "Codex",
+    "verifiedAt": "2026-12-04",
+    "checks": {
+     "secrets": "pass",
+     "risky": [],
+     "externalCalls": [
+      "Google Sheets",
+      "Gmail"
+     ],
+     "notes": "",
+     "at": "2026-12-04"
+    },
+    "spec": {
+     "goal": "시트에 새 입금 행이 생기면 담당자에게 메일로 알려 주는 Apps Script",
+     "features": [
+      "입금 행 감지와 메일 발송 스크립트",
+      "받는 사람·확인 열 설정",
+      "열 구성이 맞춰진 예시 시트"
+     ],
+     "structure": "",
+     "rebuild": ""
+    }
+   },
+   "description": "시트에 새 입금 행이 생기면 담당자에게 메일로 알려 주는 Apps Script. 계좌 입금을 시트로 관리하는 소상공인, 렌탈·예약 담당자에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
+  },
+  {
+   "id": "ex-glass-buttons",
+   "sample": true,
+   "title": "유리 질감 버튼·카드 컴포넌트",
+   "summary": "라이트·다크 모두 대응하는 버튼 12종과 카드 6종",
+   "category": "ui",
+   "tags": [
+    "CSS",
+    "컴포넌트",
+    "다크모드"
+   ],
+   "price": 7000,
+   "license": "commercial",
+   "seller": "예시 판매자 A",
+   "createdAt": "2026-11-30",
+   "stats": {
+    "files": 3,
+    "lines": 380
+   },
+   "preview": {
+    "type": "swatch",
+    "colors": [
+     "#e0e7ff",
+     "#a5b4fc",
+     "#6366f1",
+     "#312e81"
+    ]
+   },
+   "likes": 23,
+   "details": {
+    "forWho": "세련된 버튼이 필요한 웹 디자이너, 대시보드를 꾸미는 개발자",
+    "includes": [
+     {
+      "path": "glass.css",
+      "desc": "유리 질감 버튼·카드 스타일"
+     },
+     {
+      "path": "demo.html",
+      "desc": "12종 버튼과 6종 카드 미리보기"
+     },
+     {
+      "path": "tokens.css",
+      "desc": "라이트·다크 색 변수"
+     }
+    ],
+    "steps": [
+     "glass.css를 내 페이지에 연결해요",
+     "버튼에 class=\"glass-btn\"을 붙여요",
+     "tokens.css에서 강조색을 바꿔요"
+    ],
+    "needs": [
+     "HTML·CSS를 쓰는 웹 페이지"
+    ],
+    "madeWith": "Claude Code",
+    "verifiedAt": "2026-12-12",
+    "checks": {
+     "secrets": "pass",
+     "risky": [],
+     "externalCalls": [],
+     "notes": "",
+     "at": "2026-12-12"
+    },
+    "spec": {
+     "goal": "라이트·다크 모두 대응하는 버튼 12종과 카드 6종",
+     "features": [
+      "유리 질감 버튼·카드 스타일",
+      "12종 버튼과 6종 카드 미리보기",
+      "라이트·다크 색 변수"
+     ],
+     "structure": "",
+     "rebuild": ""
+    }
+   },
+   "description": "라이트·다크 모두 대응하는 버튼 12종과 카드 6종. 세련된 버튼이 필요한 웹 디자이너, 대시보드를 꾸미는 개발자에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
+  },
+  {
+   "id": "ex-pixel-icons",
+   "sample": true,
+   "title": "32px 도트 아이콘 120종",
+   "summary": "게임·앱 메뉴에 바로 쓰는 도트 아이콘, PNG·SVG 포함",
+   "category": "image-asset",
+   "tags": [
+    "도트",
+    "아이콘",
+    "PNG",
+    "직접 제작"
+   ],
+   "price": 15000,
+   "license": "commercial",
+   "seller": "예시 판매자 E",
+   "createdAt": "2026-12-02",
+   "stats": {
+    "files": 240,
+    "lines": 0
+   },
+   "preview": {
+    "type": "swatch",
+    "colors": [
+     "#fde68a",
+     "#f59e0b",
+     "#84cc16",
+     "#0ea5e9",
+     "#7c3aed",
+     "#1f2937"
+    ]
+   },
+   "likes": 37,
+   "details": {
+    "forWho": "도트 게임·앱을 만드는 개발자, 레트로 느낌의 웹사이트 운영자",
+    "includes": [
+     {
+      "path": "png/32/",
+      "desc": "32px PNG 아이콘 120개"
+     },
+     {
+      "path": "png/64/",
+      "desc": "2배 크기 PNG 120개"
+     },
+     {
+      "path": "svg/",
+      "desc": "크기 자유 조절 SVG 120개"
+     },
+     {
+      "path": "preview.png",
+      "desc": "전체 한눈에 보기"
+     },
+     {
+      "path": "LICENSE.txt",
+      "desc": "상업 사용 범위"
+     }
+    ],
+    "steps": [
+     "preview.png에서 필요한 아이콘 이름을 찾아요",
+     "작은 화면엔 png/32, 큰 화면엔 svg를 써요",
+     "게임 엔진이나 웹 페이지에 그대로 넣어요"
+    ],
+    "needs": [
+     "이미지를 넣을 수 있는 앱·게임 엔진"
+    ],
+    "madeWith": "Bolt",
+    "verifiedAt": "2026-11-29",
+    "checks": {
+     "secrets": "pass",
+     "risky": [],
+     "externalCalls": [],
+     "notes": "",
+     "at": "2026-11-29"
+    },
+    "spec": {
+     "goal": "게임·앱 메뉴에 바로 쓰는 도트 아이콘, PNG·SVG 포함",
+     "features": [
+      "32px PNG 아이콘 120개",
+      "2배 크기 PNG 120개",
+      "크기 자유 조절 SVG 120개"
+     ],
+     "structure": "",
+     "rebuild": ""
+    }
+   },
+   "description": "게임·앱 메뉴에 바로 쓰는 도트 아이콘, PNG·SVG 포함. 도트 게임·앱을 만드는 개발자, 레트로 느낌의 웹사이트 운영자에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
+  },
+  {
+   "id": "ex-particle-fx",
+   "sample": true,
+   "title": "축하 파티클 이펙트 모음",
+   "summary": "결제 완료·레벨업 순간에 쓰는 가벼운 캔버스 파티클 8종",
+   "category": "effect",
+   "tags": [
+    "Canvas",
+    "애니메이션",
+    "가벼움"
+   ],
+   "price": 6000,
+   "license": "commercial",
+   "seller": "예시 판매자 C",
+   "createdAt": "2026-12-06",
+   "stats": {
+    "files": 9,
+    "lines": 610
+   },
+   "preview": {
+    "type": "code",
+    "lang": "css",
+    "text": "@keyframes pop {\n  0%   { transform: scale(0); opacity: 0; }\n  60%  { transform: scale(1.2); opacity: 1; }\n  100% { transform: scale(1); }\n}"
+   },
+   "likes": 30,
+   "details": {
+    "forWho": "결제 완료·레벨업 화면에 재미를 더하고 싶은 개발자",
+    "includes": [
+     {
+      "path": "confetti.js",
+      "desc": "색종이 터짐 효과"
+     },
+     {
+      "path": "stars.js",
+      "desc": "별 반짝임 효과"
+     },
+     {
+      "path": "burst.js",
+      "desc": "가운데서 퍼지는 효과 등 8종"
+     },
+     {
+      "path": "demo.html",
+      "desc": "버튼으로 바로 보는 데모"
+     }
+    ],
+    "steps": [
+     "demo.html에서 마음에 드는 효과를 골라요",
+     "해당 js 파일을 페이지에 넣어요",
+     "축하할 때 fx.confetti() 한 줄을 호출해요"
+    ],
+    "needs": [
+     "웹 브라우저(캔버스 지원)"
+    ],
+    "madeWith": "Windsurf",
+    "verifiedAt": "2026-11-20",
+    "checks": {
+     "secrets": "pass",
+     "risky": [],
+     "externalCalls": [],
+     "notes": "",
+     "at": "2026-11-20"
+    },
+    "spec": {
+     "goal": "결제 완료·레벨업 순간에 쓰는 가벼운 캔버스 파티클 8종",
+     "features": [
+      "색종이 터짐 효과",
+      "별 반짝임 효과",
+      "가운데서 퍼지는 효과 등 8종"
+     ],
+     "structure": "",
+     "rebuild": ""
+    }
+   },
+   "description": "결제 완료·레벨업 순간에 쓰는 가벼운 캔버스 파티클 8종. 결제 완료·레벨업 화면에 재미를 더하고 싶은 개발자에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
+  },
+  {
+   "id": "ex-kr-food-dataset",
+   "sample": true,
+   "title": "한국 음식 영양 정보 데이터셋",
+   "summary": "음식 1,200종의 열량·탄단지를 정리한 CSV (공공데이터 가공)",
+   "category": "dataset",
+   "tags": [
+    "CSV",
+    "공공데이터",
+    "영양"
+   ],
+   "price": 11000,
+   "license": "commercial",
+   "seller": "예시 판매자 F",
+   "createdAt": "2026-11-26",
+   "stats": {
+    "files": 1,
+    "lines": 1201
+   },
+   "preview": {
+    "type": "code",
+    "lang": "csv",
+    "text": "name,kcal,carb,protein,fat\n김치찌개,210,12,14,11\n비빔밥,560,85,18,15\n떡볶이,480,98,9,6"
+   },
+   "likes": 16,
+   "details": {
+    "forWho": "식단·칼로리 앱을 만드는 개발자, 영양 관련 연구 과제를 하는 학생",
+    "includes": [
+     {
+      "path": "foods.csv",
+      "desc": "음식 1,200종 영양 정보(열량·탄수화물·단백질·지방)"
+     },
+     {
+      "path": "foods.json",
+      "desc": "같은 내용의 JSON"
+     },
+     {
+      "path": "columns.md",
+      "desc": "열 설명과 단위"
+     },
+     {
+      "path": "SOURCE.md",
+      "desc": "공공데이터 출처와 가공 방법"
+     }
+    ],
+    "steps": [
+     "columns.md에서 열 이름과 단위를 확인해요",
+     "엑셀이나 구글 시트에서 foods.csv를 열어요",
+     "앱에는 foods.json을 불러와 써요"
+    ],
+    "needs": [
+     "엑셀·구글 시트 또는 코드 편집기"
+    ],
+    "madeWith": "v0",
+    "verifiedAt": "2026-11-04",
+    "checks": {
+     "secrets": "pass",
+     "risky": [],
+     "externalCalls": [],
+     "notes": "",
+     "at": "2026-11-04"
+    },
+    "spec": {
+     "goal": "음식 1,200종의 열량·탄단지를 정리한 CSV (공공데이터 가공)",
+     "features": [
+      "음식 1,200종 영양 정보(열량·탄수화물·단백질·지방)",
+      "같은 내용의 JSON",
+      "열 설명과 단위"
+     ],
+     "structure": "",
+     "rebuild": ""
+    }
+   },
+   "description": "음식 1,200종의 열량·탄단지를 정리한 CSV (공공데이터 가공). 식단·칼로리 앱을 만드는 개발자, 영양 관련 연구 과제를 하는 학생에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
+  },
+  {
+   "id": "ex-saas-dashboard",
+   "sample": true,
+   "title": "구독 서비스 매출 대시보드",
+   "summary": "월 매출·이탈률·신규 가입을 한 화면에 보여 주는 대시보드",
+   "category": "web-app",
+   "tags": [
+    "Chart",
+    "반응형",
+    "Supabase"
+   ],
+   "price": 29000,
+   "license": "commercial",
+   "seller": "예시 판매자 G",
+   "createdAt": "2026-12-08",
+   "stats": {
+    "files": 22,
+    "lines": 2650
+   },
+   "preview": {
+    "type": "code",
+    "lang": "jsx",
+    "text": "export function Revenue({ rows }) {\n  const mrr = rows.reduce((s, r) => s + r.amount, 0);\n  return <Stat label=\"월 매출\" value={mrr} />;\n}"
+   },
+   "likes": 41,
+   "details": {
+    "forWho": "구독 서비스를 운영하는 스타트업, 매출 보고를 자동화하려는 운영 담당자",
+    "includes": [
+     {
+      "path": "src/Revenue.jsx",
+      "desc": "월 매출 카드"
+     },
+     {
+      "path": "src/Churn.jsx",
+      "desc": "이탈률 차트"
+     },
+     {
+      "path": "src/Signups.jsx",
+      "desc": "신규 가입 추이"
+     },
+     {
+      "path": "src/api.js",
+      "desc": "Supabase 데이터 연결"
+     },
+     {
+      "path": "sample-data.json",
+      "desc": "바로 보이는 예시 데이터"
+     }
+    ],
+    "steps": [
+     "npm install 후 npm run dev로 예시 데이터 화면을 봐요",
+     "src/api.js에 내 Supabase 주소를 넣어요",
+     "결제 테이블 열 이름만 맞추면 실제 숫자가 나와요"
+    ],
+    "needs": [
+     "Node.js",
+     "React 기본 지식",
+     "Supabase 계정(선택)"
+    ],
+    "madeWith": "Claude Code + Claude Opus",
+    "verifiedAt": "2026-12-09",
+    "checks": {
+     "secrets": "pass",
+     "risky": [],
+     "externalCalls": [],
+     "notes": "",
+     "at": "2026-12-09"
+    },
+    "spec": {
+     "goal": "월 매출·이탈률·신규 가입을 한 화면에 보여 주는 대시보드",
+     "features": [
+      "월 매출 카드",
+      "이탈률 차트",
+      "신규 가입 추이"
+     ],
+     "structure": "",
+     "rebuild": ""
+    }
+   },
+   "description": "월 매출·이탈률·신규 가입을 한 화면에 보여 주는 대시보드. 구독 서비스를 운영하는 스타트업, 매출 보고를 자동화하려는 운영 담당자에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
+  },
+  {
+   "id": "ex-portfolio-one",
+   "sample": true,
+   "title": "개발자 원페이지 포트폴리오",
+   "summary": "프로젝트 카드·연락 폼이 들어간 한 장짜리 포트폴리오",
+   "category": "web-app",
+   "tags": [
+    "HTML",
+    "포트폴리오",
+    "다크모드"
+   ],
+   "price": 12000,
+   "license": "commercial",
+   "seller": "예시 판매자 H",
+   "createdAt": "2026-12-05",
+   "stats": {
+    "files": 6,
+    "lines": 640
+   },
+   "preview": {
+    "type": "code",
+    "lang": "html",
+    "text": "<main class=\"portfolio\">\n  <h1>안녕하세요, 프론트엔드 개발자입니다</h1>\n  <ul class=\"projects\"></ul>\n</main>"
+   },
+   "likes": 18,
+   "details": {
+    "forWho": "이직을 준비하는 개발자, 작업물을 한 장으로 보여 주고 싶은 프리랜서",
+    "includes": [
+     {
+      "path": "index.html",
+      "desc": "소개·프로젝트·연락 한 페이지"
+     },
+     {
+      "path": "projects.json",
+      "desc": "프로젝트 카드 내용"
+     },
+     {
+      "path": "style.css",
+      "desc": "다크모드 스타일"
+     }
+    ],
+    "steps": [
+     "projects.json에 내 프로젝트 3~6개를 적어요",
+     "index.html 상단 이름과 소개를 바꿔요",
+     "GitHub Pages에 올려 이력서에 주소를 넣어요"
+    ],
+    "needs": [
+     "웹 브라우저",
+     "GitHub 계정"
+    ],
+    "madeWith": "Cursor + Claude Sonnet",
+    "verifiedAt": "2026-12-06",
+    "checks": {
+     "secrets": "pass",
+     "risky": [],
+     "externalCalls": [],
+     "notes": "",
+     "at": "2026-12-06"
+    },
+    "spec": {
+     "goal": "프로젝트 카드·연락 폼이 들어간 한 장짜리 포트폴리오",
+     "features": [
+      "소개·프로젝트·연락 한 페이지",
+      "프로젝트 카드 내용",
+      "다크모드 스타일"
+     ],
+     "structure": "",
+     "rebuild": ""
+    }
+   },
+   "description": "프로젝트 카드·연락 폼이 들어간 한 장짜리 포트폴리오. 이직을 준비하는 개발자, 작업물을 한 장으로 보여 주고 싶은 프리랜서에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
+  },
+  {
+   "id": "ex-cs-agent",
+   "sample": true,
+   "title": "고객 문의 1차 응대 에이전트",
+   "summary": "자주 묻는 질문을 찾아 답하고 어려운 건 담당자에게 넘기는 에이전트",
+   "category": "ai-agent",
+   "tags": [
+    "MCP",
+    "에이전트",
+    "고객지원"
+   ],
+   "price": 25000,
+   "license": "commercial",
+   "seller": "예시 판매자 I",
+   "createdAt": "2026-12-07",
+   "stats": {
+    "files": 9,
+    "lines": 980
+   },
+   "preview": {
+    "type": "code",
+    "lang": "markdown",
+    "text": "---\nname: cs-first-reply\ndescription: 문의를 분류하고 FAQ로 답한 뒤 사람에게 넘길지 판단\n---\n1. 문의 유형 분류\n2. FAQ 검색"
+   },
+   "likes": 33,
+   "details": {
+    "forWho": "문의가 많은 쇼핑몰·서비스 운영자, 상담 인력을 줄이고 싶은 팀",
+    "includes": [
+     {
+      "path": "SKILL.md",
+      "desc": "문의 분류·답변 규칙"
+     },
+     {
+      "path": "faq.sample.json",
+      "desc": "예시 FAQ 30개"
+     },
+     {
+      "path": "handoff.md",
+      "desc": "사람에게 넘기는 기준"
+     },
+     {
+      "path": "README.md",
+      "desc": "MCP 연결 방법"
+     }
+    ],
+    "steps": [
+     "faq.sample.json을 내 FAQ로 바꿔요",
+     "SKILL.md를 에이전트에 연결해요",
+     "애매한 문의는 handoff.md 기준대로 담당자에게 넘어가요"
+    ],
+    "needs": [
+     "Claude 또는 MCP를 지원하는 AI 도구"
+    ],
+    "madeWith": "Lovable",
+    "verifiedAt": "2026-08-16",
+    "checks": {
+     "secrets": "pass",
+     "risky": [],
+     "externalCalls": [
+      "Claude API"
+     ],
+     "notes": "",
+     "at": "2026-08-16"
+    },
+    "spec": {
+     "goal": "자주 묻는 질문을 찾아 답하고 어려운 건 담당자에게 넘기는 에이전트",
+     "features": [
+      "문의 분류·답변 규칙",
+      "예시 FAQ 30개",
+      "사람에게 넘기는 기준"
+     ],
+     "structure": "",
+     "rebuild": ""
+    }
+   },
+   "description": "자주 묻는 질문을 찾아 답하고 어려운 건 담당자에게 넘기는 에이전트. 문의가 많은 쇼핑몰·서비스 운영자, 상담 인력을 줄이고 싶은 팀에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
+  },
+  {
+   "id": "ex-meeting-prompt",
+   "sample": true,
+   "title": "회의록 요약 프롬프트 12종",
+   "summary": "녹취록을 결정 사항·할 일·담당자로 정리하는 프롬프트 묶음",
+   "category": "ai-agent",
+   "tags": [
+    "프롬프트",
+    "회의록",
+    "업무"
+   ],
+   "price": 5000,
+   "license": "commercial",
+   "seller": "예시 판매자 B",
+   "createdAt": "2026-12-02",
+   "stats": {
+    "files": 12,
+    "lines": 420
+   },
+   "preview": {
+    "type": "code",
+    "lang": "markdown",
+    "text": "# 회의록 정리\n아래 녹취록에서\n- 결정된 것\n- 할 일(담당자, 기한)\n만 표로 정리해 줘."
+   },
+   "likes": 27,
+   "details": {
+    "forWho": "회의가 많은 직장인, 녹취록 정리가 귀찮은 프리랜서",
+    "includes": [
+     {
+      "path": "prompts/",
+      "desc": "상황별 프롬프트 12개(주간회의·면접·고객미팅 등)"
+     },
+     {
+      "path": "examples/",
+      "desc": "녹취록 입력과 정리 결과 예시"
+     },
+     {
+      "path": "README.md",
+      "desc": "쓰는 순서"
+     }
+    ],
+    "steps": [
+     "상황에 맞는 프롬프트 파일을 열어 복사해요",
+     "AI 채팅에 붙이고 그 아래 녹취록을 넣어요",
+     "결정 사항·할 일 표를 회의록에 붙여요"
+    ],
+    "needs": [
+     "ChatGPT·Claude 같은 AI 채팅"
+    ],
+    "madeWith": "Codex",
+    "verifiedAt": "2026-12-02",
+    "checks": {
+     "secrets": "pass",
+     "risky": [],
+     "externalCalls": [
+      "Claude API"
+     ],
+     "notes": "",
+     "at": "2026-12-02"
+    },
+    "spec": {
+     "goal": "녹취록을 결정 사항·할 일·담당자로 정리하는 프롬프트 묶음",
+     "features": [
+      "상황별 프롬프트 12개(주간회의·면접·고객미팅 등)",
+      "녹취록 입력과 정리 결과 예시",
+      "쓰는 순서"
+     ],
+     "structure": "",
+     "rebuild": ""
+    }
+   },
+   "description": "녹취록을 결정 사항·할 일·담당자로 정리하는 프롬프트 묶음. 회의가 많은 직장인, 녹취록 정리가 귀찮은 프리랜서에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
+  },
+  {
+   "id": "ex-tower-defense",
+   "sample": true,
+   "title": "타워 디펜스 웨이브 시스템",
+   "summary": "적 웨이브·타워 업그레이드·골드 경제가 들어간 웹게임 뼈대",
+   "category": "game",
+   "tags": [
+    "Phaser",
+    "타워디펜스",
+    "밸런스"
+   ],
+   "price": 35000,
+   "license": "commercial",
+   "seller": "예시 판매자 J",
+   "createdAt": "2026-12-06",
+   "stats": {
+    "files": 31,
+    "lines": 4100
+   },
+   "preview": {
+    "type": "code",
+    "lang": "javascript",
+    "text": "function spawnWave(n) {\n  const count = 5 + n * 2;\n  for (let i = 0; i < count; i++)\n    enemies.push(makeEnemy(n));\n}"
+   },
+   "likes": 22,
+   "details": {
+    "forWho": "타워 디펜스 게임을 만들고 싶은 초보 게임 개발자",
+    "includes": [
+     {
+      "path": "src/wave.js",
+      "desc": "적 웨이브 생성"
+     },
+     {
+      "path": "src/tower.js",
+      "desc": "타워 3종과 업그레이드"
+     },
+     {
+      "path": "src/economy.js",
+      "desc": "골드 수입·지출 밸런스"
+     },
+     {
+      "path": "assets/",
+      "desc": "예시 맵·적·타워 그림"
+     },
+     {
+      "path": "index.html",
+      "desc": "바로 실행되는 데모"
+     }
+    ],
+    "steps": [
+     "index.html로 데모 판을 해 봐요",
+     "src/economy.js에서 시작 골드와 보상을 조절해요",
+     "assets 그림을 내 그림으로 바꿔요"
+    ],
+    "needs": [
+     "웹 브라우저",
+     "Phaser 기본 지식(없어도 데모는 실행)"
+    ],
+    "madeWith": "Claude Code",
+    "verifiedAt": "2026-11-14",
+    "checks": {
+     "secrets": "pass",
+     "risky": [],
+     "externalCalls": [],
+     "notes": "",
+     "at": "2026-11-14"
+    },
+    "spec": {
+     "goal": "적 웨이브·타워 업그레이드·골드 경제가 들어간 웹게임 뼈대",
+     "features": [
+      "적 웨이브 생성",
+      "타워 3종과 업그레이드",
+      "골드 수입·지출 밸런스"
+     ],
+     "structure": "",
+     "rebuild": ""
+    }
+   },
+   "description": "적 웨이브·타워 업그레이드·골드 경제가 들어간 웹게임 뼈대. 타워 디펜스 게임을 만들고 싶은 초보 게임 개발자에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
+  },
+  {
+   "id": "ex-roblox-obby",
+   "sample": true,
+   "title": "로블록스 장애물 코스 체크포인트",
+   "summary": "저장·리스폰·타이머가 들어간 오비 체크포인트 스크립트",
+   "category": "game",
+   "tags": [
+    "Luau",
+    "로블록스",
+    "오비"
+   ],
+   "price": 9000,
+   "license": "commercial",
+   "seller": "예시 판매자 K",
+   "createdAt": "2026-12-03",
+   "stats": {
+    "files": 4,
+    "lines": 310
+   },
+   "preview": {
+    "type": "code",
+    "lang": "lua",
+    "text": "checkpoint.Touched:Connect(function(hit)\n  local plr = Players:GetPlayerFromCharacter(hit.Parent)\n  if plr then save(plr, stage) end\nend)"
+   },
+   "likes": 15,
+   "details": {
+    "forWho": "로블록스 장애물 맵을 만드는 크리에이터",
+    "includes": [
+     {
+      "path": "Checkpoint.server.luau",
+      "desc": "체크포인트 저장·리스폰"
+     },
+     {
+      "path": "Timer.client.luau",
+      "desc": "완주 시간 표시"
+     },
+     {
+      "path": "Leaderboard.server.luau",
+      "desc": "최고 기록 순위"
+     },
+     {
+      "path": "README.md",
+      "desc": "Studio에 넣는 위치"
+     }
+    ],
+    "steps": [
+     "Roblox Studio에서 ServerScriptService에 서버 스크립트를 넣어요",
+     "체크포인트 파트 이름을 Stage1, Stage2…로 지어요",
+     "테스트 실행으로 저장과 리스폰을 확인해요"
+    ],
+    "needs": [
+     "Roblox Studio"
+    ],
+    "madeWith": "Bolt",
+    "verifiedAt": "2026-12-10",
+    "checks": {
+     "secrets": "pass",
+     "risky": [],
+     "externalCalls": [],
+     "notes": "",
+     "at": "2026-12-10"
+    },
+    "spec": {
+     "goal": "저장·리스폰·타이머가 들어간 오비 체크포인트 스크립트",
+     "features": [
+      "체크포인트 저장·리스폰",
+      "완주 시간 표시",
+      "최고 기록 순위"
+     ],
+     "structure": "",
+     "rebuild": ""
+    }
+   },
+   "description": "저장·리스폰·타이머가 들어간 오비 체크포인트 스크립트. 로블록스 장애물 맵을 만드는 크리에이터에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
+  },
+  {
+   "id": "ex-form-kit",
+   "sample": true,
+   "title": "검증 메시지가 친절한 폼 세트",
+   "summary": "회원가입·문의·결제 정보 폼과 오류 안내 문구",
+   "category": "ui",
+   "tags": [
+    "폼",
+    "접근성",
+    "검증"
+   ],
+   "price": 8000,
+   "license": "commercial",
+   "seller": "예시 판매자 L",
+   "createdAt": "2026-12-07",
+   "stats": {
+    "files": 8,
+    "lines": 760
+   },
+   "preview": {
+    "type": "code",
+    "lang": "css",
+    "text": "input:user-invalid {\n  border-color: var(--danger);\n}\ninput:user-invalid ~ .error { display: block; }"
+   },
+   "likes": 19,
+   "details": {
+    "forWho": "가입·문의 폼을 만드는 웹 개발자, 접근성을 챙기고 싶은 팀",
+    "includes": [
+     {
+      "path": "signup.html",
+      "desc": "회원가입 폼"
+     },
+     {
+      "path": "contact.html",
+      "desc": "문의 폼"
+     },
+     {
+      "path": "payment.html",
+      "desc": "결제 정보 폼"
+     },
+     {
+      "path": "forms.css",
+      "desc": "오류 표시 스타일"
+     },
+     {
+      "path": "messages.ko.json",
+      "desc": "친절한 오류 문구"
+     }
+    ],
+    "steps": [
+     "필요한 폼 파일을 복사해요",
+     "forms.css를 연결하면 입력 후에만 오류가 보여요",
+     "messages.ko.json에서 문구를 바꿔요"
+    ],
+    "needs": [
+     "HTML·CSS를 쓰는 웹 페이지"
+    ],
+    "madeWith": "Windsurf",
+    "verifiedAt": "2026-10-15",
+    "checks": {
+     "secrets": "pass",
+     "risky": [],
+     "externalCalls": [],
+     "notes": "",
+     "at": "2026-10-15"
+    },
+    "spec": {
+     "goal": "회원가입·문의·결제 정보 폼과 오류 안내 문구",
+     "features": [
+      "회원가입 폼",
+      "문의 폼",
+      "결제 정보 폼"
+     ],
+     "structure": "",
+     "rebuild": ""
+    }
+   },
+   "description": "회원가입·문의·결제 정보 폼과 오류 안내 문구. 가입·문의 폼을 만드는 웹 개발자, 접근성을 챙기고 싶은 팀에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
+  },
+  {
+   "id": "ex-pastel-ds",
+   "sample": true,
+   "title": "파스텔 디자인 시스템 토큰",
+   "summary": "색·글자 크기·여백·그림자 토큰과 버튼·배지 예시",
+   "category": "ui",
+   "tags": [
+    "디자인시스템",
+    "토큰",
+    "파스텔"
+   ],
+   "price": 15000,
+   "license": "commercial",
+   "seller": "예시 판매자 E",
+   "createdAt": "2026-12-04",
+   "stats": {
+    "files": 11,
+    "lines": 520
+   },
+   "preview": {
+    "type": "swatch",
+    "colors": [
+     "#fde2e4",
+     "#fad2e1",
+     "#e2ece9",
+     "#bee1e6",
+     "#cddafd"
+    ]
+   },
+   "likes": 24,
+   "details": {
+    "forWho": "부드러운 분위기의 서비스를 디자인하는 디자이너·개발자",
+    "includes": [
+     {
+      "path": "tokens.json",
+      "desc": "색·글자 크기·여백·그림자 값"
+     },
+     {
+      "path": "tokens.css",
+      "desc": "CSS 변수 버전"
+     },
+     {
+      "path": "components.html",
+      "desc": "버튼·배지·카드 예시"
+     },
+     {
+      "path": "figma-guide.md",
+      "desc": "피그마에 옮기는 방법"
+     }
+    ],
+    "steps": [
+     "tokens.css를 페이지에 연결해요",
+     "var(--pink-200)처럼 변수 이름으로 색을 써요",
+     "components.html에서 예시를 복사해요"
+    ],
+    "needs": [
+     "웹 페이지 또는 피그마"
+    ],
+    "madeWith": "v0",
+    "verifiedAt": "2026-12-05",
+    "checks": {
+     "secrets": "pass",
+     "risky": [],
+     "externalCalls": [],
+     "notes": "",
+     "at": "2026-12-05"
+    },
+    "spec": {
+     "goal": "색·글자 크기·여백·그림자 토큰과 버튼·배지 예시",
+     "features": [
+      "색·글자 크기·여백·그림자 값",
+      "CSS 변수 버전",
+      "버튼·배지·카드 예시"
+     ],
+     "structure": "",
+     "rebuild": ""
+    }
+   },
+   "description": "색·글자 크기·여백·그림자 토큰과 버튼·배지 예시. 부드러운 분위기의 서비스를 디자인하는 디자이너·개발자에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
+  },
+  {
+   "id": "ex-mail-digest",
+   "sample": true,
+   "title": "메일함 하루 요약 보고 스크립트",
+   "summary": "아침마다 받은 메일을 중요도별로 묶어 메신저로 보내 줘요",
+   "category": "automation",
+   "tags": [
+    "Apps Script",
+    "메일",
+    "요약"
+   ],
+   "price": 10000,
+   "license": "commercial",
+   "seller": "예시 판매자 D",
+   "createdAt": "2026-12-08",
+   "stats": {
+    "files": 3,
+    "lines": 280
+   },
+   "preview": {
+    "type": "code",
+    "lang": "javascript",
+    "text": "function morningDigest() {\n  const threads = GmailApp.search(\"newer_than:1d\");\n  const top = threads.filter(isImportant);\n  notify(format(top));\n}"
+   },
+   "likes": 36,
+   "details": {
+    "forWho": "메일이 많아 아침마다 정리가 필요한 직장인",
+    "includes": [
+     {
+      "path": "Code.gs",
+      "desc": "받은 메일 요약 스크립트"
+     },
+     {
+      "path": "rules.gs",
+      "desc": "중요 메일 기준(보낸 사람·키워드)"
+     },
+     {
+      "path": "README.md",
+      "desc": "트리거와 메신저 연결 방법"
+     }
+    ],
+    "steps": [
+     "script.google.com에서 새 프로젝트를 만들고 파일을 붙여요",
+     "rules.gs에 중요한 보낸 사람을 적어요",
+     "매일 오전 8시 트리거를 켜요"
+    ],
+    "needs": [
+     "구글 계정(Gmail)"
+    ],
+    "madeWith": "Claude Code + Claude Opus",
+    "verifiedAt": "2026-11-26",
+    "checks": {
+     "secrets": "pass",
+     "risky": [],
+     "externalCalls": [
+      "Gmail API",
+      "메신저 웹훅"
+     ],
+     "notes": "",
+     "at": "2026-11-26"
+    },
+    "spec": {
+     "goal": "아침마다 받은 메일을 중요도별로 묶어 메신저로 보내 줘요",
+     "features": [
+      "받은 메일 요약 스크립트",
+      "중요 메일 기준(보낸 사람·키워드)",
+      "트리거와 메신저 연결 방법"
+     ],
+     "structure": "",
+     "rebuild": ""
+    }
+   },
+   "description": "아침마다 받은 메일을 중요도별로 묶어 메신저로 보내 줘요. 메일이 많아 아침마다 정리가 필요한 직장인에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
+  },
+  {
+   "id": "ex-price-crawler",
+   "sample": true,
+   "title": "쇼핑몰 가격 변동 알림",
+   "summary": "관심 상품 가격이 내려가면 알려 주는 파이썬 크롤러",
+   "category": "automation",
+   "tags": [
+    "Python",
+    "크롤링",
+    "알림"
+   ],
+   "price": 14000,
+   "license": "commercial",
+   "seller": "예시 판매자 M",
+   "createdAt": "2026-12-01",
+   "stats": {
+    "files": 5,
+    "lines": 390
+   },
+   "preview": {
+    "type": "code",
+    "lang": "python",
+    "text": "def check(url, target):\n    price = parse_price(fetch(url))\n    if price <= target:\n        send_alert(url, price)"
+   },
+   "likes": 21,
+   "details": {
+    "forWho": "최저가를 기다리는 쇼핑족, 경쟁사 가격을 보는 판매자",
+    "includes": [
+     {
+      "path": "crawler.py",
+      "desc": "가격 읽기와 비교"
+     },
+     {
+      "path": "items.csv",
+      "desc": "감시할 상품 주소·목표 가격"
+     },
+     {
+      "path": "notify.py",
+      "desc": "메일·텔레그램 알림"
+     },
+     {
+      "path": "requirements.txt",
+      "desc": "필요한 파이썬 패키지"
+     }
+    ],
+    "steps": [
+     "pip install -r requirements.txt로 준비해요",
+     "items.csv에 상품 주소와 목표 가격을 적어요",
+     "python crawler.py를 하루 한 번 실행해요"
+    ],
+    "needs": [
+     "파이썬 3",
+     "사이트 이용약관 확인"
+    ],
+    "madeWith": "Cursor + Claude Sonnet",
+    "verifiedAt": "2026-12-12",
+    "checks": {
+     "secrets": "pass",
+     "risky": [],
+     "externalCalls": [
+      "쇼핑몰 상품 페이지",
+      "텔레그램 봇"
+     ],
+     "notes": "쇼핑몰 이용약관에서 자동 수집을 허용하는지 먼저 확인하세요.",
+     "at": "2026-12-12"
+    },
+    "spec": {
+     "goal": "관심 상품 가격이 내려가면 알려 주는 파이썬 크롤러",
+     "features": [
+      "가격 읽기와 비교",
+      "감시할 상품 주소·목표 가격",
+      "메일·텔레그램 알림"
+     ],
+     "structure": "",
+     "rebuild": ""
+    }
+   },
+   "description": "관심 상품 가격이 내려가면 알려 주는 파이썬 크롤러. 최저가를 기다리는 쇼핑족, 경쟁사 가격을 보는 판매자에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
+  },
+  {
+   "id": "ex-sky-bg",
+   "sample": true,
+   "title": "도트 하늘 배경 24장",
+   "summary": "낮·노을·밤 하늘을 담은 640×360 도트 배경 묶음",
+   "category": "image-asset",
+   "tags": [
+    "도트",
+    "배경",
+    "PNG"
+   ],
+   "price": 12000,
+   "license": "commercial",
+   "seller": "예시 판매자 C",
+   "createdAt": "2026-12-06",
+   "stats": {
+    "files": 24,
+    "lines": 0
+   },
+   "preview": {
+    "type": "swatch",
+    "colors": [
+     "#87ceeb",
+     "#f6a96b",
+     "#e86a5c",
+     "#5b4b8a",
+     "#1b1f3b"
+    ]
+   },
+   "likes": 29,
+   "details": {
+    "forWho": "2D 게임·영상 배경이 필요한 크리에이터",
+    "includes": [
+     {
+      "path": "day/",
+      "desc": "낮 하늘 8장"
+     },
+     {
+      "path": "sunset/",
+      "desc": "노을 하늘 8장"
+     },
+     {
+      "path": "night/",
+      "desc": "밤하늘 8장"
+     },
+     {
+      "path": "preview.png",
+      "desc": "전체 미리보기"
+     }
+    ],
+    "steps": [
+     "preview.png에서 장면을 골라요",
+     "640×360 그대로 쓰거나 정수 배율로 키워요",
+     "게임 배경 레이어나 영상 편집기에 넣어요"
+    ],
+    "needs": [
+     "이미지를 넣을 수 있는 게임 엔진·편집기"
+    ],
+    "madeWith": "Lovable",
+    "verifiedAt": "2026-09-05",
+    "checks": {
+     "secrets": "pass",
+     "risky": [],
+     "externalCalls": [],
+     "notes": "",
+     "at": "2026-09-05"
+    },
+    "spec": {
+     "goal": "낮·노을·밤 하늘을 담은 640×360 도트 배경 묶음",
+     "features": [
+      "낮 하늘 8장",
+      "노을 하늘 8장",
+      "밤하늘 8장"
+     ],
+     "structure": "",
+     "rebuild": ""
+    }
+   },
+   "description": "낮·노을·밤 하늘을 담은 640×360 도트 배경 묶음. 2D 게임·영상 배경이 필요한 크리에이터에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
+  },
+  {
+   "id": "ex-line-icons",
+   "sample": true,
+   "title": "업무용 선 아이콘 200종",
+   "summary": "24px 격자로 맞춘 SVG 선 아이콘, 굵기 조절 가능",
+   "category": "image-asset",
+   "tags": [
+    "SVG",
+    "아이콘",
+    "업무"
+   ],
+   "price": 18000,
+   "license": "commercial",
+   "seller": "예시 판매자 N",
+   "createdAt": "2026-12-03",
+   "stats": {
+    "files": 200,
+    "lines": 0
+   },
+   "preview": {
+    "type": "swatch",
+    "colors": [
+     "#111827",
+     "#374151",
+     "#9ca3af",
+     "#e5e7eb",
+     "#ffffff"
+    ]
+   },
+   "likes": 17,
+   "details": {
+    "forWho": "업무용 앱·관리자 화면을 만드는 디자이너와 개발자",
+    "includes": [
+     {
+      "path": "svg/",
+      "desc": "SVG 아이콘 200개"
+     },
+     {
+      "path": "sprite.svg",
+      "desc": "한 파일로 묶은 스프라이트"
+     },
+     {
+      "path": "icons.json",
+      "desc": "아이콘 이름과 검색 키워드"
+     },
+     {
+      "path": "preview.html",
+      "desc": "검색해서 복사하는 미리보기"
+     }
+    ],
+    "steps": [
+     "preview.html에서 아이콘을 검색해요",
+     "sprite.svg를 넣고 <use href=\"#이름\">으로 써요",
+     "stroke-width로 굵기를 바꿔요"
+    ],
+    "needs": [
+     "웹 페이지 또는 디자인 툴"
+    ],
+    "madeWith": "Codex",
+    "verifiedAt": "2026-12-07",
+    "checks": {
+     "secrets": "pass",
+     "risky": [],
+     "externalCalls": [],
+     "notes": "",
+     "at": "2026-12-07"
+    },
+    "spec": {
+     "goal": "24px 격자로 맞춘 SVG 선 아이콘, 굵기 조절 가능",
+     "features": [
+      "SVG 아이콘 200개",
+      "한 파일로 묶은 스프라이트",
+      "아이콘 이름과 검색 키워드"
+     ],
+     "structure": "",
+     "rebuild": ""
+    }
+   },
+   "description": "24px 격자로 맞춘 SVG 선 아이콘, 굵기 조절 가능. 업무용 앱·관리자 화면을 만드는 디자이너와 개발자에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
+  },
+  {
+   "id": "ex-text-glitch",
+   "sample": true,
+   "title": "제목 글리치 텍스트 효과",
+   "summary": "마우스를 올리면 글자가 흔들리는 CSS 글리치 효과 6종",
+   "category": "effect",
+   "tags": [
+    "CSS",
+    "텍스트",
+    "호버"
+   ],
+   "price": 4000,
+   "license": "commercial",
+   "seller": "예시 판매자 C",
+   "createdAt": "2026-12-07",
+   "stats": {
+    "files": 6,
+    "lines": 240
+   },
+   "preview": {
+    "type": "code",
+    "lang": "css",
+    "text": ".glitch::before {\n  content: attr(data-text);\n  animation: shift .3s steps(2) infinite;\n  clip-path: inset(0 0 60% 0);\n}"
+   },
+   "likes": 31,
+   "details": {
+    "forWho": "게임·이벤트 페이지 제목을 눈에 띄게 하고 싶은 개발자",
+    "includes": [
+     {
+      "path": "glitch.css",
+      "desc": "글리치 효과 6종"
+     },
+     {
+      "path": "demo.html",
+      "desc": "마우스를 올려 보는 데모"
+     }
+    ],
+    "steps": [
+     "glitch.css를 연결해요",
+     "제목에 class=\"glitch\"와 data-text=\"제목\"을 붙여요",
+     "움직임 줄이기 설정을 켠 사용자에겐 자동으로 멈춰요"
+    ],
+    "needs": [
+     "HTML·CSS를 쓰는 웹 페이지"
+    ],
+    "madeWith": "Claude Code",
+    "verifiedAt": "2026-10-30",
+    "checks": {
+     "secrets": "pass",
+     "risky": [],
+     "externalCalls": [],
+     "notes": "",
+     "at": "2026-10-30"
+    },
+    "spec": {
+     "goal": "마우스를 올리면 글자가 흔들리는 CSS 글리치 효과 6종",
+     "features": [
+      "글리치 효과 6종",
+      "마우스를 올려 보는 데모"
+     ],
+     "structure": "",
+     "rebuild": ""
+    }
+   },
+   "description": "마우스를 올리면 글자가 흔들리는 CSS 글리치 효과 6종. 게임·이벤트 페이지 제목을 눈에 띄게 하고 싶은 개발자에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
+  },
+  {
+   "id": "ex-snow-canvas",
+   "sample": true,
+   "title": "눈 내리는 캔버스 배경",
+   "summary": "가볍게 돌아가는 눈송이 파티클 배경, 밀도 조절 가능",
+   "category": "effect",
+   "tags": [
+    "Canvas",
+    "파티클",
+    "겨울"
+   ],
+   "price": 5000,
+   "license": "commercial",
+   "seller": "예시 판매자 O",
+   "createdAt": "2026-12-08",
+   "stats": {
+    "files": 2,
+    "lines": 160
+   },
+   "preview": {
+    "type": "code",
+    "lang": "javascript",
+    "text": "function tick() {\n  for (const f of flakes) {\n    f.y += f.speed; f.x += Math.sin(f.y / 30);\n  }\n  requestAnimationFrame(tick);\n}"
+   },
+   "likes": 26,
+   "details": {
+    "forWho": "겨울 이벤트 페이지를 꾸미는 운영자",
+    "includes": [
+     {
+      "path": "snow.js",
+      "desc": "눈송이 캔버스 효과"
+     },
+     {
+      "path": "demo.html",
+      "desc": "밀도 조절 데모"
+     }
+    ],
+    "steps": [
+     "snow.js를 페이지에 넣어요",
+     "snow.start({ density: 120 })로 시작해요",
+     "배터리 절약을 위해 화면이 안 보이면 자동으로 멈춰요"
+    ],
+    "needs": [
+     "웹 브라우저"
+    ],
+    "madeWith": "Bolt",
+    "verifiedAt": "2026-12-03",
+    "checks": {
+     "secrets": "pass",
+     "risky": [],
+     "externalCalls": [],
+     "notes": "",
+     "at": "2026-12-03"
+    },
+    "spec": {
+     "goal": "가볍게 돌아가는 눈송이 파티클 배경, 밀도 조절 가능",
+     "features": [
+      "눈송이 캔버스 효과",
+      "밀도 조절 데모"
+     ],
+     "structure": "",
+     "rebuild": ""
+    }
+   },
+   "description": "가볍게 돌아가는 눈송이 파티클 배경, 밀도 조절 가능. 겨울 이벤트 페이지를 꾸미는 운영자에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
+  },
+  {
+   "id": "ex-kr-holiday",
+   "sample": true,
+   "title": "대한민국 공휴일 데이터 2020~2030",
+   "summary": "대체공휴일까지 포함한 공휴일 JSON·CSV",
+   "category": "dataset",
+   "tags": [
+    "JSON",
+    "공휴일",
+    "달력"
+   ],
+   "price": 6000,
+   "license": "commercial",
+   "seller": "예시 판매자 F",
+   "createdAt": "2026-12-05",
+   "stats": {
+    "files": 2,
+    "lines": 0
+   },
+   "preview": {
+    "type": "code",
+    "lang": "json",
+    "text": "[\n  { \"date\": \"2027-01-01\", \"name\": \"신정\" },\n  { \"date\": \"2027-02-06\", \"name\": \"설날\" }\n]"
+   },
+   "likes": 20,
+   "details": {
+    "forWho": "달력·예약·근무표 앱을 만드는 개발자",
+    "includes": [
+     {
+      "path": "holidays.json",
+      "desc": "2020~2030 공휴일(대체공휴일 포함)"
+     },
+     {
+      "path": "holidays.csv",
+      "desc": "같은 내용의 CSV"
+     },
+     {
+      "path": "README.md",
+      "desc": "갱신 기준과 출처"
+     }
+    ],
+    "steps": [
+     "holidays.json을 앱에 불러와요",
+     "날짜(YYYY-MM-DD)로 공휴일인지 확인해요",
+     "README.md의 갱신 일자를 확인해요"
+    ],
+    "needs": [
+     "코드 편집기 또는 엑셀"
+    ],
+    "madeWith": "Windsurf",
+    "verifiedAt": "2026-11-24",
+    "checks": {
+     "secrets": "pass",
+     "risky": [],
+     "externalCalls": [],
+     "notes": "",
+     "at": "2026-11-24"
+    },
+    "spec": {
+     "goal": "대체공휴일까지 포함한 공휴일 JSON·CSV",
+     "features": [
+      "2020~2030 공휴일(대체공휴일 포함)",
+      "같은 내용의 CSV",
+      "갱신 기준과 출처"
+     ],
+     "structure": "",
+     "rebuild": ""
+    }
+   },
+   "description": "대체공휴일까지 포함한 공휴일 JSON·CSV. 달력·예약·근무표 앱을 만드는 개발자에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
+  },
+  {
+   "id": "ex-chat-intents",
+   "sample": true,
+   "title": "상담 챗봇 의도 분류 학습 데이터",
+   "summary": "배송·환불·회원 등 18개 의도로 나눈 한국어 문장 5,000개",
+   "category": "dataset",
+   "tags": [
+    "CSV",
+    "챗봇",
+    "학습데이터"
+   ],
+   "price": 22000,
+   "license": "commercial",
+   "seller": "예시 판매자 I",
+   "createdAt": "2026-12-02",
+   "stats": {
+    "files": 1,
+    "lines": 0
+   },
+   "preview": {
+    "type": "code",
+    "lang": "csv",
+    "text": "text,intent\n배송 언제 와요?,shipping\n환불하고 싶어요,refund\n비밀번호를 잊었어요,account"
+   },
+   "likes": 14,
+   "details": {
+    "forWho": "상담 챗봇을 학습시키는 AI 개발자",
+    "includes": [
+     {
+      "path": "intents.csv",
+      "desc": "문장 5,000개와 의도 18종"
+     },
+     {
+      "path": "labels.md",
+      "desc": "의도별 설명과 예시"
+     },
+     {
+      "path": "split/",
+      "desc": "학습·검증·테스트 나눔 파일"
+     }
+    ],
+    "steps": [
+     "labels.md에서 의도 18종을 확인해요",
+     "split 폴더의 train.csv로 학습해요",
+     "test.csv로 정확도를 확인해요"
+    ],
+    "needs": [
+     "파이썬 또는 머신러닝 도구"
+    ],
+    "madeWith": "v0",
+    "verifiedAt": "2026-12-11",
+    "checks": {
+     "secrets": "pass",
+     "risky": [],
+     "externalCalls": [],
+     "notes": "",
+     "at": "2026-12-11"
+    },
+    "spec": {
+     "goal": "배송·환불·회원 등 18개 의도로 나눈 한국어 문장 5,000개",
+     "features": [
+      "문장 5,000개와 의도 18종",
+      "의도별 설명과 예시",
+      "학습·검증·테스트 나눔 파일"
+     ],
+     "structure": "",
+     "rebuild": ""
+    }
+   },
+   "description": "배송·환불·회원 등 18개 의도로 나눈 한국어 문장 5,000개. 상담 챗봇을 학습시키는 AI 개발자에게 맞춰 만들었어요. 받은 뒤 3단계면 바로 쓸 수 있어요."
+  }
+ ]
 }
